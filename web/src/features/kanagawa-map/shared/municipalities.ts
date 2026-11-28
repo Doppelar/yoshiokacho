@@ -88,7 +88,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "市",
     mapX: 26.3,
     mapY: 73.2,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-odawara-shi-lxz78xtxylxg7pxj/Ou9iZoFeRZ-l-j3D023QXdKjqqKxzN0qwjo1vStb6V8",
+    external: true,
   },
   {
     id: "chigasaki",
