@@ -194,7 +194,8 @@ export const PREFECTURES: readonly Prefecture[] = [
     lat: 36.7,
     mapX: 65,
     mapY: 44,
-    status: "upcoming",
+    status: "live",
+    href: routes.toyamaMap(),
   },
   {
     id: "ishikawa",

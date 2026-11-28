@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-11-29",
+    title: "富山県の市町村地図を追加し、富山市を掲載しました",
+    href: routes.toyamaMap(),
+  },
+  {
+    date: "2026-11-29",
     title: "神奈川県小田原市を追加しました",
     href: routes.kanagawaMap(),
   },

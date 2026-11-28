@@ -46,6 +46,10 @@ function loadExpectations() {
       file: "web/src/features/fukushima-map/shared/municipalities.ts",
     },
     {
+      path: "/toyama",
+      file: "web/src/features/toyama-map/shared/municipalities.ts",
+    },
+    {
       path: "/hokkaido",
       file: "web/src/features/hokkaido-map/shared/municipalities.ts",
     },

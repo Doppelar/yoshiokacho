@@ -7,6 +7,7 @@ import { MIYAGI_MUNICIPALITIES } from "@/features/miyagi-map/shared/municipaliti
 import { SHIMANE_MUNICIPALITIES } from "@/features/shimane-map/shared/municipalities";
 import { TOCHIGI_MUNICIPALITIES } from "@/features/tochigi-map/shared/municipalities";
 import { TOTTORI_MUNICIPALITIES } from "@/features/tottori-map/shared/municipalities";
+import { TOYAMA_MUNICIPALITIES } from "@/features/toyama-map/shared/municipalities";
 import { YAMAGUCHI_MUNICIPALITIES } from "@/features/yamaguchi-map/shared/municipalities";
 
 describe("県別市町村地図データ", () => {
@@ -20,6 +21,7 @@ describe("県別市町村地図データ", () => {
     ["福島県", FUKUSHIMA_MUNICIPALITIES, 59],
     ["宮城県", MIYAGI_MUNICIPALITIES, 35],
     ["北海道", HOKKAIDO_MUNICIPALITIES, 179],
+    ["富山県", TOYAMA_MUNICIPALITIES, 15],
   ] as const) {
     it(name + "の全自治体を重複せず保持し、地図上に配置する", () => {
       expect(data).toHaveLength(expectedCount);
