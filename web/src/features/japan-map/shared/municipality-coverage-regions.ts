@@ -26,6 +26,7 @@ import { SHIZUOKA_MUNICIPALITIES } from "@/features/shizuoka-map/shared/municipa
 import { TOCHIGI_MUNICIPALITIES } from "@/features/tochigi-map/shared/municipalities";
 import { TOKYO_MUNICIPALITIES } from "@/features/tokyo-map/shared/municipalities";
 import { TOTTORI_MUNICIPALITIES } from "@/features/tottori-map/shared/municipalities";
+import { TOYAMA_MUNICIPALITIES } from "@/features/toyama-map/shared/municipalities";
 import { YAMAGUCHI_MUNICIPALITIES } from "@/features/yamaguchi-map/shared/municipalities";
 import { PREFECTURES } from "./prefectures";
 import type { CoverageRegion } from "./utils/calculate-municipality-coverage";
@@ -45,6 +46,7 @@ export const MUNICIPALITY_COVERAGE_REGIONS: readonly CoverageRegion[] = [
   { prefectureId: "fukuoka", municipalities: FUKUOKA_MUNICIPALITIES },
   { prefectureId: "fukushima", municipalities: FUKUSHIMA_MUNICIPALITIES },
   { prefectureId: "hokkaido", municipalities: HOKKAIDO_MUNICIPALITIES },
+  { prefectureId: "toyama", municipalities: TOYAMA_MUNICIPALITIES },
   { prefectureId: "miyagi", municipalities: MIYAGI_MUNICIPALITIES },
   { prefectureId: "gunma", municipalities: GUNMA_MUNICIPALITIES },
   { prefectureId: "hiroshima", municipalities: HIROSHIMA_MUNICIPALITIES },

@@ -12,6 +12,7 @@ export const PREFECTURE_MUNICIPALITY_TOTALS: Readonly<Record<string, number>> =
     gunma: 35,
     hiroshima: 23,
     hokkaido: 179,
+    toyama: 15,
     hyogo: 41,
     ishikawa: 19,
     kanagawa: 33,

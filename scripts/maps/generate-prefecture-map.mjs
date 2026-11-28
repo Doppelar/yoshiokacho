@@ -54,6 +54,7 @@ const PREFECTURES = {
   saitama: { code: "11", name: "埼玉県", labelSize: 11 },
   shiga: { code: "25", name: "滋賀県", labelSize: 13 },
   shizuoka: { code: "22", name: "静岡県", labelSize: 12 },
+  toyama: { code: "16", name: "富山県", labelSize: 13 },
 };
 
 const [slug, topojsonPath, flag] = process.argv.slice(2);
