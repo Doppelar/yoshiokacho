@@ -90,7 +90,9 @@ export const TOYAMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 53.8,
     mapY: 40.2,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-funahashi-mura-xjx06txbxsvxgd1h/Yd8Iv2iRvvVz3H2OtKLNzzG6ODz7mc8zO5CBqkqBU0o",
+    external: true,
   },
   {
     id: "16322",
