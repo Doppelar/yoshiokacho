@@ -51,7 +51,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 53.924,
     mapY: 36.635,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mierumirai-touonshi-ban-ii6n57k6xwko/hp8cQB_9VMo_tIRJ5AEllu5ktMg-ulxwuJ2mkOhzK10",
+    external: true,
   },
   {
     id: "38356",
