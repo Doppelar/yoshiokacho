@@ -104,7 +104,9 @@ export const HIROSHIMA_MUNICIPALITIES: readonly HiroshimaMunicipality[] = [
     type: "市",
     mapX: 50.5,
     mapY: 60.6,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-higashihiroshima-shi.vercel.app/",
+    external: true,
   },
   {
     id: "hatsukaichi",
