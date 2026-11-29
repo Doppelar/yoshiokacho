@@ -85,7 +85,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 39.7,
     mapY: 58.7,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-yubari-shi-nb6xrbxblpe7xp/mRSJv4rd_nnINBVN5p74Ipq4Kt7XAbkTo72r2zd1ldQ",
+    external: true,
   },
   {
     id: "01210",
@@ -93,7 +95,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 35.6,
     mapY: 55.7,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-iwamizawa-shi-uxt6xrc00xewxmxy/Gi0XhDE7acr1SWivsvTXi0KfaqAzi1jvI7AApD3Ii6Q",
+    external: true,
   },
   {
     id: "01211",
