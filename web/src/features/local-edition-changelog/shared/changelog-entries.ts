@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-11-29",
+    title:
+      "北海道の三笠市・根室市・深川市・滝川市・千歳市・名寄市・士別市・紋別市・登別市・江別市・美唄市・稚内市・苫小牧市・留萌市を追加しました",
+    href: routes.hokkaidoMap(),
+  },
+  {
+    date: "2026-11-29",
     title: "広島県東広島市を追加しました",
     href: routes.hiroshimaMap(),
   },
