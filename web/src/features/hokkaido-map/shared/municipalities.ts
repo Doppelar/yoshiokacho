@@ -105,7 +105,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 67.5,
     mapY: 37.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-abashiri-shi-xixk6xrc9xggbiu/RsU8loSOd81oGu4VkabjwkPNR-t6iS4axE1qhEFYL8Q",
+    external: true,
   },
   {
     id: "01212",
