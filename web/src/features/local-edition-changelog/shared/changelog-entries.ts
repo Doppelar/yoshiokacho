@@ -13,6 +13,11 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-01",
+    title: "広島県世羅町を追加し、広島県の全23市町が揃いました",
+    href: routes.hiroshimaMap(),
+  },
+  {
     date: "2026-11-30",
     title:
       "広島県の竹原市・三原市・尾道市・府中市・三次市・庄原市・大竹市・廿日市市・府中町・海田町・熊野町・坂町・安芸太田町・北広島町・大崎上島町・神石高原町を追加しました",

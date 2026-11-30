@@ -228,7 +228,9 @@ export const HIROSHIMA_MUNICIPALITIES: readonly HiroshimaMunicipality[] = [
     type: "町",
     mapX: 67.3,
     mapY: 46.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-sera-cho-uxm6jixzxut9pxo/zKsdQYJl5pYL_e4dBWqCTGAzrmIgmEVscngHPD_B3Qc",
+    external: true,
   },
   {
     id: "jinsekikogen",
