@@ -14,14 +14,9 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-01",
-    title: "広島県世羅町を追加し、広島県の全23市町が揃いました",
-    href: routes.hiroshimaMap(),
-  },
-  {
-    date: "2026-11-30",
     title:
-      "広島県の竹原市・三原市・尾道市・府中市・三次市・庄原市・大竹市・廿日市市・府中町・海田町・熊野町・坂町・安芸太田町・北広島町・大崎上島町・神石高原町を追加しました",
-    href: routes.hiroshimaMap(),
+      "広島県の全23市町が揃い、中国地方（鳥取・島根・岡山・広島・山口）の全市町村が揃いました",
+    href: routes.japanMap(),
   },
   {
     date: "2026-11-30",
@@ -38,11 +33,6 @@ export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
     title:
       "北海道の三笠市・根室市・深川市・滝川市・千歳市・名寄市・士別市・紋別市・登別市・江別市・美唄市・稚内市・苫小牧市・留萌市を追加しました",
     href: routes.hokkaidoMap(),
-  },
-  {
-    date: "2026-11-29",
-    title: "広島県東広島市を追加しました",
-    href: routes.hiroshimaMap(),
   },
   {
     date: "2026-11-29",
