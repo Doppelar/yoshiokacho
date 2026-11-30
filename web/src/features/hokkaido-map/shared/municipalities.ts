@@ -1445,7 +1445,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 68.6,
     mapY: 54.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-tsurui-mura-xtk6xgxj8xoxn5xlxh/NRywEvk7aH0xrgnyZ_d2LmXwTCuigo0gdJlwkp6a9Gc",
+    external: true,
   },
   {
     id: "01668",
