@@ -13,6 +13,12 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-11-30",
+    title:
+      "広島県の大竹市・尾道市・庄原市・竹原市・廿日市市・府中市・三原市・三次市・安芸太田町・大崎上島町・海田町・北広島町・熊野町・坂町・神石高原町・世羅町・府中町を追加しました",
+    href: routes.hiroshimaMap(),
+  },
+  {
     date: "2026-11-29",
     title: "愛媛県東温市を追加しました",
     href: routes.ehimeMap(),
