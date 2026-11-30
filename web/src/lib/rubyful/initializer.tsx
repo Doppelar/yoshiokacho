@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { sendFuriganaStateEvent } from "@/lib/analytics/preference-state-events";
 import { useOnPageView } from "@/lib/analytics/use-on-page-view";
+import { RUBYFUL_CUSTOM_READINGS } from "./custom-readings";
 import { rubyfulClient } from "./index";
 import "./styles.css";
 
@@ -14,6 +15,8 @@ declare global {
         defaultDisplay: boolean;
         observeChanges?: boolean;
         styles?: object;
+        /** 語ごとに自動解析より優先する読み。{ 表記: ひらがな } */
+        customReadings?: Readonly<Record<string, string>>;
       }) => void;
     };
   }
@@ -54,6 +57,8 @@ export function RubyfulInitializer() {
               "main p, main h1, main h2, main h3, main h4, main h5, main h6, main li, main td, main th, main span, main a",
             defaultDisplay: true,
             observeChanges: true,
+            // 自動解析では読めない固有名詞（自治体名など）の読みを上書きする
+            customReadings: RUBYFUL_CUSTOM_READINGS,
             styles: {
               toggleButtonClass: "ruby-button",
             },
