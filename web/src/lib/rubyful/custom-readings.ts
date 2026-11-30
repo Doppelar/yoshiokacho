@@ -14,4 +14,6 @@ export const RUBYFUL_CUSTOM_READINGS: Readonly<Record<string, string>> = {
   遠賀町: "おんがちょう",
   // 自動解析では「ひろがわ」と濁るが、正しくは「ひろかわまち」。
   広川町: "ひろかわまち",
+  // 愛媛県の町はすべて「ちょう」。自動解析では「とべ／まち」になる。
+  砥部町: "とべちょう",
 };

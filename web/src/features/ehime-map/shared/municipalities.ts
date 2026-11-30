@@ -133,7 +133,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 46.649,
     mapY: 43.539,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mierumirai-tobe-cho-ban-xgxv6nxwpxtxzrd2/3eLTW13LpRXEtaSR_kFebLFddqXM_cuQFQ5hqE8Vgc0",
+    external: true,
   },
   {
     id: "38422",
