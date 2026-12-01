@@ -17,13 +17,10 @@ export function DirectoryNotice() {
           aria-hidden="true"
           className="h-5 w-5 shrink-0 text-primary-accent"
         />
-        掲載情報と共有範囲について
+        掲載情報について
       </h2>
       <p>
         この一覧は、各地のサイトを集めて紹介するものです。有志の方が作成した暫定版や、MUSE・バイブコーディングで作成されたサイトも含まれます。掲載内容の正確性・最新性は保証できません。不確かな情報や誤りが含まれる場合がありますので、自治体・議会の公式資料でご確認ください。
-      </p>
-      <p>
-        共有は、みらいのサポーターとその知人程度の範囲にとどめ、SNSなどでの広い拡散はお控えください。検索サイトへの掲載を想定していません。
       </p>
       <p className="text-mirai-text-secondary">
         <MuseMark />{" "}
