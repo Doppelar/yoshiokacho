@@ -23,7 +23,6 @@ import {
 } from "../../shared/utils/deliberations";
 import { groupTakasakiSessionsByYear } from "../../shared/utils/group-sessions";
 import { getItemExplanation } from "../../shared/utils/item-explanations";
-import { TAKASAKI_QUESTION_COUNT_YEAR } from "../../shared/utils/question-counts";
 import { findTakasakiSession } from "../../shared/utils/sessions";
 import { tallyItemVotes } from "../../shared/utils/split-votes";
 import {
@@ -86,7 +85,7 @@ export async function TakasakiHome({
       >
         <span className="inline-flex items-center gap-2 text-sm font-bold">
           <MessagesSquare className="size-4 shrink-0" aria-hidden="true" />
-          {`議員ごとの質問回数（${TAKASAKI_QUESTION_COUNT_YEAR}）を見る`}
+          議員ごとの質問回数と内容を見る
         </span>
         <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
       </Link>
