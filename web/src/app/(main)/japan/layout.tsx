@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 const title = "みらい議会 地方版";
 const description =
-  "全国の市町村のみらい議会を紹介。日本地図から都道府県・市町村を選び、各地域の議会情報を開けます。";
+  "全国の市町村のみらい議会を紹介。日本地図から都道府県・市町村を選び、各地域の議会情報を見られます。";
 const image = {
   url: "/img/local-edition-ogp.png",
   width: 1200,

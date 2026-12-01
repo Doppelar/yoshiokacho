@@ -4,7 +4,7 @@ import { NaganoMapPage } from "@/features/nagano-map/server/components/nagano-ma
 export const metadata: Metadata = {
   title: "長野県の市町村 | みらい議会",
   description:
-    "長野県の市町村地図から各自治体のみらい議会を選べます。公開済みの市町村を開けます。",
+    "長野県の市町村地図から各自治体のみらい議会を選べます。公開済みの市町村は今すぐ開けます。",
 };
 
 export default function Page() {

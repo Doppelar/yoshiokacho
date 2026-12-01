@@ -10,7 +10,7 @@ import { routes } from "@/lib/routes";
 export const metadata: Metadata = {
   title: "神奈川県の市町村 | みらい議会",
   description:
-    "神奈川県の地図から市町村を選び、各自治体のみらい議会を開きます。現在は県のみらい議会、川崎市、相模原市、葉山町を開けます。",
+    "神奈川県の地図から市町村を選び、各自治体のみらい議会を開きます。現在は県のみらい議会、川崎市、相模原市、葉山町を公開しています。",
 };
 
 export default function KanagawaMapPage() {
@@ -27,7 +27,7 @@ export default function KanagawaMapPage() {
         <p className="text-sm font-bold text-primary-accent">神奈川県</p>
         <h1 className="text-3xl font-bold leading-tight">市町村のみらい議会</h1>
         <p className="text-[15px] leading-7 text-black">
-          ここは全国マップの神奈川県ページです。地図上の名前、または一覧のリンクから市町村を開けます。県のみらい議会、川崎市、相模原市、葉山町は今すぐ開けます。ほかの市町村は準備中です。
+          ここは全国マップの神奈川県ページです。地図上の名前、または一覧のリンクから市町村のみらい議会を開けます。県のみらい議会、川崎市、相模原市、葉山町は公開中です。ほかの市町村は準備中です。
         </p>
       </div>
 
@@ -35,7 +35,7 @@ export default function KanagawaMapPage() {
         <p className="text-sm text-muted-foreground">県のみらい議会</p>
         <h2 className="mt-1 text-2xl font-bold">みらい議会＠神奈川県</h2>
         <p className="mt-2 text-sm">
-          神奈川県議会のサイトを別ページで開きます。全国の都道府県は日本地図から開けます。
+          神奈川県議会のサイトを別ページで開きます。ほかの都道府県は日本地図から選べます。
         </p>
         <Button asChild className="mt-4">
           <a
