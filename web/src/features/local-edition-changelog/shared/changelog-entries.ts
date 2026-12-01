@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-02",
+    title:
+      "みらい議会＠高崎市に、議員ごとの質問回数のページ（令和8年）を追加しました",
+    href: routes.takasakiQuestionCounts(),
+  },
+  {
+    date: "2026-12-02",
     title: "愛媛県伊予市・松前町を追加しました",
     href: routes.ehimeMap(),
   },
