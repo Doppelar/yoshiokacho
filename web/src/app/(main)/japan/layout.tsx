@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { SITE_URL } from "@/lib/site-url";
 
 const title = "みらい議会 地方版";
 const description =
@@ -12,15 +13,10 @@ const image = {
 };
 
 export const metadata: Metadata = {
-  // 共有カードの画像URLには、このフォークの公開先を使う。
-  metadataBase: new URL("https://web-olive-ten-47.vercel.app"),
+  // 共有カードの画像URLや検索結果のURLには、このフォークの公開先を使う。
+  metadataBase: new URL(SITE_URL),
   title,
   description,
-  robots: {
-    index: false,
-    follow: false,
-    googleBot: { index: false, follow: false },
-  },
   keywords: ["みらい議会", "地方版", "地方議会", "市町村", "議案"],
   openGraph: {
     type: "website",

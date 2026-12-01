@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Lexend_Giga, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import type { ReactNode } from "react";
-import { env } from "@/lib/env";
+import { SITE_URL } from "@/lib/site-url";
 
 const notoSansJP = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
@@ -38,7 +38,7 @@ const ogImage = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(env.webUrl),
+  metadataBase: new URL(SITE_URL),
   title: siteTitle,
   description: siteDescription,
   keywords: [siteName, "議案", "政治", "日本", "政策", "解説"],
