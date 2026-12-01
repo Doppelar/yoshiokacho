@@ -101,7 +101,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 41.37,
     mapY: 44.387,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mierumirai-iyo-shi-ban-ia6oixx88exlxo/4EzRNfij8vnSgNWoUWqpqp-i3eHgJOq0Q3kynxakbG4",
+    external: true,
   },
   {
     id: "38213",
@@ -125,7 +127,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 43.282,
     mapY: 37.393,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mierumirai-masaki-cho-ban-xtxb6o3xocyx0xc1/4RjYMU8WgIw3FdhmFiGLtGZH6ZJHT389DrfnQ4_ss0c",
+    external: true,
   },
   {
     id: "38402",
