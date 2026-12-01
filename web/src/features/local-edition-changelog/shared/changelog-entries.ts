@@ -14,13 +14,8 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-01",
-    title: "愛媛県砥部町を追加しました",
-    href: routes.ehimeMap(),
-  },
-  {
-    date: "2026-12-01",
     title:
-      "広島県の全23市町が揃い、中国地方（鳥取・島根・岡山・広島・山口）の全市町村が揃いました",
+      "愛媛県砥部町を追加し、中国地方（鳥取・島根・岡山・広島・山口）の全市町村が揃いました",
     href: routes.japanMap(),
   },
   {
