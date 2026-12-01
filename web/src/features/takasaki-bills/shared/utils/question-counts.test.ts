@@ -5,7 +5,8 @@ import type {
   TakasakiSession,
 } from "../types";
 import {
-  filterTakasakiSessionsByYear,
+  filterTakasakiSessionsInTerm,
+  isRegularSession,
   summarizeMemberQuestions,
   type TakasakiQuestionSummaryInput,
 } from "./question-counts";
@@ -13,17 +14,14 @@ import {
 function createQuestion(
   member: string,
   faction: string,
-  topicCount: number
+  topicTitles: readonly string[]
 ): TakasakiGeneralQuestion {
   return {
     date: "6月11日",
     member,
     faction,
-    topics: Array.from({ length: topicCount }, (_, index) => ({
-      title: `項目${index}`,
-      points: [],
-      exchanges: [],
-    })),
+    minutesUrl: "https://example.com/minutes",
+    topics: topicTitles.map((title) => ({ title, points: [], exchanges: [] })),
   };
 }
 
@@ -48,32 +46,32 @@ describe("議員別の質問回数", () => {
     const summary = summarizeMemberQuestions([
       createInput("s1", "令和8年第4回定例会", MEMBERS, "上田", {
         status: "published",
-        questions: [createQuestion("青木", "A会", 3)],
+        questions: [createQuestion("青木", "A会", ["道路", "公園", "学校"])],
       }),
       createInput("s2", "令和8年第5回定例会", MEMBERS, "上田", {
         status: "published",
         questions: [
-          createQuestion("井上", "B会", 5),
-          createQuestion("青木", "A会", 2),
+          createQuestion("井上", "B会", [
+            "ごみ",
+            "water",
+            "防災",
+            "医療",
+            "税",
+          ]),
+          createQuestion("青木", "A会", ["交通", "福祉"]),
         ],
       }),
     ]);
 
-    expect(summary.counts).toEqual([
-      {
-        member: "青木",
-        faction: "A会",
-        generalQuestions: 2,
-        representativeQuestions: 0,
-        topics: 5,
-      },
-      {
-        member: "井上",
-        faction: "B会",
-        generalQuestions: 1,
-        representativeQuestions: 0,
-        topics: 5,
-      },
+    expect(
+      summary.counts.map(({ member, generalQuestions, topics }) => ({
+        member,
+        generalQuestions,
+        topics,
+      }))
+    ).toEqual([
+      { member: "青木", generalQuestions: 2, topics: 5 },
+      { member: "井上", generalQuestions: 1, topics: 5 },
     ]);
     expect(summary.maxTopics).toBe(5);
     expect(summary.sessions).toEqual([
@@ -82,23 +80,53 @@ describe("議員別の質問回数", () => {
     ]);
   });
 
+  it("質問した項目を、会期名とあわせて残す", () => {
+    const summary = summarizeMemberQuestions([
+      createInput("s1", "令和8年第5回定例会", MEMBERS, "上田", {
+        status: "published",
+        questions: [createQuestion("青木", "A会", ["道路", "公園"])],
+      }),
+    ]);
+
+    expect(summary.counts[0].items).toEqual([
+      {
+        sessionId: "s1",
+        sessionName: "令和8年第5回定例会",
+        date: "6月11日",
+        kind: "general",
+        title: "道路",
+        minutesUrl: "https://example.com/minutes",
+      },
+      {
+        sessionId: "s1",
+        sessionName: "令和8年第5回定例会",
+        date: "6月11日",
+        kind: "general",
+        title: "公園",
+        minutesUrl: "https://example.com/minutes",
+      },
+    ]);
+  });
+
   it("総括質疑も回数に数え、一般質問とは別に持つ", () => {
     const summary = summarizeMemberQuestions([
       createInput("s1", "令和8年第5回定例会", MEMBERS, "上田", {
         status: "published",
-        questions: [createQuestion("青木", "A会", 1)],
-        representativeQuestions: [createQuestion("青木", "A会", 2)],
+        questions: [createQuestion("青木", "A会", ["道路"])],
+        representativeQuestions: [
+          createQuestion("青木", "A会", ["予算", "税"]),
+        ],
       }),
     ]);
 
-    expect(summary.counts).toEqual([
-      {
-        member: "青木",
-        faction: "A会",
-        generalQuestions: 1,
-        representativeQuestions: 1,
-        topics: 3,
-      },
+    const [first] = summary.counts;
+    expect(first.generalQuestions).toBe(1);
+    expect(first.representativeQuestions).toBe(1);
+    expect(first.topics).toBe(3);
+    expect(first.items.map((item) => item.kind)).toEqual([
+      "general",
+      "representative",
+      "representative",
     ]);
   });
 
@@ -106,7 +134,7 @@ describe("議員別の質問回数", () => {
     const summary = summarizeMemberQuestions([
       createInput("s1", "令和8年第5回定例会", MEMBERS, "上田", {
         status: "published",
-        questions: [createQuestion("青木", "A会", 1)],
+        questions: [createQuestion("青木", "A会", ["道路"])],
       }),
     ]);
 
@@ -116,34 +144,47 @@ describe("議員別の質問回数", () => {
     ]);
   });
 
-  it("質問データのない会期は集計にも議員名簿にも含めない", () => {
+  it("質問データのない定例会は未収録として残し、臨時会は残さない", () => {
     const summary = summarizeMemberQuestions([
-      createInput(
-        "s1",
-        "令和8年第1回臨時会",
-        [{ name: "遠藤", faction: "C会" }],
-        "遠藤"
-      ),
+      createInput("s1", "令和8年第2回定例会", MEMBERS, "上田"),
+      createInput("s2", "令和8年第1回臨時会", MEMBERS, "上田"),
     ]);
 
-    expect(summary).toEqual({
-      sessions: [],
-      counts: [],
-      silentMembers: [],
-      maxTopics: 0,
-    });
+    expect(summary.missingRegularSessions).toEqual([
+      { id: "s1", name: "令和8年第2回定例会" },
+    ]);
+    expect(summary.sessions).toEqual([]);
+    expect(summary.counts).toEqual([]);
+    expect(summary.silentMembers).toEqual([]);
+    expect(summary.maxTopics).toBe(0);
+  });
+});
+
+describe("任期で会期をしぼる", () => {
+  const sessions = [
+    { id: "r8-5" },
+    { id: "r5-3" },
+    { id: "r5-2" },
+    { id: "r5-1" },
+    { id: "r4-5" },
+  ];
+
+  it("新しい順の並びから、任期の最初の会期までを取る", () => {
+    expect(filterTakasakiSessionsInTerm(sessions, "r5-2")).toEqual([
+      { id: "r8-5" },
+      { id: "r5-3" },
+      { id: "r5-2" },
+    ]);
   });
 
-  it("会期名の先頭で年をしぼる", () => {
-    expect(
-      filterTakasakiSessionsByYear(
-        [
-          { name: "令和8年第5回定例会" },
-          { name: "令和7年第5回定例会" },
-          { name: "令和8年第1回臨時会" },
-        ],
-        "令和8年"
-      )
-    ).toEqual([{ name: "令和8年第5回定例会" }, { name: "令和8年第1回臨時会" }]);
+  it("最初の会期が見つからなければ全件返す", () => {
+    expect(filterTakasakiSessionsInTerm(sessions, "r9-9")).toEqual(sessions);
+  });
+});
+
+describe("定例会かどうか", () => {
+  it("臨時会だけを除く", () => {
+    expect(isRegularSession("令和8年第5回定例会")).toBe(true);
+    expect(isRegularSession("令和8年第1回臨時会")).toBe(false);
   });
 });

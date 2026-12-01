@@ -7,18 +7,15 @@ import { routes } from "@/lib/routes";
 import { TAKASAKI_GENERAL_QUESTIONS } from "../../shared/deliberations";
 import { TAKASAKI_SESSIONS } from "../../shared/sessions";
 import {
-  filterTakasakiSessionsByYear,
+  filterTakasakiSessionsInTerm,
   summarizeMemberQuestions,
-  TAKASAKI_QUESTION_COUNT_YEAR,
+  TAKASAKI_TERM_LABEL,
   type TakasakiMemberQuestionCount,
 } from "../../shared/utils/question-counts";
 import { TakasakiDisclaimer } from "./takasaki-disclaimer";
 
 export function TakasakiQuestionCounts() {
-  const sessions = filterTakasakiSessionsByYear(
-    TAKASAKI_SESSIONS,
-    TAKASAKI_QUESTION_COUNT_YEAR
-  );
+  const sessions = filterTakasakiSessionsInTerm(TAKASAKI_SESSIONS);
   const summary = summarizeMemberQuestions(
     sessions.map((session) => ({
       session,
@@ -36,6 +33,18 @@ export function TakasakiQuestionCounts() {
     0
   );
   const sourceUrl = sessions[0]?.sourceUrl ?? "";
+  // 未収録の定例会は、集計が任期の全部ではないことを伝えるために名前を出す
+  const missing = [...summary.missingRegularSessions].reverse();
+  const missingNote =
+    missing.length > 0
+      ? `一般質問が行われるのは定例会だけです。この任期の定例会${
+          countedSessions.length + missing.length
+        }回のうち、本サイトが会議録を収録しているのは${countedSessions.length}回ぶんで、${missing
+          .map((session) => session.name)
+          .join(
+            "、"
+          )}はまだ含まれていません。そのため、下の回数は任期全体の合計ではありません。`
+      : "この任期の定例会はすべて集計に含まれています。";
 
   return (
     <Container className="pt-24 pb-16 md:pt-12">
@@ -50,15 +59,15 @@ export function TakasakiQuestionCounts() {
       <section className="mt-5 rounded-2xl bg-mirai-light-gradient px-5 py-6">
         <p className="inline-flex items-center gap-1.5 text-sm font-bold text-primary-accent">
           <MessagesSquare className="size-4" aria-hidden="true" />
-          高崎市議会 {TAKASAKI_QUESTION_COUNT_YEAR}
+          {`高崎市議会 ${TAKASAKI_TERM_LABEL}`}
         </p>
         <h1 className="mt-2 text-3xl font-bold leading-tight">
           議員ごとの
           <br />
-          質問回数
+          質問回数と内容
         </h1>
         <p className="mt-4 text-[15px] leading-7 text-black">
-          一般質問は、議員が市の考えをただす場です。1人が1回の議会で質問できるのは1度までなので、回数はその議員が何回の議会で質問に立ったかを表します。あわせて、質問した項目の数も載せています。
+          一般質問は、議員が市の考えをただす場です。1人が1回の議会で質問できるのは1度までなので、回数はその議員が何回の議会で質問に立ったかを表します。名前の下の「質問した項目を見る」を押すと、何を取り上げたかが開きます。
         </p>
       </section>
 
@@ -82,7 +91,7 @@ export function TakasakiQuestionCounts() {
         {`集計した会期：${countedSessions.map((session) => session.name).join("、")}`}
       </p>
       <p className="mt-2 text-xs leading-6 text-mirai-text-note">
-        {`${TAKASAKI_QUESTION_COUNT_YEAR}第2回定例会（2月20日〜3月18日）は本サイトがまだ会議録を収録していないため、この集計には含まれていません。第1回・第3回は臨時会で、一般質問は行われていません。`}
+        {missingNote}
       </p>
 
       <section aria-labelledby="ranking-heading" className="pt-8">
@@ -181,6 +190,66 @@ function MemberRow({
         </span>
       </div>
       {detail && <p className="text-xs text-mirai-text-note">{detail}</p>}
+      <MemberTopics member={count.member} items={count.items} />
     </li>
+  );
+}
+
+function MemberTopics({
+  member,
+  items,
+}: {
+  member: string;
+  items: TakasakiMemberQuestionCount["items"];
+}) {
+  if (items.length === 0) return null;
+  // 会期ごとにまとめる（items は新しい会期から順に入っている）
+  const groups: { heading: string; titles: string[]; minutesUrl?: string }[] =
+    [];
+  for (const item of items) {
+    const heading = `${item.sessionName}（${item.date}）${
+      item.kind === "representative" ? "／総括質疑" : ""
+    }`;
+    const last = groups.at(-1);
+    if (last && last.heading === heading) last.titles.push(item.title);
+    else
+      groups.push({
+        heading,
+        titles: [item.title],
+        minutesUrl: item.minutesUrl,
+      });
+  }
+
+  return (
+    <details className="mt-1 rounded-xl border border-mirai-border bg-mirai-surface-grouped px-3 py-2">
+      <summary className="cursor-pointer text-xs font-bold text-primary-accent">
+        {`${member}議員が質問した項目を見る（${items.length}項目）`}
+      </summary>
+      <div className="mt-2 flex flex-col gap-3">
+        {groups.map((group) => (
+          <div key={group.heading}>
+            <p className="text-xs font-bold text-mirai-text-secondary">
+              {group.heading}
+            </p>
+            <ul className="mt-1 flex list-disc flex-col gap-0.5 pl-5 text-sm leading-6 text-mirai-text">
+              {group.titles.map((title, index) => (
+                // 同じ会期で同じ題の項目が2つ並ぶことがあるので、順番も鍵に混ぜる
+                <li key={`${index}-${title}`}>{title}</li>
+              ))}
+            </ul>
+            {group.minutesUrl && (
+              <a
+                href={group.minutesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-block text-xs underline underline-offset-2"
+              >
+                この日の会議録を見る
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+    </details>
   );
 }
