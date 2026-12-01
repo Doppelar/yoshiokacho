@@ -5,9 +5,14 @@ import Link from "next/link";
 import { MUNICIPALITY_COVERAGE_REGIONS } from "../../shared/municipality-coverage-regions";
 import { PREFECTURES } from "../../shared/prefectures";
 import { getCompletedPrefectures } from "../../shared/utils/get-completed-prefectures";
+import { getCompletedRegions } from "../../shared/utils/get-completed-regions";
 
 export function CompletedPrefectures() {
   const completed = getCompletedPrefectures(MUNICIPALITY_COVERAGE_REGIONS);
+  const completedRegions = getCompletedRegions(
+    PREFECTURES,
+    completed.map((item) => item.prefectureId)
+  );
   const prefectures = PREFECTURES.flatMap((prefecture) => {
     const coverage = completed.find(
       (item) => item.prefectureId === prefecture.id
@@ -31,6 +36,13 @@ export function CompletedPrefectures() {
         <p className="text-sm font-bold text-primary-accent">
           {prefectures.length}県で達成
         </p>
+        {completedRegions.length > 0 && (
+          <p className="inline-flex items-center gap-1.5 rounded-full border border-primary-accent bg-mirai-brand-mint px-3 py-1 text-sm font-bold text-mirai-brand-teal-deep">
+            {completedRegions
+              .map((item) => `${item.label}は全${item.total}県で達成！`)
+              .join(" ")}
+          </p>
+        )}
       </div>
       <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {prefectures.map((prefecture) => (
