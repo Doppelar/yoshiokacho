@@ -152,7 +152,7 @@ function SelectedMunicipalityCard({
       ) : (
         <p className="mt-2 text-sm text-muted-foreground">
           {municipality.name}
-          のみらい議会は準備中です。現在は川崎市、相模原市、葉山町を開けます。
+          のみらい議会は準備中です。現在は川崎市、相模原市、葉山町を公開しています。
         </p>
       )}
     </section>

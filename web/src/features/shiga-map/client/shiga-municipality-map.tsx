@@ -133,7 +133,8 @@ function SelectedMunicipalityCard({
         </>
       ) : (
         <p className="mt-2 text-sm text-muted-foreground">
-          {municipality.name}のみらい議会は準備中です。現在は草津市を開けます。
+          {municipality.name}
+          のみらい議会は準備中です。現在は草津市を公開しています。
         </p>
       )}
     </section>
