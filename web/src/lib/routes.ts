@@ -57,6 +57,7 @@ export const routes = {
       ? (`/takasaki?session=${encodeURIComponent(sessionId)}` as const)
       : ("/takasaki" as const),
   takasakiBillDetail: (itemId: string) => `/takasaki/bills/${itemId}` as const,
+  takasakiQuestionCounts: () => "/takasaki/questions" as const,
   terms: () => "/terms" as const,
   privacy: () => "/privacy" as const,
   developers: () => "/developers" as const,

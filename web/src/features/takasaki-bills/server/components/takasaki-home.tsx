@@ -1,6 +1,6 @@
 import "server-only";
 
-import { MessagesSquare } from "lucide-react";
+import { ArrowUpRight, MessagesSquare } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { SessionPicker } from "@/components/council/session-picker";
@@ -23,6 +23,7 @@ import {
 } from "../../shared/utils/deliberations";
 import { groupTakasakiSessionsByYear } from "../../shared/utils/group-sessions";
 import { getItemExplanation } from "../../shared/utils/item-explanations";
+import { TAKASAKI_QUESTION_COUNT_YEAR } from "../../shared/utils/question-counts";
 import { findTakasakiSession } from "../../shared/utils/sessions";
 import { tallyItemVotes } from "../../shared/utils/split-votes";
 import {
@@ -78,6 +79,17 @@ export async function TakasakiHome({
       </section>
 
       <TakasakiVoiceSummary tallies={voiceTallies} />
+
+      <Link
+        href={routes.takasakiQuestionCounts()}
+        className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-primary-accent bg-mirai-brand-mint px-4 py-3 text-mirai-brand-teal-deep transition-colors hover:bg-mirai-gradient-end"
+      >
+        <span className="inline-flex items-center gap-2 text-sm font-bold">
+          <MessagesSquare className="size-4 shrink-0" aria-hidden="true" />
+          {`議員ごとの質問回数（${TAKASAKI_QUESTION_COUNT_YEAR}）を見る`}
+        </span>
+        <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+      </Link>
 
       <SessionPicker
         heading="会期を選ぶ"
