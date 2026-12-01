@@ -6,15 +6,8 @@
  * - チャットサイドバー用のオフセットレイアウトを使用
  */
 
+import { PREFECTURE_MAP_PATH_SET } from "./prefecture-map-paths";
 import { routes } from "./routes";
-
-/** 都道府県の地図ページ（routes の *Map）のパス一覧 */
-const PREFECTURE_MAP_PATHS = new Set<string>(
-  Object.entries(routes)
-    .filter(([name]) => name.endsWith("Map"))
-    // *Map のルートはすべて引数なし
-    .map(([, route]) => (route as () => string)())
-);
 
 /**
  * 全国版（全国地図・都道府県ページ・地方版の更新履歴など）かどうかを判定。
@@ -24,7 +17,7 @@ export function isNationalEditionPage(pathname: string): boolean {
   if (pathname === routes.japanMap()) return true;
   if (pathname.startsWith(`${routes.japanMap()}/`)) return true;
   if (pathname === routes.localEditionUpdates()) return true;
-  return PREFECTURE_MAP_PATHS.has(pathname);
+  return PREFECTURE_MAP_PATH_SET.has(pathname);
 }
 
 /** メインページ（TOP、法案一覧、法案詳細）かどうかを判定 */
