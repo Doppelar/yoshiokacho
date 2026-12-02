@@ -4,6 +4,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { MUNICIPALITY_COVERAGE_REGIONS } from "../../shared/municipality-coverage-regions";
 import { PREFECTURES } from "../../shared/prefectures";
+import { excludeCompletedRegionPrefectures } from "../../shared/utils/exclude-completed-region-prefectures";
 import { getCompletedPrefectures } from "../../shared/utils/get-completed-prefectures";
 import { getCompletedRegions } from "../../shared/utils/get-completed-regions";
 
@@ -22,6 +23,11 @@ export function CompletedPrefectures() {
       : [];
   });
   if (prefectures.length === 0) return null;
+  // 地方ごと達成した県は、地方の表記にまとめてカードを出さない
+  const cards = excludeCompletedRegionPrefectures(
+    prefectures,
+    completedRegions
+  );
 
   return (
     <section
@@ -44,32 +50,39 @@ export function CompletedPrefectures() {
           </p>
         )}
       </div>
-      <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {prefectures.map((prefecture) => (
-          <li key={prefecture.id}>
-            <Link
-              href={prefecture.href as Route}
-              className="flex h-full flex-col gap-2 rounded-xl border border-primary-accent bg-mirai-brand-mint p-3 text-mirai-brand-teal-deep transition-colors hover:bg-mirai-gradient-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent"
-              aria-label={
-                prefecture.name +
-                "、全" +
-                prefecture.total +
-                "市町村掲載達成。市町村地図を見る"
-              }
-            >
-              <span className="flex items-center justify-between gap-1 font-bold">
-                {prefecture.name}
-                <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-              </span>
-              <span className="text-xs">全{prefecture.total}市町村を掲載</span>
-              <span className="inline-flex items-center gap-1 text-xs font-bold">
-                <Trophy className="size-3" aria-hidden="true" />
-                掲載率100%
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {cards.length > 0 && (
+        <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {cards.map((prefecture) => (
+            <li key={prefecture.id}>
+              <Link
+                href={prefecture.href as Route}
+                className="flex h-full flex-col gap-2 rounded-xl border border-primary-accent bg-mirai-brand-mint p-3 text-mirai-brand-teal-deep transition-colors hover:bg-mirai-gradient-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent"
+                aria-label={
+                  prefecture.name +
+                  "、全" +
+                  prefecture.total +
+                  "市町村掲載達成。市町村地図を見る"
+                }
+              >
+                <span className="flex items-center justify-between gap-1 font-bold">
+                  {prefecture.name}
+                  <ArrowUpRight
+                    className="size-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="text-xs">
+                  全{prefecture.total}市町村を掲載
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-bold">
+                  <Trophy className="size-3" aria-hidden="true" />
+                  掲載率100%
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
