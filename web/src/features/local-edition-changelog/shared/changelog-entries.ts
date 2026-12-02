@@ -20,7 +20,7 @@ export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   },
   {
     date: "2026-12-02",
-    title: "愛媛県伊予市・松前町を追加しました",
+    title: "愛媛県伊予市・松前町・久万高原町を追加しました",
     href: routes.ehimeMap(),
   },
   {
