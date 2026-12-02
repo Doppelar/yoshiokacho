@@ -12,7 +12,17 @@ const PREFECTURES = [
 const CHUGOKU: CompletedRegion = {
   region: "中国",
   label: "中国地方",
-  total: 5,
+  prefectureTotal: 5,
+  municipalityTotal: 107,
+  shortNames: ["鳥取", "島根", "岡山", "広島", "山口"],
+};
+
+const TOHOKU: CompletedRegion = {
+  region: "東北",
+  label: "東北地方",
+  prefectureTotal: 6,
+  municipalityTotal: 227,
+  shortNames: ["青森", "岩手", "宮城", "秋田", "山形", "福島"],
 };
 
 describe("地方ごと達成した県を一覧から外す", () => {
@@ -34,7 +44,7 @@ describe("地方ごと達成した県を一覧から外す", () => {
     expect(
       excludeCompletedRegionPrefectures(
         [...PREFECTURES],
-        [CHUGOKU, { region: "東北", label: "東北地方", total: 6 }]
+        [CHUGOKU, TOHOKU]
       ).map((item) => item.name)
     ).toEqual(["長野県"]);
   });

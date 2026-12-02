@@ -6,11 +6,12 @@ import { getCompletedRegions } from "./get-completed-regions";
 
 function createPrefecture(
   id: string,
-  region: Prefecture["region"]
+  region: Prefecture["region"],
+  name = id
 ): Prefecture {
   return {
     id,
-    name: id,
+    name,
     region,
     lon: 0,
     lat: 0,
@@ -23,21 +24,33 @@ function createPrefecture(
 describe("地方単位の全市町村掲載達成", () => {
   it("所属する県がすべて達成した地方だけを返す", () => {
     const prefectures = [
-      createPrefecture("tottori", "中国"),
-      createPrefecture("shimane", "中国"),
-      createPrefecture("kagawa", "四国"),
-      createPrefecture("ehime", "四国"),
+      createPrefecture("tottori", "中国", "鳥取県"),
+      createPrefecture("shimane", "中国", "島根県"),
+      createPrefecture("kagawa", "四国", "香川県"),
+      createPrefecture("ehime", "四国", "愛媛県"),
     ];
     expect(
-      getCompletedRegions(prefectures, ["tottori", "shimane", "kagawa"])
-    ).toEqual([{ region: "中国", label: "中国地方", total: 2 }]);
+      getCompletedRegions(prefectures, [
+        { prefectureId: "tottori", total: 19 },
+        { prefectureId: "shimane", total: 19 },
+        { prefectureId: "kagawa", total: 17 },
+      ])
+    ).toEqual([
+      {
+        region: "中国",
+        label: "中国地方",
+        prefectureTotal: 2,
+        municipalityTotal: 38,
+        shortNames: ["鳥取", "島根"],
+      },
+    ]);
   });
 
   it("1県しかない地方は対象外", () => {
     expect(
       getCompletedRegions(
-        [createPrefecture("hokkaido", "北海道")],
-        ["hokkaido"]
+        [createPrefecture("hokkaido", "北海道", "北海道")],
+        [{ prefectureId: "hokkaido", total: 179 }]
       )
     ).toEqual([]);
   });
@@ -46,21 +59,28 @@ describe("地方単位の全市町村掲載達成", () => {
     expect(
       getCompletedRegions(
         [
-          createPrefecture("tottori", "中国"),
-          createPrefecture("oita", "九州・沖縄"),
+          createPrefecture("tottori", "中国", "鳥取県"),
+          createPrefecture("oita", "九州・沖縄", "大分県"),
         ],
-        ["tottori"]
+        [{ prefectureId: "tottori", total: 19 }]
       )
     ).toEqual([]);
   });
 
-  it("実データでは中国地方だけが達成している", () => {
-    const completed = getCompletedPrefectures(MUNICIPALITY_COVERAGE_REGIONS);
+  it("実データでは中国地方だけが達成し、全5県107市町村になる", () => {
     expect(
       getCompletedRegions(
         PREFECTURES,
-        completed.map((item) => item.prefectureId)
+        getCompletedPrefectures(MUNICIPALITY_COVERAGE_REGIONS)
       )
-    ).toEqual([{ region: "中国", label: "中国地方", total: 5 }]);
+    ).toEqual([
+      {
+        region: "中国",
+        label: "中国地方",
+        prefectureTotal: 5,
+        municipalityTotal: 107,
+        shortNames: ["鳥取", "島根", "岡山", "広島", "山口"],
+      },
+    ]);
   });
 });
