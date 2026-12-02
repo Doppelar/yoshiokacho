@@ -119,7 +119,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 57.008,
     mapY: 47.313,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mierumirai-kumakogen-cho-ban-fxi6oixx0exirz/f4D9Daw8mUk2l6JeJ8y4J53Jd-MGwX31thEvGX7NFoU",
+    external: true,
   },
   {
     id: "38401",
