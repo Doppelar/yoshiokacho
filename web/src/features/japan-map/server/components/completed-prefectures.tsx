@@ -10,10 +10,7 @@ import { getCompletedRegions } from "../../shared/utils/get-completed-regions";
 
 export function CompletedPrefectures() {
   const completed = getCompletedPrefectures(MUNICIPALITY_COVERAGE_REGIONS);
-  const completedRegions = getCompletedRegions(
-    PREFECTURES,
-    completed.map((item) => item.prefectureId)
-  );
+  const completedRegions = getCompletedRegions(PREFECTURES, completed);
   const prefectures = PREFECTURES.flatMap((prefecture) => {
     const coverage = completed.find(
       (item) => item.prefectureId === prefecture.id
@@ -42,14 +39,26 @@ export function CompletedPrefectures() {
         <p className="text-sm font-bold text-primary-accent">
           {prefectures.length}県で達成
         </p>
-        {completedRegions.length > 0 && (
-          <p className="inline-flex items-center gap-1.5 rounded-full border border-primary-accent bg-mirai-brand-mint px-3 py-1 text-sm font-bold text-mirai-brand-teal-deep">
-            {completedRegions
-              .map((item) => `${item.label}は全${item.total}県で達成！`)
-              .join(" ")}
-          </p>
-        )}
       </div>
+      {completedRegions.length > 0 && (
+        <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {completedRegions.map((region) => (
+            <li
+              key={region.region}
+              className="flex flex-col gap-2 rounded-xl border-2 border-primary-accent bg-mirai-brand-mint p-3 text-mirai-brand-teal-deep"
+            >
+              <span className="inline-flex items-center gap-1.5 font-bold">
+                <Trophy className="size-4 shrink-0" aria-hidden="true" />
+                {`${region.label}は全${region.prefectureTotal}県で達成！`}
+              </span>
+              <span className="text-xs">
+                {`${region.shortNames.join("・")}の全${region.municipalityTotal}市町村を掲載`}
+              </span>
+              <span className="text-xs font-bold">掲載率100%</span>
+            </li>
+          ))}
+        </ul>
+      )}
       {cards.length > 0 && (
         <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {cards.map((prefecture) => (
