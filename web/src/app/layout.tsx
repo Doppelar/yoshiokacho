@@ -76,6 +76,10 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  // Google Search Console の所有権確認。消すと登録が外れる
+  verification: {
+    google: "Q6WNCju5u5PkOFaHEJC_-pN9oFcOK4tbqQWbo0JxcS0",
+  },
 };
 
 export const viewport: Viewport = {
