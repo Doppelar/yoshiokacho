@@ -315,8 +315,11 @@ export const OTA_BILLS: readonly OtaBill[] = buildOtaBills(
   OTA_MEMBER_VOTES
 );
 
+/** 議案IDの索引。全議案を毎回走査しないよう、モジュール読み込み時に1度だけ作る */
+const OTA_BILLS_BY_ID = new Map(OTA_BILLS.map((bill) => [bill.id, bill]));
+
 export function getOtaBillById(id: string): OtaBill | undefined {
-  return OTA_BILLS.find((bill) => bill.id === id);
+  return OTA_BILLS_BY_ID.get(id);
 }
 
 export function getOtaSession(sessionId?: string) {

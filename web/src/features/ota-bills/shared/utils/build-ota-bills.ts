@@ -90,12 +90,19 @@ export function buildOtaBills(
       ]
         .filter((line) => line !== null)
         .join("\n\n");
-      const enrich = (body: string | null | undefined) => {
-        if (!body) return officialBody;
-        const corrected =
-          session.id === "2026-09" ? updateOtaDecisionText(body) : body;
-        return `${officialBody}\n\n${corrected}`;
+      /** 古い採決の記述を直した解説。解説のない議案は null */
+      const explain = (body: string | null | undefined) => {
+        if (!body) return null;
+        return session.id === "2026-09" ? updateOtaDecisionText(body) : body;
       };
+      const explanations = {
+        normal: explain(legacy?.normal),
+        hard: explain(legacy?.hard),
+      };
+      const enrich = (explanation: string | null) =>
+        explanation === null
+          ? officialBody
+          : `${officialBody}\n\n${explanation}`;
       return {
         id:
           legacy?.id ??
@@ -116,8 +123,9 @@ export function buildOtaBills(
           item.number
         ),
         thumbnailUrl: legacy?.thumbnailUrl ?? null,
-        normal: enrich(legacy?.normal),
-        hard: enrich(legacy?.hard),
+        explanations,
+        normal: enrich(explanations.normal),
+        hard: enrich(explanations.hard),
         sources: [...new Set([item.sourceUrl, ...(legacy?.sources ?? [])])],
       };
     })

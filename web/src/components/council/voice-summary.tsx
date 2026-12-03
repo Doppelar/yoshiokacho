@@ -1,11 +1,18 @@
+// 議会の全議案データを静的に読むので、クライアントバンドルに載らないようにする
 import "server-only";
 
 import { Bot, MessageSquare, Users } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { STANCE_LABELS } from "@/features/bill-public-opinions/shared/utils/opinion-input";
 import {
+  COUNCILS,
+  type CouncilId,
+} from "@/features/council-item-opinions/shared/utils/councils";
+import {
   countTotal,
+  countVoiceTotal,
   formatStanceCounts,
   rankItemsByVoices,
   type StanceCounts,
@@ -13,30 +20,41 @@ import {
   type VoiceTallies,
   type VoiceTally,
 } from "@/features/council-voice-tally/shared/utils/voice-tally";
-import { routes } from "@/lib/routes";
-import { findTakasakiItem } from "../../shared/utils/sessions";
-import { formatItemName } from "../../shared/utils/votes";
 
 /** トップに並べる「声が多い議案」の件数 */
 const TOP_ITEM_LIMIT = 5;
 
-/** 高崎市トップの「集まった声」。AIインタビューと意見投稿を分けて数える */
-export function TakasakiVoiceSummary({ tallies }: { tallies: VoiceTallies }) {
+/**
+ * 議会トップの「集まった声」。AIインタビューと意見投稿を分けて数える。
+ * 議案の表示名とリンク先は COUNCILS から引く。
+ */
+export function CouncilVoiceSummary({
+  council,
+  tallies,
+}: {
+  council: CouncilId;
+  tallies: VoiceTallies;
+}) {
   const total = sumVoiceTallies(tallies);
+  // まだ声が1件も届いていない議会で「0件」だけの枠を出さない
+  if (countVoiceTotal(total) === 0) return null;
+  const { itemLabel, itemPath } = COUNCILS[council];
   const topItems = rankItemsByVoices(tallies, TOP_ITEM_LIMIT).flatMap(
     (itemId) => {
-      const found = findTakasakiItem(itemId);
-      return found ? [{ ...found, tally: tallies[itemId] }] : [];
+      const label = itemLabel(itemId);
+      return label === null
+        ? []
+        : [{ itemId, label, href: itemPath(itemId), tally: tallies[itemId] }];
     }
   );
 
   return (
     <section
-      aria-labelledby="takasaki-voices-heading"
+      aria-labelledby="council-voices-heading"
       className="mt-8 rounded-2xl border bg-white p-5"
     >
       <h2
-        id="takasaki-voices-heading"
+        id="council-voices-heading"
         className="flex items-center gap-2 text-lg font-bold"
       >
         <Users className="size-5" aria-hidden />
@@ -63,13 +81,13 @@ export function TakasakiVoiceSummary({ tallies }: { tallies: VoiceTallies }) {
         <div className="mt-5">
           <h3 className="text-sm font-bold">声が多く集まっている議案</h3>
           <ul className="mt-2 divide-y">
-            {topItems.map(({ item, tally }) => (
-              <li key={item.id} className="py-3">
+            {topItems.map(({ itemId, label, href, tally }) => (
+              <li key={itemId} className="py-3">
                 <Link
-                  href={routes.takasakiBillDetail(item.id) as Route}
+                  href={href as Route}
                   className="font-bold underline underline-offset-2"
                 >
-                  {formatItemName(item)} {item.title}
+                  {label}
                 </Link>
                 <VoiceCounts tally={tally} className="mt-1" />
               </li>
@@ -86,7 +104,7 @@ function TotalCard({
   label,
   counts,
 }: {
-  icon: React.ReactNode;
+  icon: ReactNode;
   label: string;
   counts: StanceCounts;
 }) {

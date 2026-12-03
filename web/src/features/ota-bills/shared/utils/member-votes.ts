@@ -4,6 +4,7 @@ import type {
   OtaMemberVoteTally,
   OtaNotVoting,
 } from "../types/ota-bill";
+import { isOtaSplitVote } from "./votes";
 
 /** 採決に加わらなかった議員の区分（賛否の公表の記号の意味） */
 const NOT_VOTING_LABELS: Readonly<Record<string, string>> = {
@@ -80,11 +81,18 @@ export function tallyOtaMemberVotes(
   };
 }
 
-/** 一覧のカードに添える「（賛成多数：賛成27・反対1）」。議員別の賛否がなければ空文字 */
+/**
+ * 一覧のカードに添える「（賛成多数：賛成27・反対1）」。
+ * 議員別の賛否が公表されていない会期は人数を補わず「（賛成多数）」とだけ添える。
+ * 全会一致（賛成全員）は議決結果だけで足りるので何も添えない。
+ */
 export function formatOtaVoteSummary(
   bill: Pick<OtaBill, "vote" | "memberVotes">
 ): string {
-  if (!bill.memberVotes || !bill.vote) return "";
+  if (!bill.vote) return "";
+  if (!bill.memberVotes) {
+    return isOtaSplitVote(bill) ? `（${bill.vote}）` : "";
+  }
   const { forCount, againstCount } = bill.memberVotes.tally;
   return `（${bill.vote}：賛成${forCount}・反対${againstCount}）`;
 }

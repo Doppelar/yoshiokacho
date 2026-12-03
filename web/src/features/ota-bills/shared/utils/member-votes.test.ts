@@ -68,9 +68,22 @@ describe("formatOtaVoteSummary", () => {
     ).toBe("（賛成多数：賛成3・反対2）");
   });
 
-  it("議員別の賛否がなければ空文字", () => {
+  it("全会一致で議員別の賛否がなければ空文字", () => {
     expect(formatOtaVoteSummary({ vote: "賛成全員", memberVotes: null })).toBe(
       ""
     );
+  });
+
+  it("議員別の賛否がない会期でも、賛否が分かれたことは添える", () => {
+    expect(formatOtaVoteSummary({ vote: "賛成多数", memberVotes: null })).toBe(
+      "（賛成多数）"
+    );
+    expect(formatOtaVoteSummary({ vote: "賛成少数", memberVotes: null })).toBe(
+      "（賛成少数）"
+    );
+  });
+
+  it("採決のない報告には何も添えない", () => {
+    expect(formatOtaVoteSummary({ vote: null, memberVotes: null })).toBe("");
   });
 });

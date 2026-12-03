@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  COUNCILS,
   getCouncilItemPathForBill,
   isCouncilId,
   parseCouncilItemOpinionInput,
@@ -30,6 +31,20 @@ describe("parseCouncilItemOpinionInput", () => {
     });
   });
 
+  it("太田市に実在する議案への意見を受け付ける", () => {
+    expect(parseCouncilItemOpinionInput("ota", "92", fields)).toEqual({
+      ok: true,
+      value: {
+        council: "ota",
+        itemId: "92",
+        commenterType: "citizen",
+        stance: "for",
+        residence: "in_town",
+        body: "賛成です。",
+      },
+    });
+  });
+
   it("存在しない議会・議案は受け付けない", () => {
     expect(
       parseCouncilItemOpinionInput("unknown", "r8-4-gian-54", fields).ok
@@ -52,7 +67,25 @@ describe("parseCouncilItemOpinionInput", () => {
 describe("isCouncilId", () => {
   it("登録済みの議会だけ true を返す", () => {
     expect(isCouncilId("takasaki")).toBe(true);
+    expect(isCouncilId("ota")).toBe(true);
     expect(isCouncilId("toString")).toBe(false);
+  });
+});
+
+describe("COUNCILS.itemLabel", () => {
+  it("高崎市は「議案第54号 ○○」のように議案名とタイトルをつなぐ", () => {
+    expect(COUNCILS.takasaki.itemLabel("r8-4-gian-54")).toMatch(
+      /^議案第54号 .+/
+    );
+  });
+
+  it("太田市は「議案第92号 ○○」のように議案名とタイトルをつなぐ", () => {
+    expect(COUNCILS.ota.itemLabel("92")).toMatch(/^議案第92号 .+/);
+  });
+
+  it("静的データにない議案は null を返す", () => {
+    expect(COUNCILS.takasaki.itemLabel("no-such-item")).toBeNull();
+    expect(COUNCILS.ota.itemLabel("no-such-item")).toBeNull();
   });
 });
 
@@ -62,6 +95,14 @@ describe("toCouncilBillSlug / getCouncilItemPathForBill", () => {
     expect(slug).toBe("takasaki-r8-4-gian-54");
     expect(getCouncilItemPathForBill({ council: "takasaki", slug })).toBe(
       "/takasaki/bills/r8-4-gian-54"
+    );
+  });
+
+  it("太田市の議案の slug から議案ページのパスに戻せる", () => {
+    const slug = toCouncilBillSlug("ota", "92");
+    expect(slug).toBe("ota-92");
+    expect(getCouncilItemPathForBill({ council: "ota", slug })).toBe(
+      "/ota/bills/92"
     );
   });
 

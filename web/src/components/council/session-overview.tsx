@@ -1,7 +1,6 @@
-import "server-only";
+import type { SessionResultTally } from "@/lib/council/session-tally";
 
-import type { SessionResultTally } from "../../shared/utils/votes";
-
+/** 賛否が分かれた議案を並べるセクションの、ページ内リンク先 */
 export const SPLIT_ITEMS_SECTION_ID = "split-items";
 
 function Stat({ label, count }: { label: string; count: number }) {
@@ -17,7 +16,7 @@ function Stat({ label, count }: { label: string; count: number }) {
 }
 
 /** 会期の総まとめ。何件が審議され、どう決まり、賛否が分かれたのは何件か */
-export function TakasakiSessionOverview({
+export function CouncilSessionOverview({
   tally,
   unanimityConfirmed,
 }: {

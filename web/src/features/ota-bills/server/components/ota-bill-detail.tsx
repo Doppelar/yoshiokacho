@@ -4,8 +4,10 @@ import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Container } from "@/components/layouts/container";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
+import { CouncilItemOpinionSection } from "@/features/council-item-opinions/server/components/council-item-opinion-section";
 import { getOtaBillById } from "@/features/ota-bills/shared/bills";
 import { AI_SUMMARY_DISCLAIMER } from "@/lib/disclaimers";
 import { routes } from "@/lib/routes";
@@ -56,6 +58,13 @@ export async function OtaBillDetail({ id }: { id: string }) {
       </section>
 
       {bill.memberVotes && <OtaMemberVotes {...bill.memberVotes} />}
+
+      <div className="mt-10">
+        {/* DB確認を待たずにページ本体を表示する */}
+        <Suspense fallback={null}>
+          <CouncilItemOpinionSection council="ota" itemId={bill.id} />
+        </Suspense>
+      </div>
 
       {bill.sources.length > 0 && (
         <div className="mt-8 space-y-2">

@@ -41,6 +41,11 @@ export type OtaBill = Omit<OtaLegacyBill, "status"> & {
   vote: string | null;
   /** 賛否が分かれた議案の議員別の賛否。全会一致や賛否の公表がない会期は null */
   memberVotes: OtaMemberVotes | null;
+  /**
+   * 公式の議決情報を除いた、わかりやすい解説だけの本文。一覧カードの要約に使う。
+   * 解説のない議案は null
+   */
+  explanations: { normal: string | null; hard: string | null };
 };
 
 export type OtaCouncilMember = {
