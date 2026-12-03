@@ -3,7 +3,15 @@ import "server-only";
 import { ArrowUpRight, MessagesSquare } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
+import {
+  CouncilSessionOverview,
+  SPLIT_ITEMS_SECTION_ID,
+} from "@/components/council/session-overview";
 import { SessionPicker } from "@/components/council/session-picker";
+import {
+  CouncilVoiceSummary,
+  VoiceCounts,
+} from "@/components/council/voice-summary";
 import { Container } from "@/components/layouts/container";
 import { Card } from "@/components/ui/card";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
@@ -23,7 +31,10 @@ import {
 } from "../../shared/utils/deliberations";
 import { groupTakasakiSessionsByYear } from "../../shared/utils/group-sessions";
 import { getItemExplanation } from "../../shared/utils/item-explanations";
-import { findTakasakiSession } from "../../shared/utils/sessions";
+import {
+  findTakasakiItem,
+  findTakasakiSession,
+} from "../../shared/utils/sessions";
 import { tallyItemVotes } from "../../shared/utils/split-votes";
 import {
   formatItemName,
@@ -40,11 +51,6 @@ import {
   TakasakiGeneralQuestions,
 } from "./takasaki-general-questions";
 import { TakasakiItemIllustration } from "./takasaki-item-illustration";
-import {
-  SPLIT_ITEMS_SECTION_ID,
-  TakasakiSessionOverview,
-} from "./takasaki-session-overview";
-import { TakasakiVoiceSummary, VoiceCounts } from "./takasaki-voice-summary";
 
 export async function TakasakiHome({
   sessionId,
@@ -77,7 +83,7 @@ export async function TakasakiHome({
         </p>
       </section>
 
-      <TakasakiVoiceSummary tallies={voiceTallies} />
+      <CouncilVoiceSummary council="takasaki" tallies={voiceTallies} />
 
       <Link
         href={routes.takasakiQuestionCounts()}
@@ -114,7 +120,7 @@ export async function TakasakiHome({
         )}
       </section>
 
-      <TakasakiSessionOverview
+      <CouncilSessionOverview
         tally={tallySessionResults(session.items)}
         unanimityConfirmed={isUnanimityConfirmed(session)}
       />

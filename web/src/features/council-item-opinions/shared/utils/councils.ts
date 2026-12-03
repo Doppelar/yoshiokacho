@@ -9,7 +9,9 @@ import {
   IRYO_TOPIC_ID,
   NATIONAL_COUNCIL,
 } from "@/features/iryo-forum/shared/forum";
+import { getOtaBillById } from "@/features/ota-bills/shared/bills";
 import { findTakasakiItem } from "@/features/takasaki-bills/shared/utils/sessions";
+import { formatItemName } from "@/features/takasaki-bills/shared/utils/votes";
 import { routes } from "@/lib/routes";
 
 type CouncilConfig = {
@@ -17,6 +19,8 @@ type CouncilConfig = {
   residenceLabels: Record<Residence, string>;
   /** 静的データに存在する議案か */
   hasItem: (itemId: string) => boolean;
+  /** 「議案第54号 ○○について」のような一覧向けの表示名。ない議案は null */
+  itemLabel: (itemId: string) => string | null;
   /** 議案ページのパス（投稿後の再検証に使う） */
   itemPath: (itemId: string) => string;
 };
@@ -26,7 +30,20 @@ export const COUNCILS = {
   takasaki: {
     residenceLabels: { in_town: "市内", out_of_town: "市外" },
     hasItem: (itemId) => findTakasakiItem(itemId) !== undefined,
+    itemLabel: (itemId) => {
+      const found = findTakasakiItem(itemId);
+      return found ? `${formatItemName(found.item)} ${found.item.title}` : null;
+    },
     itemPath: routes.takasakiBillDetail,
+  },
+  ota: {
+    residenceLabels: { in_town: "市内", out_of_town: "市外" },
+    hasItem: (itemId) => getOtaBillById(itemId) !== undefined,
+    itemLabel: (itemId) => {
+      const bill = getOtaBillById(itemId);
+      return bill ? `${bill.name} ${bill.officialName}` : null;
+    },
+    itemPath: routes.otaBillDetail,
   },
 } as const satisfies Record<string, CouncilConfig>;
 

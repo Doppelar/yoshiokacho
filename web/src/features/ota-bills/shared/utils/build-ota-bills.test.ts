@@ -46,6 +46,19 @@ describe("太田市の公式議決結果の反映", () => {
     expect(bill.hard).not.toMatch(/賛成\d+|反対\d+/);
   });
 
+  it("解説だけの本文を、公式の議決情報を抜いて持つ", () => {
+    const [bill] = buildOtaBills([session], [legacy]);
+    expect(bill.explanations.normal).toContain("約34億7,281万円");
+    expect(bill.explanations.normal).not.toContain("公式結果：");
+    expect(bill.explanations.hard).not.toMatch(/採決予定|未確定|審議中/);
+  });
+
+  it("解説のない議案は explanations が null になる", () => {
+    const bills = buildOtaBills([{ ...session, id: "2025-09" }], [legacy]);
+    expect(bills[0].explanations).toEqual({ normal: null, hard: null });
+    expect(bills[0].normal).toContain("公式結果：");
+  });
+
   it("別会期の同じ番号を既存の数値IDと混同しない", () => {
     const previousSession = { ...session, id: "2025-09" };
     const bills = buildOtaBills([session, previousSession], [legacy]);

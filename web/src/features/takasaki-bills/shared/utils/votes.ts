@@ -1,3 +1,8 @@
+import {
+  type ItemOutcome,
+  type SessionResultTally,
+  tallyCouncilResults,
+} from "@/lib/council/session-tally";
 import type {
   TakasakiItem,
   TakasakiItemKind,
@@ -131,50 +136,21 @@ export function sortItemsForDisplay(
   });
 }
 
-export type SessionResultTally = {
-  total: number;
-  /** 可決・同意・承認・認定など */
-  passed: number;
-  /** 不採択・否決 */
-  rejected: number;
-  /** 採決のない報告 */
-  reports: number;
-  /** 継続審査など、この会期で結論が出ていないもの */
-  undecided: number;
-  /** 採決したもののうち、賛否が分かれた記録・記載がないもの */
-  unanimous: number;
-  /** 採決したもののうち賛否が分かれたもの */
-  split: number;
-};
-
 /** 会期の議案等を、可決・不採択・報告と、全会一致・賛否が分かれたものに数え分ける */
 export function tallySessionResults(
   items: readonly Pick<TakasakiItem, "result" | "rollCall">[]
 ): SessionResultTally {
-  const tally: SessionResultTally = {
-    total: items.length,
-    passed: 0,
-    rejected: 0,
-    reports: 0,
-    undecided: 0,
-    unanimous: 0,
-    split: 0,
-  };
-  for (const item of items) {
-    if (item.result === null) {
-      tally.reports++;
-      continue;
-    }
-    if (item.result === NO_DECISION_RESULT) {
-      tally.undecided++;
-      continue;
-    }
-    if (REJECTED_RESULT_PATTERN.test(item.result)) tally.rejected++;
-    else tally.passed++;
-    if (isSplitVote(item)) tally.split++;
-    else tally.unanimous++;
-  }
-  return tally;
+  return tallyCouncilResults(items, (item) => ({
+    outcome: classifyTakasakiOutcome(item.result),
+    split: isSplitVote(item),
+  }));
+}
+
+/** 公式の審議結果一覧の記載から、議決結果の区分を決める */
+function classifyTakasakiOutcome(result: string | null): ItemOutcome {
+  if (result === null) return "report";
+  if (result === NO_DECISION_RESULT) return "undecided";
+  return REJECTED_RESULT_PATTERN.test(result) ? "rejected" : "passed";
 }
 
 /**
