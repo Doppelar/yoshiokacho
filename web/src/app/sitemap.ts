@@ -16,6 +16,7 @@ const STATIC_PATHS: readonly { path: string; priority: number }[] = [
   { path: routes.takasakiHome(), priority: 0.8 },
   { path: routes.takasakiQuestionCounts(), priority: 0.7 },
   { path: routes.otaHome(), priority: 0.8 },
+  { path: routes.otaQuestionCounts(), priority: 0.7 },
   ...PREFECTURE_MAP_PATHS.map((path) => ({ path, priority: 0.7 })),
 ];
 

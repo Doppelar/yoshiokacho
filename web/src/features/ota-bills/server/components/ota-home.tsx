@@ -1,5 +1,6 @@
 import "server-only";
 
+import { ArrowUpRight, MessagesSquare } from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -60,6 +61,17 @@ export async function OtaHome({ sessionId }: { sessionId?: string }) {
       </section>
 
       <CouncilVoiceSummary council="ota" tallies={voiceTallies} />
+
+      <Link
+        href={routes.otaQuestionCounts()}
+        className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-primary-accent bg-mirai-brand-mint px-4 py-3 text-mirai-brand-teal-deep transition-colors hover:bg-mirai-gradient-end"
+      >
+        <span className="inline-flex items-center gap-2 text-sm font-bold">
+          <MessagesSquare className="size-4 shrink-0" aria-hidden="true" />
+          議員ごとの質問回数と内容を見る
+        </span>
+        <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+      </Link>
 
       <SessionPicker
         heading="会期を選ぶ"
