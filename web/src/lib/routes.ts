@@ -52,6 +52,7 @@ export const routes = {
       ? (`/ota?session=${encodeURIComponent(sessionId)}` as const)
       : ("/ota" as const),
   otaBillDetail: (billId: string) => `/ota/bills/${billId}` as const,
+  otaQuestionCounts: () => "/ota/questions" as const,
   takasakiHome: (sessionId?: string) =>
     sessionId
       ? (`/takasaki?session=${encodeURIComponent(sessionId)}` as const)

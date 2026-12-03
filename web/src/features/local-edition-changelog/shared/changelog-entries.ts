@@ -13,6 +13,12 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-03",
+    title:
+      "みらい議会＠太田市に、議員ごとの質問回数と質問内容のページを追加しました",
+    href: routes.otaQuestionCounts(),
+  },
+  {
     date: "2026-12-02",
     title:
       "みらい議会＠高崎市に、議員ごとの質問回数と質問内容のページを追加しました",

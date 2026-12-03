@@ -48,6 +48,27 @@ export type OtaBill = Omit<OtaLegacyBill, "status"> & {
   explanations: { normal: string | null; hard: string | null };
 };
 
+/** 一般質問の項目。小項目に分けて通告されたものは subTopics に持つ */
+export type OtaQuestionTopic = {
+  title: string;
+  /** 「（１）…」のような内訳。分けていない項目では省く */
+  subTopics?: readonly string[];
+};
+
+/** 一般質問で、ある議員がある日に取り上げた質問 */
+export type OtaGeneralQuestion = {
+  /** 「令和8年12月定例会」 */
+  sessionName: string;
+  /** 一般質問が行われた日（YYYY-MM-DD） */
+  date: string;
+  /** 質問した議員。議員名簿の表記に合わせる */
+  member: string;
+  /** その日の会議録。まだ公開されていない回では省く */
+  minutesUrl?: string;
+  /** その日に取り上げた質問の項目 */
+  topics: readonly OtaQuestionTopic[];
+};
+
 export type OtaCouncilMember = {
   name: string;
   faction: string;
