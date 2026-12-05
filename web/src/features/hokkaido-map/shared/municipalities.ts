@@ -9,7 +9,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 28.3,
     mapY: 59.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://gikai.ezocivic.tech/",
+    external: true,
   },
   {
     id: "01202",
