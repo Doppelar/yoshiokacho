@@ -21,7 +21,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "市",
     mapX: 50.8,
     mapY: 13.9,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-nara-shi-xpxk7axsxkxkxgxbxzr/r96HIZXIrW475u6rFMPga2wYJlGUlxNSVY0Z7jbSU4g",
+    external: true,
   },
   {
     id: "yamatotakada",
@@ -85,7 +87,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "市",
     mapX: 27.1,
     mapY: 10.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-ikoma-shi-pxq7axsk6xwxjexp/xI30iSEIh0VTKMsA3iG6IMydA_vXiqgx-IL8r7k_nUY",
+    external: true,
   },
   {
     id: "kashiba",

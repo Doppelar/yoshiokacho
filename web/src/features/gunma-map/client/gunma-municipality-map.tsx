@@ -14,6 +14,8 @@ import {
   PROVISIONAL_LABEL,
   ProvisionalLegend,
 } from "@/features/region-map/client/provisional-mark";
+import { MuseMark } from "@/features/region-map/shared/components/muse-mark";
+import { isMuseUrl } from "@/features/region-map/shared/utils/is-muse-url";
 import {
   countProvisionalEditions,
   isProvisionalEdition,
@@ -158,6 +160,19 @@ function SelectedMunicipalityCard({
               </Link>
             )}
           </Button>
+          {municipality.museHref && (
+            <p className="mt-3 text-sm">
+              <a
+                href={municipality.museHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline underline-offset-2 hover:opacity-80"
+              >
+                みらい議会＠{municipality.name}（MUSE版）を見る
+                {isMuseUrl(municipality.museHref) && <MuseMark />}
+              </a>
+            </p>
+          )}
         </>
       ) : (
         <p className="mt-2 text-sm text-muted-foreground">

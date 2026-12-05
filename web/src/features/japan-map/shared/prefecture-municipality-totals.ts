@@ -15,6 +15,7 @@ export const PREFECTURE_MUNICIPALITY_TOTALS: Readonly<Record<string, number>> =
     toyama: 15,
     hyogo: 41,
     ishikawa: 19,
+    iwate: 33,
     kanagawa: 33,
     kyoto: 26,
     mie: 29,

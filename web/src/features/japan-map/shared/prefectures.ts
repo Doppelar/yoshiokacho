@@ -56,7 +56,8 @@ export const PREFECTURES: readonly Prefecture[] = [
     lat: 39.7,
     mapX: 95,
     mapY: 24,
-    status: "upcoming",
+    status: "live",
+    href: routes.iwateMap(),
   },
   {
     id: "miyagi",
