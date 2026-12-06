@@ -300,7 +300,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "町",
     mapX: 42.2,
     mapY: 28.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-aikawa-machi-xlz6xwyxpaxpxoxy1/MPkKP2l7sQ8p51VU0lk8-it_12dpQYtiJ846YVEIamM",
+    external: true,
   },
   {
     id: "kiyokawa",
