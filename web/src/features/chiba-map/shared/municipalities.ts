@@ -58,7 +58,9 @@ export const CHIBA_MUNICIPALITIES: readonly ChibaMunicipality[] = [
     type: "市",
     mapX: 23.9,
     mapY: 60.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kisarazu-shi-ov6xmy0xrxdah4/h387qvmIXFdX0UaZNLDONsvFcqqd0jK1tVnvwqLo4r8",
+    external: true,
   },
   {
     id: "matsudo",
@@ -178,7 +180,9 @@ export const CHIBA_MUNICIPALITIES: readonly ChibaMunicipality[] = [
     type: "市",
     mapX: 31.2,
     mapY: 79,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kamogawa-shi-ixj6xmy5sjxukxe/A76H2jf2QBAKgodfxR-zJ8qZDmaTkP4cctpdDaHry18",
+    external: true,
   },
   {
     id: "kamagaya",

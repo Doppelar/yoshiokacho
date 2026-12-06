@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-06",
+    title:
+      "神奈川県箱根町・真鶴町、千葉県木更津市・鴨川市、奈良県大和高田市・桜井市・葛城市・斑鳩町・田原本町・広陵町を追加しました",
+    href: routes.japanMap(),
+  },
+  {
+    date: "2026-12-06",
     title: "神奈川県愛川町を追加しました",
     href: routes.kanagawaMap(),
   },

@@ -1,14 +1,42 @@
 import { describe, expect, it } from "vitest";
 import { CHIBA_MUNICIPALITIES } from "./municipalities";
 
+/** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
+const LIVE_SITES = [
+  [
+    "木更津市",
+    "kisarazu",
+    "https://muse.ai/s/mirai-gikai-kisarazu-shi-ov6xmy0xrxdah4/h387qvmIXFdX0UaZNLDONsvFcqqd0jK1tVnvwqLo4r8",
+  ],
+  [
+    "鴨川市",
+    "kamogawa",
+    "https://muse.ai/s/mirai-gikai-kamogawa-shi-ixj6xmy5sjxukxe/A76H2jf2QBAKgodfxR-zJ8qZDmaTkP4cctpdDaHry18",
+  ],
+  ["君津市", "kimitsu", "https://mirai-gikai-kimitsu-web.vercel.app/"],
+  [
+    "富津市",
+    "futtsu",
+    "https://muse.ai/s/mirai-gikai-futtsu-shi-lxn6xmcixoxnxyxo7/i_iVHWTyf0ODv_HJuFGJLj0Dlzf_zHaGs66JM5H9a7w",
+  ],
+  ["いすみ市", "isumi", "https://shigikai-watch-z5ws.vercel.app/"],
+] as const;
+
 describe("千葉県の市町村への公開リンク", () => {
-  it("富津市を指定されたサイトへ案内する", () => {
-    expect(
-      CHIBA_MUNICIPALITIES.find((item) => item.id === "futtsu")
-    ).toMatchObject({
+  it.each(LIVE_SITES)("%sを指定されたサイトへ案内する", (name, id, href) => {
+    expect(CHIBA_MUNICIPALITIES.find((item) => item.id === id)).toMatchObject({
+      name,
       status: "live",
-      href: "https://muse.ai/s/mirai-gikai-futtsu-shi-lxn6xmcixoxnxyxo7/i_iVHWTyf0ODv_HJuFGJLj0Dlzf_zHaGs66JM5H9a7w",
+      href,
       external: true,
     });
+  });
+
+  it("公開済みはここに挙げた市町村だけにする", () => {
+    expect(
+      CHIBA_MUNICIPALITIES.filter((item) => item.status === "live").map(
+        (item) => item.name
+      )
+    ).toEqual(LIVE_SITES.map(([name]) => name));
   });
 });
