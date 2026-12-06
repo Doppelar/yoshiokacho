@@ -52,6 +52,11 @@ const LIVE_SITES = [
   ],
   ["葉山町", "hayama", "https://hayama-gikai-web.vercel.app/"],
   [
+    "愛川町",
+    "aikawa",
+    "https://muse.ai/s/mirai-gikai-aikawa-machi-xlz6xwyxpaxpxoxy1/MPkKP2l7sQ8p51VU0lk8-it_12dpQYtiJ846YVEIamM",
+  ],
+  [
     "清川村",
     "kiyokawa",
     "https://muse.ai/s/mirai-gikai-kiyokawa-mura-xfxb6xwwbvwxvn5/lraSjaQKsjah00vpwEzJEo8bdy8zmrJ1g6s3qK0PVdI",
