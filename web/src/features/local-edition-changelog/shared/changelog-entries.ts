@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-06",
+    title: "奈良県御所市・平群町・三郷町を追加しました",
+    href: routes.naraMap(),
+  },
+  {
+    date: "2026-12-06",
     title: "奈良県五條市・宇陀市・王寺町を追加しました",
     href: routes.naraMap(),
   },
