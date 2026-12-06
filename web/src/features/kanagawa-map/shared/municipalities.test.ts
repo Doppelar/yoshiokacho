@@ -41,6 +41,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-ayase-shi-hv6xwvxxnm2hxf/Y2aSZFEaF0T04ltbnb8yaYapB7Kcby4TTVLTvYJ4TzI",
   ],
   ["葉山町", "hayama", "https://hayama-gikai-web.vercel.app/"],
+  [
+    "清川村",
+    "kiyokawa",
+    "https://muse.ai/s/mirai-gikai-kiyokawa-mura-xfxb6xwwbvwxvn5/lraSjaQKsjah00vpwEzJEo8bdy8zmrJ1g6s3qK0PVdI",
+  ],
 ] as const;
 
 describe("神奈川県の市町村への公開リンク", () => {

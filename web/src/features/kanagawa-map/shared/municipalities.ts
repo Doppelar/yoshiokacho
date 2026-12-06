@@ -304,6 +304,8 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "村",
     mapX: 35,
     mapY: 35.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kiyokawa-mura-xfxb6xwwbvwxvn5/lraSjaQKsjah00vpwEzJEo8bdy8zmrJ1g6s3qK0PVdI",
+    external: true,
   },
 ];

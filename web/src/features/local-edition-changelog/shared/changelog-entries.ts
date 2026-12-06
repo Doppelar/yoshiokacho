@@ -20,7 +20,7 @@ export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-06",
     title:
-      "神奈川県厚木市・海老名市・大和市・座間市・綾瀬市、奈良県大和郡山市・橿原市・天理市、北海道富良野市・北広島市・砂川市、大阪府大阪市・吹田市を追加しました",
+      "神奈川県厚木市・海老名市・大和市・座間市・綾瀬市・清川村、奈良県大和郡山市・橿原市・天理市、北海道富良野市・北広島市・砂川市、大阪府大阪市・吹田市を追加しました",
     href: routes.japanMap(),
   },
   {
