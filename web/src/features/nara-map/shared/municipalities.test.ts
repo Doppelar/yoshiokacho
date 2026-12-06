@@ -79,9 +79,29 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-ikaruga-cho-zj7bgxymxt6x0n/ahSYi7K20tqRSqzamGVAGJ4JglVLhFGx2J9Q2mgnC1I",
   ],
   [
+    "安堵町",
+    "ando",
+    "https://muse.ai/s/mirai-gikai-ando-cho-mr7bmr36fxqw/a7fR_RvW4CS_8a0_N_Y76sXNCu5txgoYJ-6m1g-cHE8",
+  ],
+  [
+    "川西町",
+    "kawanishi",
+    "https://muse.ai/s/mirai-gikai-kawanishi-cho-xnxy7bmr7nx0xjxn/vTdbtSsnuWVhN_-Mxf6ZUeztS-eotdMUCVTKvzxWT4o",
+  ],
+  [
+    "三宅町",
+    "miyake",
+    "https://muse.ai/s/mirai-gikai-miyake-cho-yr7bmqxuxyxkmxq/KJaReiSQ8m4ZWnsCUh_j33am7PhjJRNlz4NA_l8CpmA",
+  ],
+  [
     "田原本町",
     "tawaramoto",
     "https://muse.ai/s/mirai-gikai-tawaramoto-cho-gn7bgxdxdh2xgy/M5zmY0-3JACRBuzJB-xVGQFMTlTJ_4_L6Qf4IniKduY",
+  ],
+  [
+    "上牧町",
+    "kammaki",
+    "https://muse.ai/s/mirai-gikai-kanmaki-cho-xwr7bmrdxvxb9q/L4YaO4uXk1RXrqBMzTI-byp02VcLyRv0HOjIVkMK3Cg",
   ],
   [
     "王寺町",
@@ -92,6 +112,16 @@ const LIVE_SITES = [
     "広陵町",
     "koryo",
     "https://muse.ai/s/mirai-gikai-koryo-cho-ih7bgpxmxh5t6/U1nb8LeRC_5ECtfZK6TgH5lU8MGvsw6z_Z_PFv5MQUQ",
+  ],
+  [
+    "河合町",
+    "kawai",
+    "https://muse.ai/s/mirai-gikai-kawai-cho-ar7bmrbdxlkc/DJ-ALpojgcSUm3aZR3vRC7ESF6MvTfrd7R9cbtMHF0g",
+  ],
+  [
+    "大淀町",
+    "oyodo",
+    "https://muse.ai/s/mirai-gikai-oyodo-cho-uxg7bmrajxoxis/wdvsS0P6bchEL3quhYx9wH3bnr8VJqkzUTCb3RTgipw",
   ],
 ] as const;
 

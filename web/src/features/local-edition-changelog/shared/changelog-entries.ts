@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-06",
+    title:
+      "奈良県安堵町・川西町・三宅町・上牧町・河合町・大淀町、神奈川県湯河原町を追加しました",
+    href: routes.japanMap(),
+  },
+  {
+    date: "2026-12-06",
     title: "奈良県御所市・平群町・三郷町を追加しました",
     href: routes.naraMap(),
   },
