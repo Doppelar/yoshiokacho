@@ -39,6 +39,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-gojo-shi-exc7bhyxcoxsd6/SUhpPVHUK-D_zpTevlHL45L_YfuAX8TM8T3eY_ZVfD0",
   ],
   [
+    "御所市",
+    "gose",
+    "https://muse.ai/s/mirai-gikai-gose-shi-xnxo7bjxw7qwxeb/kH-40kt1TjzqJo1yAKh14W8TDjH1trvMBhTl2LrA5TU",
+  ],
+  [
     "生駒市",
     "ikoma",
     "https://muse.ai/s/mirai-gikai-ikoma-shi-pxq7axsk6xwxjexp/xI30iSEIh0VTKMsA3iG6IMydA_vXiqgx-IL8r7k_nUY",
@@ -57,6 +62,16 @@ const LIVE_SITES = [
     "宇陀市",
     "uda",
     "https://muse.ai/s/mirai-gikai-uda-shi-xaa7bi2xwqxuwq/_J_tAlXo5Qjdq3VQP3aLA_pAEeyyQOVhMCBYKTAHJuE",
+  ],
+  [
+    "平群町",
+    "heguri",
+    "https://muse.ai/s/mirai-gikai-heguri-cho-xmk7bixihx0vxxg/f2X3VpdJpcaRXLfonnHpqiXfkW_9_tLn1SVAaJQOMyQ",
+  ],
+  [
+    "三郷町",
+    "sango",
+    "https://muse.ai/s/mirai-gikai-sango-cho-xmy7bj2xpckxt8/t6IKsBBKAxGmZeCncBPGf5vLbdNd72YHF_cktKBzXnk",
   ],
   [
     "斑鳩町",

@@ -91,7 +91,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "市",
     mapX: 28.5,
     mapY: 38.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-gose-shi-xnxo7bjxw7qwxeb/kH-40kt1TjzqJo1yAKh14W8TDjH1trvMBhTl2LrA5TU",
+    external: true,
   },
   {
     id: "ikoma",
@@ -139,7 +141,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "町",
     mapX: 24.2,
     mapY: 18.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-heguri-cho-xmk7bixihx0vxxg/f2X3VpdJpcaRXLfonnHpqiXfkW_9_tLn1SVAaJQOMyQ",
+    external: true,
   },
   {
     id: "sango",
@@ -147,7 +151,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "町",
     mapX: 23.7,
     mapY: 21.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-sango-cho-xmy7bj2xpckxt8/t6IKsBBKAxGmZeCncBPGf5vLbdNd72YHF_cktKBzXnk",
+    external: true,
   },
   {
     id: "ikaruga",
