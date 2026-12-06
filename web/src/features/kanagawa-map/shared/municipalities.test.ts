@@ -62,6 +62,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-manazuru-machi-zi6xwzrxfxz95r/EmVPCsSLIX_qYY_0luK28HXgliQkCguBwCk29akXSvw",
   ],
   [
+    "湯河原町",
+    "yugawara",
+    "https://muse.ai/s/mirai-gikai-yugawara-machi-xng6xwxhnhlxzrp/v8z-Aa3A-RtTYLTTSpoHM6RsPJ3KEEtLKDhkrnynOMk",
+  ],
+  [
     "愛川町",
     "aikawa",
     "https://muse.ai/s/mirai-gikai-aikawa-machi-xlz6xwyxpaxpxoxy1/MPkKP2l7sQ8p51VU0lk8-it_12dpQYtiJ846YVEIamM",
