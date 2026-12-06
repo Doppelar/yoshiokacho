@@ -204,7 +204,9 @@ export const CHIBA_MUNICIPALITIES: readonly ChibaMunicipality[] = [
     type: "市",
     mapX: 16.9,
     mapY: 71.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-futtsu-shi-lxn6xmcixoxnxyxo7/i_iVHWTyf0ODv_HJuFGJLj0Dlzf_zHaGs66JM5H9a7w",
+    external: true,
   },
   {
     id: "urayasu",

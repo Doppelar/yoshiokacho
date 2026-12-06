@@ -27,6 +27,7 @@ const PREFECTURES = {
     minStep: 1,
     exclude: new Set(["01695", "01696", "01697", "01698", "01699", "01700"]),
   },
+  iwate: { code: "03", name: "岩手県", labelSize: 12 },
   kanagawa: { code: "14", name: "神奈川県", labelSize: 12 },
   kyoto: { code: "26", name: "京都府", labelSize: 12 },
   miyagi: { code: "04", name: "宮城県", labelSize: 12 },

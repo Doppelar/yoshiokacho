@@ -13,6 +13,11 @@ export type Municipality = {
   status: MunicipalityStatus;
   href?: string;
   external?: boolean;
+  /**
+   * このサイト内のページとは別に、MUSE で作成された版も併記する場合のリンク。
+   * 本体がこのサイトの運営ページなので、暫定公開（運営者募集中）の判定には含めない。
+   */
+  museHref?: string;
 };
 
 export const GUNMA_MUNICIPALITIES: readonly Municipality[] = [
@@ -180,6 +185,8 @@ export const GUNMA_MUNICIPALITIES: readonly Municipality[] = [
     mapY: 56.3,
     status: "live",
     href: routes.home(),
+    museHref:
+      "https://muse.ai/s/mirai-gikai-yoshioka-machi-pxt73xzx0pxmygf/gl9Y6yu6HEuDEAIuoJ5Gyx115ak1GHG5Nu8iH_2d1UQ",
   },
   {
     id: "ueno",

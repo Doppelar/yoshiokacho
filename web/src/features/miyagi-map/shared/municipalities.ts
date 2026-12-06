@@ -36,7 +36,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 87.1,
     mapY: 12.6,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kesennuma-shi-xjc6x0cxfhxixoxhxf/zKv3m17B3jEFAZOM9EaLdiLw_O7ZTG-st9aK9BxYCnc",
+    external: true,
   },
   {
     id: "04206",
@@ -86,7 +88,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 68.8,
     mapY: 27.2,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-tome-shi-xvs6xwxi19xzxgaf/lkmJlUjco8NBQ2Cu_ZSmY5W1_mFptHEg8oNVdqircR8",
+    external: true,
   },
   {
     id: "04213",

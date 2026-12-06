@@ -13,6 +13,22 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-06",
+    title: "岩手県の市町村地図を追加し、大船渡市を掲載しました",
+    href: routes.iwateMap(),
+  },
+  {
+    date: "2026-12-06",
+    title:
+      "宮城県登米市・気仙沼市、奈良県奈良市・生駒市、千葉県富津市、神奈川県伊勢原市を追加しました",
+    href: routes.japanMap(),
+  },
+  {
+    date: "2026-12-06",
+    title: "群馬県吉岡町に、MUSEで作成された版へのリンクを併記しました",
+    href: routes.gunmaMap(),
+  },
+  {
     date: "2026-12-05",
     title: "北海道札幌市を追加しました",
     href: routes.hokkaidoMap(),

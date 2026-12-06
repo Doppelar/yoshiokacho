@@ -3,14 +3,21 @@ import Link from "next/link";
 import { Container } from "@/components/layouts/container";
 import { Button } from "@/components/ui/button";
 import { NaraMunicipalityMap } from "@/features/nara-map/client/nara-municipality-map";
-import { NARA_PREF_COUNCIL_HREF } from "@/features/nara-map/shared/municipalities";
+import {
+  NARA_MUNICIPALITIES,
+  NARA_PREF_COUNCIL_HREF,
+} from "@/features/nara-map/shared/municipalities";
 import { DirectoryNotice } from "@/features/region-map/server/components/directory-notice";
+import { formatLiveMunicipalityNames } from "@/features/region-map/shared/utils/live-municipality-names";
 import { routes } from "@/lib/routes";
+
+const liveNames = `県のみらい議会、${formatLiveMunicipalityNames(
+  NARA_MUNICIPALITIES
+)}`;
 
 export const metadata: Metadata = {
   title: "奈良県の市町村 | みらい議会",
-  description:
-    "奈良県の地図から市町村を選び、各自治体のみらい議会を開きます。現在は県のみらい議会を公開しています。",
+  description: `奈良県の地図から市町村を選び、各自治体のみらい議会を開きます。現在は${liveNames}を公開しています。`,
 };
 
 export default function NaraMapPage() {
@@ -27,7 +34,8 @@ export default function NaraMapPage() {
         <p className="text-sm font-bold text-primary-accent">奈良県</p>
         <h1 className="text-3xl font-bold leading-tight">市町村のみらい議会</h1>
         <p className="text-[15px] leading-7 text-black">
-          ここは全国マップの奈良県ページです。地図上の名前、または一覧のリンクから市町村のみらい議会を開けます。県のみらい議会は公開中です。市町村は準備中です。
+          ここは全国マップの奈良県ページです。地図上の名前、または一覧のリンクから市町村のみらい議会を開けます。
+          {liveNames}は公開中です。ほかの市町村は準備中です。
         </p>
       </div>
 
