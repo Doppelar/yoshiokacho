@@ -276,7 +276,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "町",
     mapX: 14.8,
     mapY: 78.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-hakone-machi-xhxe6xwzxewixqxbz/CzW657-oaSxmFO3niExqRAMu_p5IVykO0KrHdOYHAuc",
+    external: true,
   },
   {
     id: "manazuru",
@@ -284,7 +286,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "町",
     mapX: 25.2,
     mapY: 89.7,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-manazuru-machi-zi6xwzrxfxz95r/EmVPCsSLIX_qYY_0luK28HXgliQkCguBwCk29akXSvw",
+    external: true,
   },
   {
     id: "yugawara",

@@ -9,6 +9,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-nara-shi-xpxk7axsxkxkxgxbxzr/r96HIZXIrW475u6rFMPga2wYJlGUlxNSVY0Z7jbSU4g",
   ],
   [
+    "大和高田市",
+    "yamatotakada",
+    "https://muse.ai/s/mirai-gikai-yamatotakada-shi-bxj7bexkwxn9xbv/-gpCMDrSBEiOuabIJH-eN3ff15AHCYFWr9OmFmB_yFw",
+  ],
+  [
     "大和郡山市",
     "yamatokoriyama",
     "https://muse.ai/s/mirai-gikai-yamatokoriyama-shi-xam7axtbxgfoxrs/G5P28JJWqNOGeh6Me9wMK43u3AU2VlI0ofSpfjyiHIQ",
@@ -24,6 +29,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-kashihara-shi-uw7axtxaxedz9xk/3VuKmXpD4iL1zdiPpDB9WebQMlYCFCGzw40gvA0OtII",
   ],
   [
+    "桜井市",
+    "sakurai",
+    "https://muse.ai/s/mirai-gikai-sakurai-shi-pg7bfgxb6xcxxxr/CiO_QCnSXWWJVpxM8ZNIadF5Cn7GZl4UvHn89su6rS4",
+  ],
+  [
     "生駒市",
     "ikoma",
     "https://muse.ai/s/mirai-gikai-ikoma-shi-pxq7axsk6xwxjexp/xI30iSEIh0VTKMsA3iG6IMydA_vXiqgx-IL8r7k_nUY",
@@ -32,6 +42,11 @@ const LIVE_SITES = [
     "香芝市",
     "kashiba",
     "https://muse.ai/s/mirai-gikai-kashiba-shi-xin7axu0kp3ho/IQRvUktUqIwdV9MbCfoepS5KdNxSXw1xppsgdsvrttM",
+  ],
+  [
+    "葛城市",
+    "katsuragi",
+    "https://muse.ai/s/mirai-gikai-katsuragi-shi-ff7bfxbxbxdxfxgl/jThibt3uoR00gtydOEmNk_FbbeJODBUj1nQibxiUOyc",
   ],
 ] as const;
 

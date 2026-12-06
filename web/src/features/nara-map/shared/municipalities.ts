@@ -31,7 +31,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "市",
     mapX: 31.5,
     mapY: 30.6,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-yamatotakada-shi-bxj7bexkwxn9xbv/-gpCMDrSBEiOuabIJH-eN3ff15AHCYFWr9OmFmB_yFw",
+    external: true,
   },
   {
     id: "yamatokoriyama",
@@ -69,7 +71,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "市",
     mapX: 49.3,
     mapY: 29.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-sakurai-shi-pg7bfgxb6xcxxxr/CiO_QCnSXWWJVpxM8ZNIadF5Cn7GZl4UvHn89su6rS4",
+    external: true,
   },
   {
     id: "gojo",
@@ -113,7 +117,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "市",
     mapX: 26.4,
     mapY: 32,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-katsuragi-shi-ff7bfxbxbxdxfxgl/jThibt3uoR00gtydOEmNk_FbbeJODBUj1nQibxiUOyc",
+    external: true,
   },
   {
     id: "uda",
