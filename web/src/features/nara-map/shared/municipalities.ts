@@ -151,7 +151,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "町",
     mapX: 29.8,
     mapY: 20.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-ikaruga-cho-zj7bgxymxt6x0n/ahSYi7K20tqRSqzamGVAGJ4JglVLhFGx2J9Q2mgnC1I",
+    external: true,
   },
   {
     id: "ando",
@@ -183,7 +185,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "町",
     mapX: 38.1,
     mapY: 26.2,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-tawaramoto-cho-gn7bgxdxdh2xgy/M5zmY0-3JACRBuzJB-xVGQFMTlTJ_4_L6Qf4IniKduY",
+    external: true,
   },
   {
     id: "takatori",
@@ -215,7 +219,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "町",
     mapX: 31.9,
     mapY: 26.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-koryo-cho-ih7bgpxmxh5t6/U1nb8LeRC_5ECtfZK6TgH5lU8MGvsw6z_Z_PFv5MQUQ",
+    external: true,
   },
   {
     id: "kawai",

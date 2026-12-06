@@ -48,6 +48,21 @@ const LIVE_SITES = [
     "katsuragi",
     "https://muse.ai/s/mirai-gikai-katsuragi-shi-ff7bfxbxbxdxfxgl/jThibt3uoR00gtydOEmNk_FbbeJODBUj1nQibxiUOyc",
   ],
+  [
+    "斑鳩町",
+    "ikaruga",
+    "https://muse.ai/s/mirai-gikai-ikaruga-cho-zj7bgxymxt6x0n/ahSYi7K20tqRSqzamGVAGJ4JglVLhFGx2J9Q2mgnC1I",
+  ],
+  [
+    "田原本町",
+    "tawaramoto",
+    "https://muse.ai/s/mirai-gikai-tawaramoto-cho-gn7bgxdxdh2xgy/M5zmY0-3JACRBuzJB-xVGQFMTlTJ_4_L6Qf4IniKduY",
+  ],
+  [
+    "広陵町",
+    "koryo",
+    "https://muse.ai/s/mirai-gikai-koryo-cho-ih7bgpxmxh5t6/U1nb8LeRC_5ECtfZK6TgH5lU8MGvsw6z_Z_PFv5MQUQ",
+  ],
 ] as const;
 
 describe("奈良県の市町村への公開リンク", () => {
