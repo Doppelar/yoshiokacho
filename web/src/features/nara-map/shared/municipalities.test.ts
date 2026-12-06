@@ -28,6 +28,11 @@ const LIVE_SITES = [
     "ikoma",
     "https://muse.ai/s/mirai-gikai-ikoma-shi-pxq7axsk6xwxjexp/xI30iSEIh0VTKMsA3iG6IMydA_vXiqgx-IL8r7k_nUY",
   ],
+  [
+    "香芝市",
+    "kashiba",
+    "https://muse.ai/s/mirai-gikai-kashiba-shi-xin7axu0kp3ho/IQRvUktUqIwdV9MbCfoepS5KdNxSXw1xppsgdsvrttM",
+  ],
 ] as const;
 
 describe("奈良県の市町村への公開リンク", () => {

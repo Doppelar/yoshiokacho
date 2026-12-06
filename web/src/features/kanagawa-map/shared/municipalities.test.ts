@@ -6,9 +6,19 @@ const LIVE_SITES = [
   ["川崎市", "kawasaki", "https://mirai-gikai-kawasaki-web.vercel.app/"],
   ["相模原市", "sagamihara", "https://miraigikai-sagamihara.vercel.app/"],
   [
+    "平塚市",
+    "hiratsuka",
+    "https://muse.ai/s/mirai-gikai-hiratsuka-shi-xad6xwgqx0xexw8xk/sFeNTdJhdkuxm0K6XRoufAMRPLt0shaWwDIv6EFm9T8",
+  ],
+  [
     "小田原市",
     "odawara",
     "https://muse.ai/s/mirai-gikai-odawara-shi-lxz78xtxylxg7pxj/Ou9iZoFeRZ-l-j3D023QXdKjqqKxzN0qwjo1vStb6V8",
+  ],
+  [
+    "秦野市",
+    "hadano",
+    "https://muse.ai/s/mirai-gikai-hadano-shi-xuxd6xwgxsxavejs/Bu37K82oRH7KD8vHJWT0mpsdgLHLAKIu07s2Yht6X_g",
   ],
   [
     "厚木市",

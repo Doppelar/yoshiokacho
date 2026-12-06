@@ -64,7 +64,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "市",
     mapX: 44.3,
     mapY: 58.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-hiratsuka-shi-xad6xwgqx0xexw8xk/sFeNTdJhdkuxm0K6XRoufAMRPLt0shaWwDIv6EFm9T8",
+    external: true,
   },
   {
     id: "kamakura",
@@ -122,7 +124,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "市",
     mapX: 32.3,
     mapY: 50.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-hadano-shi-xuxd6xwgxsxavejs/Bu37K82oRH7KD8vHJWT0mpsdgLHLAKIu07s2Yht6X_g",
+    external: true,
   },
   {
     id: "atsugi",

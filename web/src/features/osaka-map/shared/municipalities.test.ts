@@ -9,6 +9,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-osaka-shi-xmxr7axyux0zxkxqe/EhVuDCikArDldf4RLULm2GmokKgiMwkub89ZohlouQU",
   ],
   [
+    "豊中市",
+    "27203",
+    "https://muse.ai/s/mirai-gikai-toyonaka-shi-axj6x0y4xzoxbxog/mpWUUkN5IYr199Ek1YFJacxdnqg_zA55G-lGZkcEE8g",
+  ],
+  [
     "吹田市",
     "27205",
     "https://muse.ai/s/mirai-gikai-suita-shi-xae6x0xz6xwxkzjxu/eSWcqAHz_u-_i0ubyIMw3jte3wSTMZuYxj7CQ-z3mRE",

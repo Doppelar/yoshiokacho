@@ -103,7 +103,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "市",
     mapX: 24.5,
     mapY: 26.7,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kashiba-shi-xin7axu0kp3ho/IQRvUktUqIwdV9MbCfoepS5KdNxSXw1xppsgdsvrttM",
+    external: true,
   },
   {
     id: "katsuragi",
