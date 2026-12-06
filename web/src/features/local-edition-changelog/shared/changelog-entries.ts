@@ -14,6 +14,17 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-06",
+    title: "岐阜県の市町村地図を追加し、高山市を掲載しました",
+    href: routes.gifuMap(),
+  },
+  {
+    date: "2026-12-06",
+    title:
+      "神奈川県平塚市・秦野市・厚木市・大和市・海老名市・座間市・綾瀬市・清川村、奈良県大和郡山市・天理市・橿原市・香芝市、北海道砂川市・富良野市・北広島市、大阪府大阪市・豊中市・吹田市を追加しました",
+    href: routes.japanMap(),
+  },
+  {
+    date: "2026-12-06",
     title: "岩手県の市町村地図を追加し、大船渡市を掲載しました",
     href: routes.iwateMap(),
   },

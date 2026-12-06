@@ -17,6 +17,7 @@ const PREFECTURES = {
   aichi: { code: "23", name: "愛知県", labelSize: 11 },
   chiba: { code: "12", name: "千葉県", labelSize: 11 },
   fukuoka: { code: "40", name: "福岡県", labelSize: 11 },
+  gifu: { code: "21", name: "岐阜県", labelSize: 11 },
   gunma: { code: "10", name: "群馬県", labelSize: 12 },
   hiroshima: { code: "34", name: "広島県", labelSize: 13 },
   // 北方領土の6村（01695〜01700）は179市町村に含めず、地図の枠合わせからも外す。

@@ -255,7 +255,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 37.4,
     mapY: 48.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-sunagawa-shi-xuxq6xwxixlxjxixbxaxk/m6FNq8tqTl1Gt9ImUSjftNv9G9ZJ5LpwloP8Y2x283A",
+    external: true,
   },
   {
     id: "01227",
@@ -281,7 +283,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 44.5,
     mapY: 53.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-furano-shi-yxh78axx02xnnm/syq5VbIUZ_B6GbE-oy9hTX8wUzM7_1YxIk92mZ-lre8",
+    external: true,
   },
   {
     id: "01230",
@@ -315,7 +319,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 31.8,
     mapY: 60.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kitahiroshima-shi-pxw6xwxjfxuvcxfd/uDnU3rQpZk9YO2vldNLznJuMIbgHJqBKj-mrv0d8pDI",
+    external: true,
   },
   {
     id: "01235",

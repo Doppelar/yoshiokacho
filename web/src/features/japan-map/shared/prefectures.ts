@@ -248,7 +248,8 @@ export const PREFECTURES: readonly Prefecture[] = [
     lat: 35.39,
     mapX: 61,
     mapY: 52,
-    status: "upcoming",
+    status: "live",
+    href: routes.gifuMap(),
   },
   {
     id: "shizuoka",

@@ -1,21 +1,55 @@
 import { describe, expect, it } from "vitest";
 import { NARA_MUNICIPALITIES } from "./municipalities";
 
+/** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
+const LIVE_SITES = [
+  [
+    "奈良市",
+    "nara",
+    "https://muse.ai/s/mirai-gikai-nara-shi-xpxk7axsxkxkxgxbxzr/r96HIZXIrW475u6rFMPga2wYJlGUlxNSVY0Z7jbSU4g",
+  ],
+  [
+    "大和郡山市",
+    "yamatokoriyama",
+    "https://muse.ai/s/mirai-gikai-yamatokoriyama-shi-xam7axtbxgfoxrs/G5P28JJWqNOGeh6Me9wMK43u3AU2VlI0ofSpfjyiHIQ",
+  ],
+  [
+    "天理市",
+    "tenri",
+    "https://muse.ai/s/mirai-gikai-tenri-shi-xhg7axusm5xiyxv/9TPbqlqxqptmB3eSwBcYG8nwyf8iwXZqgMwfG27vNeM",
+  ],
+  [
+    "橿原市",
+    "kashihara",
+    "https://muse.ai/s/mirai-gikai-kashihara-shi-uw7axtxaxedz9xk/3VuKmXpD4iL1zdiPpDB9WebQMlYCFCGzw40gvA0OtII",
+  ],
+  [
+    "生駒市",
+    "ikoma",
+    "https://muse.ai/s/mirai-gikai-ikoma-shi-pxq7axsk6xwxjexp/xI30iSEIh0VTKMsA3iG6IMydA_vXiqgx-IL8r7k_nUY",
+  ],
+  [
+    "香芝市",
+    "kashiba",
+    "https://muse.ai/s/mirai-gikai-kashiba-shi-xin7axu0kp3ho/IQRvUktUqIwdV9MbCfoepS5KdNxSXw1xppsgdsvrttM",
+  ],
+] as const;
+
 describe("奈良県の市町村への公開リンク", () => {
-  it.each([
-    [
-      "nara",
-      "https://muse.ai/s/mirai-gikai-nara-shi-xpxk7axsxkxkxgxbxzr/r96HIZXIrW475u6rFMPga2wYJlGUlxNSVY0Z7jbSU4g",
-    ],
-    [
-      "ikoma",
-      "https://muse.ai/s/mirai-gikai-ikoma-shi-pxq7axsk6xwxjexp/xI30iSEIh0VTKMsA3iG6IMydA_vXiqgx-IL8r7k_nUY",
-    ],
-  ])("%sを指定されたサイトへ案内する", (id, href) => {
+  it.each(LIVE_SITES)("%sを指定されたサイトへ案内する", (name, id, href) => {
     expect(NARA_MUNICIPALITIES.find((item) => item.id === id)).toMatchObject({
+      name,
       status: "live",
       href,
       external: true,
     });
+  });
+
+  it("公開済みはここに挙げた市町村だけにする", () => {
+    expect(
+      NARA_MUNICIPALITIES.filter((item) => item.status === "live").map(
+        (item) => item.name
+      )
+    ).toEqual(LIVE_SITES.map(([name]) => name));
   });
 });

@@ -1,14 +1,75 @@
 import { describe, expect, it } from "vitest";
 import { KANAGAWA_MUNICIPALITIES } from "./municipalities";
 
+/** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
+const LIVE_SITES = [
+  ["川崎市", "kawasaki", "https://mirai-gikai-kawasaki-web.vercel.app/"],
+  ["相模原市", "sagamihara", "https://miraigikai-sagamihara.vercel.app/"],
+  [
+    "平塚市",
+    "hiratsuka",
+    "https://muse.ai/s/mirai-gikai-hiratsuka-shi-xad6xwgqx0xexw8xk/sFeNTdJhdkuxm0K6XRoufAMRPLt0shaWwDIv6EFm9T8",
+  ],
+  [
+    "小田原市",
+    "odawara",
+    "https://muse.ai/s/mirai-gikai-odawara-shi-lxz78xtxylxg7pxj/Ou9iZoFeRZ-l-j3D023QXdKjqqKxzN0qwjo1vStb6V8",
+  ],
+  [
+    "秦野市",
+    "hadano",
+    "https://muse.ai/s/mirai-gikai-hadano-shi-xuxd6xwgxsxavejs/Bu37K82oRH7KD8vHJWT0mpsdgLHLAKIu07s2Yht6X_g",
+  ],
+  [
+    "厚木市",
+    "atsugi",
+    "https://muse.ai/s/mirai-gikai-atsugi-shi-txc6xwfxjxlxvnkxd/fNV0-IcPCXnGVxqI8soFoUs5tTOPRJ1OgYTUQSI9ogE",
+  ],
+  [
+    "大和市",
+    "yamato",
+    "https://muse.ai/s/mirai-gikai-yamato-shi-xly6xwioxvgxh1f/DtojTVLBzgN2qpq4XtI_004aIGJjcKDQW9uXPstMbAo",
+  ],
+  [
+    "伊勢原市",
+    "isehara",
+    "https://muse.ai/s/mirai-gikai-isehara-shi-rxg6xwexkxfr1xz7/9JcrzM6FDJG0wv5RJxVRS5LRODMPXPK0n6chIhqkTOY",
+  ],
+  [
+    "海老名市",
+    "ebina",
+    "https://muse.ai/s/mirai-gikai-ebina-shi-xdv6xwg7jsxtxyd/a9eiyZf4WUDVuFOLqsBBgE1YNvFAEORwLUri4YcP4fg",
+  ],
+  [
+    "座間市",
+    "zama",
+    "https://muse.ai/s/mirai-gikai-zama-shi-qxg6xwvxlxq1oxhxk/XYlaQU4MVaJBVmya2Mu5_nvmW4Jp9bCJrLV9k92TR-0",
+  ],
+  [
+    "綾瀬市",
+    "ayase",
+    "https://muse.ai/s/mirai-gikai-ayase-shi-hv6xwvxxnm2hxf/Y2aSZFEaF0T04ltbnb8yaYapB7Kcby4TTVLTvYJ4TzI",
+  ],
+  ["葉山町", "hayama", "https://hayama-gikai-web.vercel.app/"],
+  [
+    "清川村",
+    "kiyokawa",
+    "https://muse.ai/s/mirai-gikai-kiyokawa-mura-xfxb6xwwbvwxvn5/lraSjaQKsjah00vpwEzJEo8bdy8zmrJ1g6s3qK0PVdI",
+  ],
+] as const;
+
 describe("神奈川県の市町村への公開リンク", () => {
-  it("伊勢原市を指定されたサイトへ案内する", () => {
+  it.each(LIVE_SITES)("%sを指定されたサイトへ案内する", (name, id, href) => {
     expect(
-      KANAGAWA_MUNICIPALITIES.find((item) => item.id === "isehara")
-    ).toMatchObject({
-      status: "live",
-      href: "https://muse.ai/s/mirai-gikai-isehara-shi-rxg6xwexkxfr1xz7/9JcrzM6FDJG0wv5RJxVRS5LRODMPXPK0n6chIhqkTOY",
-      external: true,
-    });
+      KANAGAWA_MUNICIPALITIES.find((item) => item.id === id)
+    ).toMatchObject({ name, status: "live", href, external: true });
+  });
+
+  it("公開済みはここに挙げた市町村だけにする", () => {
+    expect(
+      KANAGAWA_MUNICIPALITIES.filter((item) => item.status === "live").map(
+        (item) => item.name
+      )
+    ).toEqual(LIVE_SITES.map(([name]) => name));
   });
 });
