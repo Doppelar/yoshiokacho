@@ -34,6 +34,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-sakurai-shi-pg7bfgxb6xcxxxr/CiO_QCnSXWWJVpxM8ZNIadF5Cn7GZl4UvHn89su6rS4",
   ],
   [
+    "五條市",
+    "gojo",
+    "https://muse.ai/s/mirai-gikai-gojo-shi-exc7bhyxcoxsd6/SUhpPVHUK-D_zpTevlHL45L_YfuAX8TM8T3eY_ZVfD0",
+  ],
+  [
     "生駒市",
     "ikoma",
     "https://muse.ai/s/mirai-gikai-ikoma-shi-pxq7axsk6xwxjexp/xI30iSEIh0VTKMsA3iG6IMydA_vXiqgx-IL8r7k_nUY",
@@ -49,6 +54,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-katsuragi-shi-ff7bfxbxbxdxfxgl/jThibt3uoR00gtydOEmNk_FbbeJODBUj1nQibxiUOyc",
   ],
   [
+    "宇陀市",
+    "uda",
+    "https://muse.ai/s/mirai-gikai-uda-shi-xaa7bi2xwqxuwq/_J_tAlXo5Qjdq3VQP3aLA_pAEeyyQOVhMCBYKTAHJuE",
+  ],
+  [
     "斑鳩町",
     "ikaruga",
     "https://muse.ai/s/mirai-gikai-ikaruga-cho-zj7bgxymxt6x0n/ahSYi7K20tqRSqzamGVAGJ4JglVLhFGx2J9Q2mgnC1I",
@@ -57,6 +67,11 @@ const LIVE_SITES = [
     "田原本町",
     "tawaramoto",
     "https://muse.ai/s/mirai-gikai-tawaramoto-cho-gn7bgxdxdh2xgy/M5zmY0-3JACRBuzJB-xVGQFMTlTJ_4_L6Qf4IniKduY",
+  ],
+  [
+    "王寺町",
+    "oji",
+    "https://muse.ai/s/mirai-gikai-oji-cho-xjd7bifzxtq3xr/te0FU0E_5nEBmhZwW8b1ll8qj9afXKM7EzLh-kduqHY",
   ],
   [
     "広陵町",
