@@ -81,7 +81,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "市",
     mapX: 32.4,
     mapY: 56.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-gojo-shi-exc7bhyxcoxsd6/SUhpPVHUK-D_zpTevlHL45L_YfuAX8TM8T3eY_ZVfD0",
+    external: true,
   },
   {
     id: "gose",
@@ -127,7 +129,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "市",
     mapX: 64.8,
     mapY: 29.6,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-uda-shi-xaa7bi2xwqxuwq/_J_tAlXo5Qjdq3VQP3aLA_pAEeyyQOVhMCBYKTAHJuE",
+    external: true,
   },
   {
     id: "heguri",
@@ -211,7 +215,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "町",
     mapX: 25.2,
     mapY: 23,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-oji-cho-xjd7bifzxtq3xr/te0FU0E_5nEBmhZwW8b1ll8qj9afXKM7EzLh-kduqHY",
+    external: true,
   },
   {
     id: "koryo",
