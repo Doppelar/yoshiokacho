@@ -2,12 +2,14 @@ import { describe, expect, it } from "vitest";
 import { AOMORI_MUNICIPALITIES } from "@/features/aomori-map/shared/municipalities";
 import { CHIBA_MUNICIPALITIES } from "@/features/chiba-map/shared/municipalities";
 import { FUKUSHIMA_MUNICIPALITIES } from "@/features/fukushima-map/shared/municipalities";
+import { GIFU_MUNICIPALITIES } from "@/features/gifu-map/shared/municipalities";
 import { HOKKAIDO_MUNICIPALITIES } from "@/features/hokkaido-map/shared/municipalities";
 import { IWATE_MUNICIPALITIES } from "@/features/iwate-map/shared/municipalities";
 import { KANAGAWA_MUNICIPALITIES } from "@/features/kanagawa-map/shared/municipalities";
 import { KYOTO_MUNICIPALITIES } from "@/features/kyoto-map/shared/municipalities";
 import { MIYAGI_MUNICIPALITIES } from "@/features/miyagi-map/shared/municipalities";
 import { NARA_MUNICIPALITIES } from "@/features/nara-map/shared/municipalities";
+import { OSAKA_MUNICIPALITIES } from "@/features/osaka-map/shared/municipalities";
 import { SHIMANE_MUNICIPALITIES } from "@/features/shimane-map/shared/municipalities";
 import { TOCHIGI_MUNICIPALITIES } from "@/features/tochigi-map/shared/municipalities";
 import { TOTTORI_MUNICIPALITIES } from "@/features/tottori-map/shared/municipalities";
@@ -27,9 +29,11 @@ describe("県別市町村地図データ", () => {
     ["北海道", HOKKAIDO_MUNICIPALITIES, 179],
     ["富山県", TOYAMA_MUNICIPALITIES, 15],
     ["岩手県", IWATE_MUNICIPALITIES, 33],
+    ["岐阜県", GIFU_MUNICIPALITIES, 42],
     ["千葉県", CHIBA_MUNICIPALITIES, 54],
     ["神奈川県", KANAGAWA_MUNICIPALITIES, 33],
     ["奈良県", NARA_MUNICIPALITIES, 39],
+    ["大阪府", OSAKA_MUNICIPALITIES, 43],
   ] as const) {
     it(name + "の全自治体を重複せず保持し、地図上に配置する", () => {
       expect(data).toHaveLength(expectedCount);

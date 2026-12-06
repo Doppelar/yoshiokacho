@@ -4,6 +4,7 @@ import { CHIBA_MUNICIPALITIES } from "@/features/chiba-map/shared/municipalities
 import { EHIME_MUNICIPALITIES } from "@/features/ehime-map/shared/municipalities";
 import { FUKUOKA_MUNICIPALITIES } from "@/features/fukuoka-map/shared/municipalities";
 import { FUKUSHIMA_MUNICIPALITIES } from "@/features/fukushima-map/shared/municipalities";
+import { GIFU_MUNICIPALITIES } from "@/features/gifu-map/shared/municipalities";
 import { GUNMA_MUNICIPALITIES } from "@/features/gunma-map/shared/municipalities";
 import { HIROSHIMA_MUNICIPALITIES } from "@/features/hiroshima-map/shared/municipalities";
 import { HOKKAIDO_MUNICIPALITIES } from "@/features/hokkaido-map/shared/municipalities";
@@ -46,6 +47,7 @@ export const MUNICIPALITY_COVERAGE_REGIONS: readonly CoverageRegion[] = [
   { prefectureId: "chiba", municipalities: CHIBA_MUNICIPALITIES },
   { prefectureId: "fukuoka", municipalities: FUKUOKA_MUNICIPALITIES },
   { prefectureId: "fukushima", municipalities: FUKUSHIMA_MUNICIPALITIES },
+  { prefectureId: "gifu", municipalities: GIFU_MUNICIPALITIES },
   { prefectureId: "hokkaido", municipalities: HOKKAIDO_MUNICIPALITIES },
   { prefectureId: "toyama", municipalities: TOYAMA_MUNICIPALITIES },
   { prefectureId: "miyagi", municipalities: MIYAGI_MUNICIPALITIES },

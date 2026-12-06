@@ -39,7 +39,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "市",
     mapX: 35.6,
     mapY: 18,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-yamatokoriyama-shi-xam7axtbxgfoxrs/G5P28JJWqNOGeh6Me9wMK43u3AU2VlI0ofSpfjyiHIQ",
+    external: true,
   },
   {
     id: "tenri",
@@ -47,7 +49,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "市",
     mapX: 47.3,
     mapY: 21.9,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-tenri-shi-xhg7axusm5xiyxv/9TPbqlqxqptmB3eSwBcYG8nwyf8iwXZqgMwfG27vNeM",
+    external: true,
   },
   {
     id: "kashihara",
@@ -55,7 +59,9 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     type: "市",
     mapX: 37.6,
     mapY: 31.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kashihara-shi-uw7axtxaxedz9xk/3VuKmXpD4iL1zdiPpDB9WebQMlYCFCGzw40gvA0OtII",
+    external: true,
   },
   {
     id: "sakurai",

@@ -1,0 +1,40 @@
+import { describe, expect, it } from "vitest";
+import { OSAKA_MUNICIPALITIES } from "./municipalities";
+
+/** 公開済みの全市町村と、その案内先。 */
+const LIVE_SITES = [
+  [
+    "大阪市",
+    "27100",
+    "https://muse.ai/s/mirai-gikai-osaka-shi-xmxr7axyux0zxkxqe/EhVuDCikArDldf4RLULm2GmokKgiMwkub89ZohlouQU",
+  ],
+  [
+    "吹田市",
+    "27205",
+    "https://muse.ai/s/mirai-gikai-suita-shi-xae6x0xz6xwxkzjxu/eSWcqAHz_u-_i0ubyIMw3jte3wSTMZuYxj7CQ-z3mRE",
+  ],
+  [
+    "枚方市",
+    "27210",
+    "https://mirai-gikai-hirakata-city-web-three.vercel.app/",
+  ],
+] as const;
+
+describe("大阪府の市町村への公開リンク", () => {
+  it.each(LIVE_SITES)("%sを指定されたサイトへ案内する", (name, id, href) => {
+    expect(OSAKA_MUNICIPALITIES.find((item) => item.id === id)).toMatchObject({
+      name,
+      status: "live",
+      href,
+      external: true,
+    });
+  });
+
+  it("公開済みはここに挙げた市町村だけにする", () => {
+    expect(
+      OSAKA_MUNICIPALITIES.filter((item) => item.status === "live").map(
+        (item) => item.name
+      )
+    ).toEqual(LIVE_SITES.map(([name]) => name));
+  });
+});

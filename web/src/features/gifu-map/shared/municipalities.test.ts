@@ -1,0 +1,58 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { MUNICIPALITY_COVERAGE_REGIONS } from "@/features/japan-map/shared/municipality-coverage-regions";
+import { PREFECTURE_MUNICIPALITY_TOTALS } from "@/features/japan-map/shared/prefecture-municipality-totals";
+import { PREFECTURES } from "@/features/japan-map/shared/prefectures";
+import { routes } from "@/lib/routes";
+import { GIFU_MUNICIPALITIES } from "./municipalities";
+
+describe("岐阜県の市町村への公開リンク", () => {
+  it("全国地図の岐阜県は外部サイトではなく県内地図を開く", () => {
+    const gifu = PREFECTURES.find((prefecture) => prefecture.id === "gifu");
+    expect(gifu?.status).toBe("live");
+    expect(gifu?.href).toBe(routes.gifuMap());
+    expect(gifu?.external).not.toBe(true);
+  });
+
+  it("42市町村を全国の掲載率集計に登録する", () => {
+    expect(GIFU_MUNICIPALITIES).toHaveLength(42);
+    expect(PREFECTURE_MUNICIPALITY_TOTALS.gifu).toBe(42);
+    expect(
+      MUNICIPALITY_COVERAGE_REGIONS.find(
+        (region) => region.prefectureId === "gifu"
+      )?.municipalities
+    ).toBe(GIFU_MUNICIPALITIES);
+  });
+
+  it("自治体コードは岐阜県（21）のものに揃える", () => {
+    for (const item of GIFU_MUNICIPALITIES) {
+      expect(item.id).toMatch(/^21\d{3}$/);
+    }
+  });
+
+  it("高山市を指定されたサイトへ案内する", () => {
+    expect(
+      GIFU_MUNICIPALITIES.find((item) => item.id === "21203")
+    ).toMatchObject({
+      status: "live",
+      href: "https://muse.ai/s/mirai-gikai-takayama-shi-xrn78axxxgeexpxn/xculebk0PVucNcjWrsY8cc7iVwrmicahjj8QuvoSGhI",
+      external: true,
+    });
+  });
+
+  it("地図SVGのラベルと市町村データの名前が一致する", () => {
+    const svg = readFileSync(
+      new URL(
+        "../../../../public/img/gifu-municipality-map.svg",
+        import.meta.url
+      ),
+      "utf8"
+    );
+    const labels = [...svg.matchAll(/>([^<>]+)<\/text>/g)].map(
+      (match) => match[1]
+    );
+    expect(labels.toSorted()).toEqual(
+      GIFU_MUNICIPALITIES.map((item) => item.name).toSorted()
+    );
+  });
+});
