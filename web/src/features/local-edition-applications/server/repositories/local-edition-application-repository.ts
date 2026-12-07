@@ -8,7 +8,7 @@ import {
 import { createAdminClient } from "@mirai-gikai/supabase";
 
 const PUBLIC_COLUMNS =
-  "id,municipality_name,contact_name,site_url,introduction,status,created_at";
+  "id,municipality_name,contact_name,is_anonymous,site_url,introduction,status,created_at";
 
 export async function findApprovedLocalEditionApplications(): Promise<
   PublicLocalEditionApplication[]
@@ -39,6 +39,7 @@ export async function insertLocalEditionApplication(
     municipality_name: input.municipalityName,
     contact_name: input.contactName,
     email: input.email,
+    is_anonymous: input.isAnonymous,
     site_url: input.siteUrl,
     introduction: input.introduction,
     status: "pending",
