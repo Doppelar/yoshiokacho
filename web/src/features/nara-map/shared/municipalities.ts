@@ -1,15 +1,6 @@
-export type NaraMunicipalityStatus = "live" | "upcoming";
+import type { RegionMunicipality } from "@/features/region-map/shared/types";
 
-export type NaraMunicipality = {
-  id: string;
-  name: string;
-  type: "市" | "町" | "村";
-  mapX: number;
-  mapY: number;
-  status: NaraMunicipalityStatus;
-  href?: string;
-  external?: boolean;
-};
+export type NaraMunicipality = RegionMunicipality;
 
 export const NARA_PREF_COUNCIL_HREF =
   "https://mirai-gikai-nara-web.vercel.app/";

@@ -1,16 +1,6 @@
-export type KanagawaMunicipalityStatus = "live" | "upcoming";
+import type { RegionMunicipality } from "@/features/region-map/shared/types";
 
-export type KanagawaMunicipality = {
-  id: string;
-  name: string;
-  type: "市" | "町" | "村";
-  mapX: number;
-  mapY: number;
-  status: KanagawaMunicipalityStatus;
-  href?: string;
-  external?: boolean;
-  additionalSites?: readonly { label: string; href: string }[];
-};
+export type KanagawaMunicipality = RegionMunicipality;
 
 export const KANAGAWA_PREF_COUNCIL_HREF =
   "https://mirai-gikai-kanagawa-web.vercel.app/";
@@ -32,6 +22,12 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapY: 20.5,
     status: "live",
     href: "https://mirai-gikai-kawasaki-web.vercel.app/",
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://kawasakimimamorukai.vercel.app/mirai/index.html",
+      },
+    ],
     external: true,
   },
   {

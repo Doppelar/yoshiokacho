@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CodhMapAttribution } from "@/features/region-map/client/map-attribution";
 import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { formatLiveMunicipalityNames } from "@/features/region-map/shared/utils/live-municipality-names";
 import {
   SHIGA_MUNICIPALITIES,
   type ShigaMunicipality,
@@ -90,14 +91,25 @@ function MunicipalityGroup({
       </h3>
       <div className="flex flex-wrap gap-2">
         {items.map((item) => (
-          <MapChoiceChip
-            key={item.id}
-            name={item.name}
-            selected={selectedId === item.id}
-            href={item.href}
-            external={item.external}
-            onSelect={() => onSelect(item.id)}
-          />
+          <Fragment key={item.id}>
+            <MapChoiceChip
+              name={item.name}
+              selected={selectedId === item.id}
+              href={item.href}
+              external={item.external}
+              onSelect={() => onSelect(item.id)}
+            />
+            {item.additionalSites?.map((site) => (
+              <MapChoiceChip
+                key={site.href}
+                name={`${item.name}（${site.label}）`}
+                selected={false}
+                href={site.href}
+                external
+                onSelect={() => onSelect(item.id)}
+              />
+            ))}
+          </Fragment>
         ))}
       </div>
     </div>
@@ -134,7 +146,8 @@ function SelectedMunicipalityCard({
       ) : (
         <p className="mt-2 text-sm text-muted-foreground">
           {municipality.name}
-          のみらい議会は準備中です。現在は草津市を公開しています。
+          のみらい議会は準備中です。現在は
+          {formatLiveMunicipalityNames(SHIGA_MUNICIPALITIES)}を公開しています。
         </p>
       )}
     </section>

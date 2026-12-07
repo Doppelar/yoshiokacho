@@ -82,7 +82,9 @@ export const KYOTO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 67.5,
     mapY: 77.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-nagaokakyou-shi-qo6xqwxdwixb7m/_x_CP2LKOq4hyPCvSSKkjvqN_TFkeprlv1Urq0U37Bc",
+    external: true,
   },
   {
     id: "26210",

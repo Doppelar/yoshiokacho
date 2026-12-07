@@ -7,6 +7,11 @@ export type RegionMunicipality = {
   status: "live" | "upcoming";
   href?: string;
   external?: boolean;
+  /**
+   * 同じ市町村について、別の方が作成した版が複数あるときの2つ目以降のリンク。
+   * 代表として `href` を1つ選び、残りをここに並べる。
+   */
+  additionalSites?: readonly { label: string; href: string }[];
 };
 
 export type RegionMapConfig = {

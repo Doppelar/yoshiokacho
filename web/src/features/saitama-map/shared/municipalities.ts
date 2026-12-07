@@ -1,15 +1,6 @@
-export type SaitamaMunicipalityStatus = "live" | "upcoming";
+import type { RegionMunicipality } from "@/features/region-map/shared/types";
 
-export type SaitamaMunicipality = {
-  id: string;
-  name: string;
-  type: "市" | "町" | "村";
-  mapX: number;
-  mapY: number;
-  status: SaitamaMunicipalityStatus;
-  href?: string;
-  external?: boolean;
-};
+export type SaitamaMunicipality = RegionMunicipality;
 
 export const SAITAMA_MUNICIPALITIES: readonly SaitamaMunicipality[] = [
   {
@@ -156,7 +147,9 @@ export const SAITAMA_MUNICIPALITIES: readonly SaitamaMunicipality[] = [
     type: "市",
     mapX: 89.2,
     mapY: 80.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-soka-shi-xixe6xttm46xlxz4/sJjp4w5dDQ5thltMJ1dcTsKxEgS-XjCJSSBNOK692Ys",
+    external: true,
   },
   {
     id: "koshigaya",

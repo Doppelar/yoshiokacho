@@ -10,6 +10,8 @@ import { KYOTO_MUNICIPALITIES } from "@/features/kyoto-map/shared/municipalities
 import { MIYAGI_MUNICIPALITIES } from "@/features/miyagi-map/shared/municipalities";
 import { NARA_MUNICIPALITIES } from "@/features/nara-map/shared/municipalities";
 import { OSAKA_MUNICIPALITIES } from "@/features/osaka-map/shared/municipalities";
+import { SAITAMA_MUNICIPALITIES } from "@/features/saitama-map/shared/municipalities";
+import { SHIGA_MUNICIPALITIES } from "@/features/shiga-map/shared/municipalities";
 import { SHIMANE_MUNICIPALITIES } from "@/features/shimane-map/shared/municipalities";
 import { TOCHIGI_MUNICIPALITIES } from "@/features/tochigi-map/shared/municipalities";
 import { TOTTORI_MUNICIPALITIES } from "@/features/tottori-map/shared/municipalities";
@@ -34,6 +36,8 @@ describe("県別市町村地図データ", () => {
     ["神奈川県", KANAGAWA_MUNICIPALITIES, 33],
     ["奈良県", NARA_MUNICIPALITIES, 39],
     ["大阪府", OSAKA_MUNICIPALITIES, 43],
+    ["埼玉県", SAITAMA_MUNICIPALITIES, 63],
+    ["滋賀県", SHIGA_MUNICIPALITIES, 19],
   ] as const) {
     it(name + "の全自治体を重複せず保持し、地図上に配置する", () => {
       expect(data).toHaveLength(expectedCount);
@@ -51,6 +55,12 @@ describe("県別市町村地図データ", () => {
           expect(item.href.startsWith("https://")).toBe(true);
         } else {
           expect(item.status).toBe("upcoming");
+          expect(item.additionalSites).toBeUndefined();
+        }
+        for (const site of item.additionalSites ?? []) {
+          expect(site.label).not.toBe("");
+          expect(site.href.startsWith("https://")).toBe(true);
+          expect(site.href).not.toBe(item.href);
         }
       }
     });

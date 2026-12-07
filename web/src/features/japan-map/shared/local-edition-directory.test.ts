@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { EHIME_MUNICIPALITIES } from "@/features/ehime-map/shared/municipalities";
 import { ISHIKAWA_MUNICIPALITIES } from "@/features/ishikawa-map/shared/municipalities";
-import { KANAGAWA_MUNICIPALITIES } from "@/features/kanagawa-map/shared/municipalities";
 import { MIE_MUNICIPALITIES } from "@/features/mie-map/shared/municipalities";
 import { OSAKA_MUNICIPALITIES } from "@/features/osaka-map/shared/municipalities";
 import { SAGA_MUNICIPALITIES } from "@/features/saga-map/shared/municipalities";
@@ -168,13 +167,12 @@ describe("全国ページと地方版リンク集の照合", () => {
       MUNICIPALITY_COVERAGE_REGIONS.flatMap((region) =>
         region.municipalities
           .filter((item) => item.status === "live" && item.href)
-          .map((item) => item.href)
+          .flatMap((item) => [
+            item.href,
+            ...(item.additionalSites ?? []).map((site) => site.href),
+          ])
       )
     );
-    for (const municipality of KANAGAWA_MUNICIPALITIES) {
-      for (const site of municipality.additionalSites ?? [])
-        links.add(site.href);
-    }
     for (const site of directoryLinks) {
       expect(
         [...links].map((link) => link?.replace(/\/$/, "")),

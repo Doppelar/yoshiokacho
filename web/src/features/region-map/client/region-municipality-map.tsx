@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import type { RegionMapConfig } from "../shared/types";
 import {
   countProvisionalEditions,
@@ -73,18 +73,33 @@ export function RegionMunicipalityMap({
               </h3>
               <div className="flex flex-wrap gap-2">
                 {items.map((item) => (
-                  <MapChoiceChip
-                    key={item.id}
-                    name={item.name}
-                    selected={selectedId === item.id}
-                    href={item.href}
-                    external={item.external}
-                    provisional={isProvisionalEdition(
-                      prefectureCode,
-                      item.href
-                    )}
-                    onSelect={() => setSelectedId(item.id)}
-                  />
+                  <Fragment key={item.id}>
+                    <MapChoiceChip
+                      name={item.name}
+                      selected={selectedId === item.id}
+                      href={item.href}
+                      external={item.external}
+                      provisional={isProvisionalEdition(
+                        prefectureCode,
+                        item.href
+                      )}
+                      onSelect={() => setSelectedId(item.id)}
+                    />
+                    {item.additionalSites?.map((site) => (
+                      <MapChoiceChip
+                        key={site.href}
+                        name={`${item.name}（${site.label}）`}
+                        selected={false}
+                        href={site.href}
+                        external
+                        provisional={isProvisionalEdition(
+                          prefectureCode,
+                          site.href
+                        )}
+                        onSelect={() => setSelectedId(item.id)}
+                      />
+                    ))}
+                  </Fragment>
                 ))}
               </div>
             </section>
