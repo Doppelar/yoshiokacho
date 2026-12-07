@@ -19,9 +19,24 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-suita-shi-xae6x0xz6xwxkzjxu/eSWcqAHz_u-_i0ubyIMw3jte3wSTMZuYxj7CQ-z3mRE",
   ],
   [
+    "高槻市",
+    "27207",
+    "https://muse.ai/s/mirai-gikai-takatsuki-shi-xbo70wyqvtxnd/bxg_5hcMOZqUaRvBBO__zieVGv2Cy7xESItxCk_up0U",
+  ],
+  [
     "枚方市",
     "27210",
     "https://mirai-gikai-hirakata-city-web-three.vercel.app/",
+  ],
+  [
+    "茨木市",
+    "27211",
+    "https://muse.ai/s/mirai-gikai-ibaraki-shi-xnxf70wfxjxtxiaz/e93JnY7vj-UsYhvbWaEevuK37bxi52mF-XHN4k-zKlc",
+  ],
+  [
+    "島本町",
+    "27301",
+    "https://muse.ai/s/mirai-gikai-shimamoto-machi-xmxt70yxgnxpy5xu/4OdFhc4_hPjNcB96R2sT2mVzmtiMmO6j2Nlwv6Tg5zw",
   ],
 ] as const;
 
