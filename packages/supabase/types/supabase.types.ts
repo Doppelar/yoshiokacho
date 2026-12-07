@@ -796,7 +796,6 @@ export type Database = {
           email: string
           id: string
           introduction: string
-          is_anonymous: boolean
           municipality_name: string
           site_url: string | null
           status: string
@@ -808,7 +807,6 @@ export type Database = {
           email: string
           id?: string
           introduction: string
-          is_anonymous?: boolean
           municipality_name: string
           site_url?: string | null
           status?: string
@@ -820,7 +818,6 @@ export type Database = {
           email?: string
           id?: string
           introduction?: string
-          is_anonymous?: boolean
           municipality_name?: string
           site_url?: string | null
           status?: string
