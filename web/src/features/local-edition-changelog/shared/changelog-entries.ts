@@ -14,6 +14,16 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-07",
+    title: "和歌山県の市町村地図を追加し、串本町・古座川町を掲載しました",
+    href: routes.wakayamaMap(),
+  },
+  {
+    date: "2026-12-07",
+    title: "大阪府豊能町、岩手県平泉町・金ケ崎町・住田町・大槌町を追加しました",
+    href: routes.japanMap(),
+  },
+  {
+    date: "2026-12-07",
     title: "大阪府池田市・箕面市・摂津市、岩手県矢巾町・西和賀町を追加しました",
     href: routes.japanMap(),
   },

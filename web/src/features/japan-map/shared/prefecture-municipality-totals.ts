@@ -35,5 +35,6 @@ export const PREFECTURE_MUNICIPALITY_TOTALS: Readonly<Record<string, number>> =
     tochigi: 25,
     tokyo: 62,
     tottori: 19,
+    wakayama: 30,
     yamaguchi: 19,
   };
