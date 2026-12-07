@@ -1,15 +1,6 @@
-export type HiroshimaMunicipalityStatus = "live" | "upcoming";
+import type { RegionMunicipality } from "@/features/region-map/shared/types";
 
-export type HiroshimaMunicipality = {
-  id: string;
-  name: string;
-  type: "市" | "町" | "村";
-  mapX: number;
-  mapY: number;
-  status: HiroshimaMunicipalityStatus;
-  href?: string;
-  external?: boolean;
-};
+export type HiroshimaMunicipality = RegionMunicipality;
 
 export const HIROSHIMA_MUNICIPALITIES: readonly HiroshimaMunicipality[] = [
   {
@@ -121,6 +112,8 @@ export const HIROSHIMA_MUNICIPALITIES: readonly HiroshimaMunicipality[] = [
     status: "live",
     href: "https://mirai-gikai-higashihiroshima-shi.vercel.app/",
     external: true,
+    // 2026-12-07: 作成者の方のサイトが応答しないため、工事中として案内する。
+    underConstruction: true,
   },
   {
     id: "hatsukaichi",

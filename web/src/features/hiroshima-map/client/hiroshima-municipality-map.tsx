@@ -8,6 +8,7 @@ import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { UnderConstructionLegend } from "@/features/region-map/shared/components/under-construction-mark";
 import {
   HIROSHIMA_MUNICIPALITIES,
   type HiroshimaMunicipality,
@@ -46,6 +47,7 @@ export function HiroshimaMunicipalityMap() {
               selected={item.id === selectedId}
               href={item.href}
               external={item.external}
+              underConstruction={item.underConstruction}
               onSelect={() => setSelectedId(item.id)}
               showLabel={false}
             />
@@ -53,6 +55,10 @@ export function HiroshimaMunicipalityMap() {
         </div>
         <CodhMapAttribution prefectureCode="34" />
       </div>
+
+      {HIROSHIMA_MUNICIPALITIES.some((item) => item.underConstruction) && (
+        <UnderConstructionLegend />
+      )}
 
       {selected && <SelectedMunicipalityCard municipality={selected} />}
 
@@ -107,6 +113,7 @@ function MunicipalityGroup({
             selected={selectedId === item.id}
             href={item.href}
             external={item.external}
+            underConstruction={item.underConstruction}
             onSelect={() => onSelect(item.id)}
           />
         ))}
