@@ -31,10 +31,9 @@ export function countCoverageByKind(
     for (const municipality of region.municipalities) {
       const href = municipality.href?.trim();
       if (municipality.status !== "live" || !href) continue;
-      published.set(
-        `${region.prefectureId}:${municipality.name}`,
-        isMuseUrl(href)
-      );
+      const key = `${region.prefectureId}:${municipality.name.trim()}`;
+      // 両方の公開形態がある場合は専用サイトに1件だけ計上する。
+      published.set(key, isMuseUrl(href) && published.get(key) !== false);
     }
   }
   let muse = 0;

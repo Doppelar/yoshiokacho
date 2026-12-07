@@ -84,9 +84,9 @@ function liveEntries(source) {
     if (!/\n {4}status: "live",/.test(body)) continue;
     const name = body.match(/\n {4}name: "([^"]+)",/)?.[1];
     if (!name) continue;
-    const href = body.match(/\n {4}href: (?:"([^"]+)"|([^\n]+?)),/);
-    if (!href) continue;
-    entries.push({ name, muse: isMuseUrl(href[1] ?? "") });
+    const href = body.match(/\n {4}href: (?:"([^"]*)"|([^\n]+?)),/);
+    if (!href || !(href[1] ?? href[2]).trim()) continue;
+    entries.push({ name: name.trim(), muse: isMuseUrl(href[1]?.trim() ?? "") });
   }
   return entries;
 }
@@ -114,11 +114,15 @@ function countAt(sha) {
     const source = readBlob(sha, path);
     if (!prefecture || !source) continue;
     for (const entry of liveEntries(source)) {
-      published.set(`${prefecture}:${entry.name}`, entry.muse);
+      const key = `${prefecture}:${entry.name}`;
+      published.set(key, entry.muse && published.get(key) !== false);
     }
   }
   const takarazuka = takarazukaIsLive(sha);
-  if (takarazuka) published.set("hyogo:宝塚市", takarazuka.muse);
+  if (takarazuka) {
+    const key = "hyogo:宝塚市";
+    published.set(key, takarazuka.muse && published.get(key) !== false);
+  }
 
   let muse = 0;
   for (const isMuse of published.values()) if (isMuse) muse += 1;
@@ -143,7 +147,7 @@ for (const [date, sha] of lastCommitPerDay()) {
 const body = points
   .map(
     (point) =>
-      `  { date: "${point.date}", muse: ${point.muse}, localEdition: ${point.localEdition} },`
+      `    { date: "${point.date}", muse: ${point.muse}, localEdition: ${point.localEdition} },`
   )
   .join("\n");
 
