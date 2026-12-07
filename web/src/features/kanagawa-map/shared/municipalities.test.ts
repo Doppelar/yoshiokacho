@@ -3,7 +3,11 @@ import { KANAGAWA_MUNICIPALITIES } from "./municipalities";
 
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
-  ["川崎市", "kawasaki", "https://mirai-gikai-kawasaki-web.vercel.app/"],
+  [
+    "川崎市",
+    "kawasaki",
+    "https://kawasakimimamorukai.vercel.app/mirai/index.html",
+  ],
   ["相模原市", "sagamihara", "https://miraigikai-sagamihara.vercel.app/"],
   [
     "平塚市",
@@ -94,7 +98,6 @@ describe("神奈川県の市町村への公開リンク", () => {
   });
 
   it.each([
-    ["kawasaki", "https://kawasakimimamorukai.vercel.app/mirai/index.html"],
     ["sagamihara", "https://mirai-gikai-sagamihara.vercel.app/"],
   ])("%sは別の方が作成した版も併記する", (id, href) => {
     expect(
