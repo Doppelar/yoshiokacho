@@ -95,4 +95,30 @@ describe("RegionMunicipalityMap", () => {
       screen.getByRole("link", { name: "鳥取市のみらい議会" })
     ).toBeTruthy();
   });
+  it("工事中のサイトはリンクを残したまま工事中と示し、凡例を出す", () => {
+    render(
+      <RegionMunicipalityMap
+        {...config}
+        municipalities={[
+          {
+            ...config.municipalities[0],
+            underConstruction: true,
+          },
+          config.municipalities[1],
+        ]}
+      />
+    );
+    const chip = screen.getByRole("link", { name: "鳥取市（工事中）" });
+    expect(chip.getAttribute("href")).toBe("https://example.com/tottori");
+    expect(
+      screen.getByRole("link", { name: "鳥取市のみらい議会（工事中）" })
+    ).toBeTruthy();
+    expect(
+      screen.getByText(/の表示は、作成者の方のサイトが今は表示できない/)
+    ).toBeTruthy();
+  });
+  it("工事中の自治体がなければ凡例を出さない", () => {
+    render(<RegionMunicipalityMap {...config} />);
+    expect(screen.queryByText(/今は表示できない/)).toBeNull();
+  });
 });

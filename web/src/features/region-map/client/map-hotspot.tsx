@@ -4,6 +4,10 @@ import type { Route } from "next";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { MUSE_LABEL, MuseMark } from "../shared/components/muse-mark";
+import {
+  UNDER_CONSTRUCTION_LABEL,
+  UnderConstructionMark,
+} from "../shared/components/under-construction-mark";
 import { isMuseUrl } from "../shared/utils/is-muse-url";
 import { PROVISIONAL_LABEL, ProvisionalStatus } from "./provisional-mark";
 
@@ -17,6 +21,8 @@ type MapHotspotProps = {
   external?: boolean;
   /** 有志の方が作成した暫定版（運営者募集中） */
   provisional?: boolean;
+  /** 作成者の方のサイトが今は表示できない状態 */
+  underConstruction?: boolean;
   onSelect: () => void;
 };
 
@@ -29,15 +35,19 @@ export function MapHotspot({
   href,
   external,
   provisional = false,
+  underConstruction = false,
   onSelect,
 }: MapHotspotProps) {
   const live = Boolean(href);
   const editionLabel = provisional
     ? `${name}のみらい議会（${PROVISIONAL_LABEL}）`
     : `${name}のみらい議会`;
-  const ariaLabel = isMuseUrl(href)
+  const museLabel = isMuseUrl(href)
     ? `${editionLabel}（${MUSE_LABEL}）`
     : editionLabel;
+  const ariaLabel = underConstruction
+    ? `${museLabel}（${UNDER_CONSTRUCTION_LABEL}）`
+    : museLabel;
   const style = { left: `${mapX}%`, top: `${mapY}%` };
   const wrapperClass = cn(
     "absolute -translate-x-1/2 -translate-y-1/2",
@@ -58,6 +68,7 @@ export function MapHotspot({
       <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded bg-black px-1.5 py-0.5 text-[10px] font-bold leading-none text-white shadow">
         {name}
         {provisional && <ProvisionalStatus />}
+        {underConstruction && <UnderConstructionMark />}
       </span>
     );
 
@@ -109,6 +120,8 @@ type MapChoiceChipProps = {
   external?: boolean;
   /** 有志の方が作成した暫定版（運営者募集中） */
   provisional?: boolean;
+  /** 作成者の方のサイトが今は表示できない状態 */
+  underConstruction?: boolean;
   onSelect: () => void;
 };
 
@@ -118,6 +131,7 @@ export function MapChoiceChip({
   href,
   external,
   provisional = false,
+  underConstruction = false,
   onSelect,
 }: MapChoiceChipProps) {
   const live = Boolean(href);
@@ -126,6 +140,7 @@ export function MapChoiceChip({
       {name}
       {provisional && <ProvisionalStatus />}
       {isMuseUrl(href) && <MuseMark />}
+      {underConstruction && <UnderConstructionMark />}
     </>
   );
   const className = cn(

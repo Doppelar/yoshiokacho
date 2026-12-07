@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Fragment, useState } from "react";
+import { UnderConstructionLegend } from "../shared/components/under-construction-mark";
 import type { RegionMapConfig } from "../shared/types";
 import {
   countProvisionalEditions,
@@ -22,6 +23,9 @@ export function RegionMunicipalityMap({
   const listId = "municipality-list-" + prefectureCode;
   const hasProvisional =
     countProvisionalEditions(prefectureCode, municipalities) > 0;
+  const hasUnderConstruction = municipalities.some(
+    (item) => item.underConstruction
+  );
 
   return (
     <div className="space-y-6">
@@ -45,6 +49,7 @@ export function RegionMunicipalityMap({
               href={item.href}
               external={item.external}
               provisional={isProvisionalEdition(prefectureCode, item.href)}
+              underConstruction={item.underConstruction}
               onSelect={() => setSelectedId(item.id)}
               showLabel={false}
             />
@@ -59,6 +64,7 @@ export function RegionMunicipalityMap({
           : "地図または一覧から市町村を選んでください。公開済みの市町村は、各リンクから開けます。"}
       </p>
       {hasProvisional && <ProvisionalLegend />}
+      {hasUnderConstruction && <UnderConstructionLegend />}
       <section aria-labelledby={listId}>
         <h2 id={listId} className="mb-3 text-lg font-bold">
           市町村を選ぶ
@@ -83,6 +89,7 @@ export function RegionMunicipalityMap({
                         prefectureCode,
                         item.href
                       )}
+                      underConstruction={item.underConstruction}
                       onSelect={() => setSelectedId(item.id)}
                     />
                     {item.additionalSites?.map((site) => (

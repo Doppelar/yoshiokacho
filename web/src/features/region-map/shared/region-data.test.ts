@@ -58,6 +58,8 @@ describe("県別市町村地図データ", () => {
         } else {
           expect(item.status).toBe("upcoming");
           expect(item.additionalSites).toBeUndefined();
+          // 案内先がなければ「準備中」で足りるため、工事中の表示は付けない。
+          expect(item.underConstruction).toBeUndefined();
         }
         for (const site of item.additionalSites ?? []) {
           expect(site.label).not.toBe("");

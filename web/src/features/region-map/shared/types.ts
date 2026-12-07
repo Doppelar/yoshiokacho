@@ -8,6 +8,10 @@ export type RegionMunicipality = {
   href?: string;
   external?: boolean;
   /**
+   * 作成者の方のサイトが今は表示できない状態。リンクは残したまま工事中と案内する。
+   */
+  underConstruction?: boolean;
+  /**
    * 同じ市町村について、別の方が作成した版が複数あるときの2つ目以降のリンク。
    * 代表として `href` を1つ選び、残りをここに並べる。
    */
