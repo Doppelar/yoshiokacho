@@ -32,6 +32,32 @@ describe("一般質問（議事ベース）", () => {
     }
   });
 
+  it("会期中の令和8年第6回定例会は、会議録公開待ちとして27人分の通告項目だけを持つ", () => {
+    const set = getGeneralQuestions("r8-6");
+    expect(set?.status).toBe("pending");
+    expect(set?.questions).toHaveLength(27);
+    expect(
+      new Set(set?.questions.map((question) => question.member)).size
+    ).toBe(27);
+    expect(set?.questions.map((question) => question.date)).toEqual([
+      ...Array(7).fill("12月1日"),
+      ...Array(7).fill("12月2日"),
+      ...Array(7).fill("12月3日"),
+      ...Array(6).fill("12月4日"),
+    ]);
+    const session = TAKASAKI_SESSIONS.find((s) => s.id === "r8-6");
+    const memberNames = new Set(session?.members.map((m) => m.name));
+    for (const question of set?.questions ?? []) {
+      expect(memberNames.has(question.member)).toBe(true);
+      expect(question.minutesUrl).toBeUndefined();
+      expect(question.topics.length).toBeGreaterThan(0);
+      for (const topic of question.topics) {
+        expect(topic.title.length).toBeGreaterThan(0);
+        expect(topic.exchanges).toEqual([]);
+      }
+    }
+  });
+
   it("令和8年第5回定例会は会議録から総括質疑2人・一般質問27人分の質問と答弁を持つ", () => {
     const set = getGeneralQuestions("r8-5");
     expect(set?.status).toBe("published");

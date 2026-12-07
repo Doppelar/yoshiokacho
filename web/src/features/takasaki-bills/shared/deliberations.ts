@@ -3,6 +3,7 @@ import { TAKASAKI_R7_3_GENERAL_QUESTIONS } from "./deliberations-r7-3";
 import { TAKASAKI_R7_4_GENERAL_QUESTIONS } from "./deliberations-r7-4";
 import { TAKASAKI_R7_5_GENERAL_QUESTIONS } from "./deliberations-r7-5";
 import { TAKASAKI_R8_5_GENERAL_QUESTIONS } from "./deliberations-r8-5";
+import { TAKASAKI_R8_6_GENERAL_QUESTIONS } from "./deliberations-r8-6";
 import type {
   TakasakiCommitteeDeliberation,
   TakasakiGeneralQuestionSet,
@@ -22,6 +23,7 @@ export const TAKASAKI_MINUTES_SEARCH_URL =
 export const TAKASAKI_GENERAL_QUESTIONS: Readonly<
   Record<string, TakasakiGeneralQuestionSet>
 > = {
+  "r8-6": TAKASAKI_R8_6_GENERAL_QUESTIONS,
   "r8-5": TAKASAKI_R8_5_GENERAL_QUESTIONS,
   "r8-4": {
     status: "published",

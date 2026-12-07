@@ -4,11 +4,11 @@ import { findTakasakiItem, findTakasakiSession } from "./sessions";
 import { formatResult, tallyRollCall } from "./votes";
 
 describe("高崎市の令和2年からの会期", () => {
-  it("公式一覧の全35会期を公開し、詳細IDの衝突を防ぐ", () => {
-    expect(TAKASAKI_SESSIONS).toHaveLength(35);
+  it("公式一覧の全35会期と会期中の第6回定例会を公開し、詳細IDの衝突を防ぐ", () => {
+    expect(TAKASAKI_SESSIONS).toHaveLength(36);
     expect(TAKASAKI_SESSIONS.map((s) => s.items.length)).toEqual([
-      31, 46, 7, 49, 4, 52, 36, 22, 5, 64, 40, 31, 24, 6, 75, 43, 28, 44, 9, 60,
-      35, 32, 17, 14, 50, 28, 23, 36, 9, 72, 50, 28, 52, 10, 53,
+      0, 31, 46, 7, 49, 4, 52, 36, 22, 5, 64, 40, 31, 24, 6, 75, 43, 28, 44, 9,
+      60, 35, 32, 17, 14, 50, 28, 23, 36, 9, 72, 50, 28, 52, 10, 53,
     ]);
     const ids = TAKASAKI_SESSIONS.flatMap((s) => s.items.map((i) => i.id));
     expect(new Set(ids).size).toBe(ids.length);
@@ -25,8 +25,8 @@ describe("高崎市の令和2年からの会期", () => {
   });
   it("選択会期と既定会期を解決し、不明の議案は見つからない", () => {
     expect(findTakasakiSession("r7-5").id).toBe("r7-5");
-    expect(findTakasakiSession("missing").id).toBe("r8-5");
-    expect(findTakasakiSession().id).toBe("r8-5");
+    expect(findTakasakiSession("missing").id).toBe("r8-6");
+    expect(findTakasakiSession().id).toBe("r8-6");
     expect(findTakasakiItem("missing")).toBeUndefined();
   });
   it("未転記の賛否を全会一致と推測しない", () => {

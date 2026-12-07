@@ -64,6 +64,8 @@ export async function TakasakiHome({
   const splitItems = items.filter(isSplitVote);
   const otherItems = items.filter((item) => !isSplitVote(item));
   const generalQuestions = getGeneralQuestions(session.id);
+  // 会期中は議案がまだなく、議決結果は閉会後に公式の審議結果から追加する
+  const awaitingResults = session.items.length === 0;
   const debateSummary = getSessionDebateSummary(session.id);
   const voiceTallies: VoiceTallies = await getCouncilVoiceTallies("takasaki");
 
@@ -107,7 +109,8 @@ export async function TakasakiHome({
           {session.name}
         </h2>
         <p className="text-sm text-mirai-text-secondary">
-          会期：{session.period}／全{session.items.length}件
+          会期：{session.period}
+          {awaitingResults ? "" : `／全${session.items.length}件`}
         </p>
         {generalQuestions && (
           <a
@@ -115,15 +118,25 @@ export async function TakasakiHome({
             className="text-sm font-bold underline underline-offset-2"
           >
             一般質問（{generalQuestions.questions.length}
-            人）の質問と答弁を見る
+            人）の
+            {generalQuestions.status === "published"
+              ? "質問と答弁"
+              : "質問項目"}
+            を見る
           </a>
         )}
       </section>
 
-      <CouncilSessionOverview
-        tally={tallySessionResults(session.items)}
-        unanimityConfirmed={isUnanimityConfirmed(session)}
-      />
+      {awaitingResults ? (
+        <p className="mt-6 rounded-xl bg-muted px-4 py-3 text-sm leading-6">
+          この会期の議案と議決結果は、閉会後に市が公表する「議案等の審議結果」をもとに掲載します。
+        </p>
+      ) : (
+        <CouncilSessionOverview
+          tally={tallySessionResults(session.items)}
+          unanimityConfirmed={isUnanimityConfirmed(session)}
+        />
+      )}
 
       {session.voteDetails === "unconfirmed" && (
         <p className="mt-3 text-xs leading-6 text-mirai-text-secondary">
@@ -158,21 +171,23 @@ export async function TakasakiHome({
         />
       )}
 
-      <section className="flex flex-col gap-3 py-10">
-        <h3 className="text-lg font-bold">
-          {splitItems.length > 0
-            ? "そのほかの議案・報告など"
-            : "議案・報告など"}
-        </h3>
-        {otherItems.map((item) => (
-          <ItemCard
-            key={item.id}
-            item={item}
-            session={session}
-            voices={voiceTallies[item.id]}
-          />
-        ))}
-      </section>
+      {!awaitingResults && (
+        <section className="flex flex-col gap-3 py-10">
+          <h3 className="text-lg font-bold">
+            {splitItems.length > 0
+              ? "そのほかの議案・報告など"
+              : "議案・報告など"}
+          </h3>
+          {otherItems.map((item) => (
+            <ItemCard
+              key={item.id}
+              item={item}
+              session={session}
+              voices={voiceTallies[item.id]}
+            />
+          ))}
+        </section>
+      )}
 
       {generalQuestions && <TakasakiGeneralQuestions set={generalQuestions} />}
 
