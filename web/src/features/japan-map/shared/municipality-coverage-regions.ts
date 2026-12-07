@@ -29,6 +29,7 @@ import { TOCHIGI_MUNICIPALITIES } from "@/features/tochigi-map/shared/municipali
 import { TOKYO_MUNICIPALITIES } from "@/features/tokyo-map/shared/municipalities";
 import { TOTTORI_MUNICIPALITIES } from "@/features/tottori-map/shared/municipalities";
 import { TOYAMA_MUNICIPALITIES } from "@/features/toyama-map/shared/municipalities";
+import { WAKAYAMA_MUNICIPALITIES } from "@/features/wakayama-map/shared/municipalities";
 import { YAMAGUCHI_MUNICIPALITIES } from "@/features/yamaguchi-map/shared/municipalities";
 import { PREFECTURES } from "./prefectures";
 import type { CoverageRegion } from "./utils/calculate-municipality-coverage";
@@ -70,6 +71,7 @@ export const MUNICIPALITY_COVERAGE_REGIONS: readonly CoverageRegion[] = [
   { prefectureId: "tokyo", municipalities: TOKYO_MUNICIPALITIES },
   { prefectureId: "tottori", municipalities: TOTTORI_MUNICIPALITIES },
   { prefectureId: "yamaguchi", municipalities: YAMAGUCHI_MUNICIPALITIES },
+  { prefectureId: "wakayama", municipalities: WAKAYAMA_MUNICIPALITIES },
   {
     prefectureId: "hyogo",
     municipalities: [

@@ -53,6 +53,11 @@ const LIVE_SITES = [
     "27301",
     "https://muse.ai/s/mirai-gikai-shimamoto-machi-xmxt70yxgnxpy5xu/4OdFhc4_hPjNcB96R2sT2mVzmtiMmO6j2Nlwv6Tg5zw",
   ],
+  [
+    "豊能町",
+    "27321",
+    "https://muse.ai/s/mirai-gikai-toyono-machi-axn70xfvxaxd1mxm/yORZReJF4UD8w1nBrZSE8IculC80zmaQnSRxwN1S_Vo",
+  ],
 ] as const;
 
 describe("大阪府の市町村への公開リンク", () => {

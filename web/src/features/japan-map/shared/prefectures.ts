@@ -348,7 +348,8 @@ export const PREFECTURES: readonly Prefecture[] = [
     lat: 34.23,
     mapX: 49,
     mapY: 65,
-    status: "upcoming",
+    status: "live",
+    href: routes.wakayamaMap(),
   },
   {
     id: "tottori",

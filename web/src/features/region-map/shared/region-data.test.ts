@@ -16,6 +16,7 @@ import { SHIMANE_MUNICIPALITIES } from "@/features/shimane-map/shared/municipali
 import { TOCHIGI_MUNICIPALITIES } from "@/features/tochigi-map/shared/municipalities";
 import { TOTTORI_MUNICIPALITIES } from "@/features/tottori-map/shared/municipalities";
 import { TOYAMA_MUNICIPALITIES } from "@/features/toyama-map/shared/municipalities";
+import { WAKAYAMA_MUNICIPALITIES } from "@/features/wakayama-map/shared/municipalities";
 import { YAMAGUCHI_MUNICIPALITIES } from "@/features/yamaguchi-map/shared/municipalities";
 
 describe("県別市町村地図データ", () => {
@@ -38,6 +39,7 @@ describe("県別市町村地図データ", () => {
     ["大阪府", OSAKA_MUNICIPALITIES, 43],
     ["埼玉県", SAITAMA_MUNICIPALITIES, 63],
     ["滋賀県", SHIGA_MUNICIPALITIES, 19],
+    ["和歌山県", WAKAYAMA_MUNICIPALITIES, 30],
   ] as const) {
     it(name + "の全自治体を重複せず保持し、地図上に配置する", () => {
       expect(data).toHaveLength(expectedCount);

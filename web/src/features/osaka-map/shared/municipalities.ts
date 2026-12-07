@@ -301,7 +301,9 @@ export const OSAKA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 56.004,
     mapY: 20.868,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-toyono-machi-axn70xfvxaxd1mxm/yORZReJF4UD8w1nBrZSE8IculC80zmaQnSRxwN1S_Vo",
+    external: true,
   },
   {
     id: "27322",
