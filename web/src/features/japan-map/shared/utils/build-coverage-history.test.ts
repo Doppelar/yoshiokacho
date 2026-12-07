@@ -40,16 +40,30 @@ describe("countCoverageByKind", () => {
     ).toBe(1);
   });
 
+  it("両方の公開形態があれば、登録順によらず専用サイトに1件計上する", () => {
+    const municipalities = [
+      { name: "川崎市 ", status: "live", href: MUSE },
+      { name: "川崎市", status: "live", href: "/kawasaki" },
+    ] as const;
+    for (const entries of [municipalities, [...municipalities].reverse()]) {
+      expect(
+        countCoverageByKind([
+          { prefectureId: "kanagawa", municipalities: entries },
+        ])
+      ).toEqual({ muse: 0, localEdition: 1, total: 1 });
+    }
+  });
+
   it("同じ名前でも都道府県が違えば別に数える", () => {
     expect(
       countCoverageByKind([
         {
-          prefectureId: "shiga",
-          municipalities: [{ name: "草津市", status: "live", href: MUSE }],
+          prefectureId: "hokkaido",
+          municipalities: [{ name: "伊達市", status: "live", href: MUSE }],
         },
         {
-          prefectureId: "gunma",
-          municipalities: [{ name: "草津町", status: "live", href: MUSE }],
+          prefectureId: "fukushima",
+          municipalities: [{ name: "伊達市", status: "live", href: MUSE }],
         },
       ]).total
     ).toBe(2);

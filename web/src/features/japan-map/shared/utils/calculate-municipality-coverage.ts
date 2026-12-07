@@ -23,7 +23,7 @@ export function calculateMunicipalityCoverage(
     for (const municipality of region.municipalities) {
       if (municipality.status === "live" && municipality.href?.trim()) {
         publishedMunicipalities.add(
-          `${region.prefectureId}:${municipality.name}`
+          `${region.prefectureId}:${municipality.name.trim()}`
         );
       }
     }

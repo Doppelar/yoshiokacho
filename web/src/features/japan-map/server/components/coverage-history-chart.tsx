@@ -58,7 +58,7 @@ export function CoverageHistoryChart({ chart }: { chart: CoverageChart }) {
   return (
     <figure className="mt-6">
       <div className="flex gap-2">
-        <div className="relative w-10 shrink-0">
+        <div className="relative mb-9 w-10 shrink-0">
           {ticks.map((tick) => (
             <span
               key={tick}
@@ -70,7 +70,7 @@ export function CoverageHistoryChart({ chart }: { chart: CoverageChart }) {
           ))}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="relative h-56 sm:h-72">
+          <div className="relative h-44 sm:h-56 lg:h-64">
             <svg
               viewBox="0 0 100 100"
               preserveAspectRatio="none"

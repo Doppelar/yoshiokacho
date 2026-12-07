@@ -1,7 +1,6 @@
 import "server-only";
 
 import Link from "next/link";
-import { Container } from "@/components/layouts/container";
 import { routes } from "@/lib/routes";
 import { formatJapanIsoDate } from "@/lib/utils/date";
 import { MUNICIPALITY_COVERAGE_HISTORY } from "../../shared/municipality-coverage-history";
@@ -40,7 +39,7 @@ export function CoverageHistoryBoard() {
     {
       label: "合計",
       value: current.total,
-      description: "公開リンクのある市区町村",
+      description: "公開リンクのある市区町村（1自治体につき1件）",
       swatch: null,
     },
     {
@@ -58,7 +57,7 @@ export function CoverageHistoryBoard() {
   ] as const;
 
   return (
-    <Container className="pt-24 pb-16 md:pt-12">
+    <div className="mx-auto max-w-7xl px-4 pt-24 pb-16 sm:px-6 md:pt-12 lg:px-8">
       <div className="mb-8 space-y-3">
         <Link
           href={routes.japanMap()}
@@ -182,6 +181,6 @@ export function CoverageHistoryBoard() {
           </a>
         </p>
       </section>
-    </Container>
+    </div>
   );
 }
