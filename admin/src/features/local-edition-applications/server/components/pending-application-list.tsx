@@ -49,10 +49,6 @@ function PendingApplicationCard({
       </div>
       <dl className="space-y-1 text-sm">
         <Detail term="担当者名" value={application.contactName} />
-        <Detail
-          term="名前の公開"
-          value={application.isAnonymous ? "匿名希望" : "実名で掲載可"}
-        />
         <Detail term="メール" value={application.email} />
         <Detail term="受付日" value={submittedOn || application.createdAt} />
       </dl>

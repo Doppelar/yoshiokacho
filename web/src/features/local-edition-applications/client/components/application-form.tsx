@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ANONYMOUS_CONTACT_LABEL,
   CONTACT_NAME_MAX_LENGTH,
   EMAIL_MAX_LENGTH,
   INTRODUCTION_MAX_LENGTH,
@@ -26,7 +25,6 @@ export function ApplicationForm() {
   const emailId = useId();
   const siteUrlId = useId();
   const introductionId = useId();
-  const anonymousId = useId();
   const [introductionLength, setIntroductionLength] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -45,7 +43,6 @@ export function ApplicationForm() {
         email: read("email"),
         siteUrl: read("siteUrl"),
         introduction: read("introduction"),
-        isAnonymous: formData.get("isAnonymous") !== null,
       });
       if (!result.ok) {
         setSubmitted(false);
@@ -79,19 +76,6 @@ export function ApplicationForm() {
           maxLength={CONTACT_NAME_MAX_LENGTH}
           disabled={pending}
         />
-        <div className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            id={anonymousId}
-            name="isAnonymous"
-            disabled={pending}
-            className="size-4 shrink-0 rounded accent-primary"
-          />
-          <label htmlFor={anonymousId} className="text-xs">
-            名前を公表しない（公開一覧では「{ANONYMOUS_CONTACT_LABEL}
-            」と表示します）
-          </label>
-        </div>
       </Field>
       <Field label="メール" htmlFor={emailId}>
         <Input
@@ -107,12 +91,11 @@ export function ApplicationForm() {
           審査の連絡に使います。公開一覧には出しません。
         </p>
       </Field>
-      <Field label="サイトURL" htmlFor={siteUrlId}>
+      <Field label="サイトURL（任意）" htmlFor={siteUrlId}>
         <Input
           id={siteUrlId}
           name="siteUrl"
           type="url"
-          required
           maxLength={SITE_URL_MAX_LENGTH}
           disabled={pending}
           placeholder="https://"
