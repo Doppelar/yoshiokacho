@@ -83,7 +83,9 @@ export const CHIBA_MUNICIPALITIES: readonly ChibaMunicipality[] = [
     type: "市",
     mapX: 53.8,
     mapY: 25.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mierumirai-cheng-tian-shi-xmi6mxu8r5xup0/R58HoRcDYt5h0eoi1ZCPsuxHCNKIoAH83c4V99q9VQU",
+    external: true,
   },
   {
     id: "sakura",

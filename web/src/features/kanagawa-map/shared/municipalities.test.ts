@@ -19,6 +19,7 @@ const LIVE_SITES = [
     "odawara",
     "https://muse.ai/s/mirai-gikai-odawara-shi-lxz78xtxylxg7pxj/Ou9iZoFeRZ-l-j3D023QXdKjqqKxzN0qwjo1vStb6V8",
   ],
+  ["逗子市", "zushi", "https://zushi-mirai-gikai.vercel.app/"],
   [
     "秦野市",
     "hadano",
