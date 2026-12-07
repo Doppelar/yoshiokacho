@@ -71,7 +71,9 @@ export const OSAKA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 67.945,
     mapY: 24.697,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-takatsuki-shi-xbo70wyqvtxnd/bxg_5hcMOZqUaRvBBO__zieVGv2Cy7xESItxCk_up0U",
+    external: true,
   },
   {
     id: "27208",
@@ -105,7 +107,9 @@ export const OSAKA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 62.442,
     mapY: 27.549,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-ibaraki-shi-xnxf70wfxjxtxiaz/e93JnY7vj-UsYhvbWaEevuK37bxi52mF-XHN4k-zKlc",
+    external: true,
   },
   {
     id: "27212",
@@ -281,7 +285,9 @@ export const OSAKA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 72.244,
     mapY: 22.596,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-shimamoto-machi-xmxt70yxgnxpy5xu/4OdFhc4_hPjNcB96R2sT2mVzmtiMmO6j2Nlwv6Tg5zw",
+    external: true,
   },
   {
     id: "27321",

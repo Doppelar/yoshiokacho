@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-07",
+    title:
+      "大阪府茨木市・高槻市・島本町、岩手県紫波町・岩手町・九戸村・野田村を追加しました",
+    href: routes.japanMap(),
+  },
+  {
+    date: "2026-12-07",
     title: "掲載自治体数の推移のページを追加しました",
     href: routes.municipalityCoverageHistory(),
   },
