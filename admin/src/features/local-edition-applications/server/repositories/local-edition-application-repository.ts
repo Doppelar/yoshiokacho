@@ -8,7 +8,7 @@ import {
 import { createAdminClient } from "@mirai-gikai/supabase";
 
 const ADMIN_COLUMNS =
-  "id,municipality_name,contact_name,email,site_url,introduction,status,created_at,updated_at";
+  "id,municipality_name,contact_name,email,is_anonymous,site_url,introduction,status,created_at,updated_at";
 
 export async function findPendingLocalEditionApplications(): Promise<
   LocalEditionApplicationRecord[]
