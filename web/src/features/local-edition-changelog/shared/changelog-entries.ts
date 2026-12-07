@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-07",
+    title: "神奈川県川崎市のリンクを新しいサイトに変更しました",
+    href: routes.kanagawaMap(),
+  },
+  {
+    date: "2026-12-07",
     title:
       "大阪府茨木市・高槻市・島本町、岩手県紫波町・岩手町・九戸村・野田村を追加しました",
     href: routes.japanMap(),

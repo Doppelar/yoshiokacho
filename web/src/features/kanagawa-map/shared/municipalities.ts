@@ -21,13 +21,7 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 74.6,
     mapY: 20.5,
     status: "live",
-    href: "https://mirai-gikai-kawasaki-web.vercel.app/",
-    additionalSites: [
-      {
-        label: "別サイト",
-        href: "https://kawasakimimamorukai.vercel.app/mirai/index.html",
-      },
-    ],
+    href: "https://kawasakimimamorukai.vercel.app/mirai/index.html",
     external: true,
   },
   {

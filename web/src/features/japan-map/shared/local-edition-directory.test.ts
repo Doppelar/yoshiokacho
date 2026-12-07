@@ -50,6 +50,8 @@ const regions = [
 
 // 2026-11-15: 指定Notionリンク集の自治体行。作成者SNSは対象外。
 // 福岡市は表示URLと実際のhrefが異なるため、既存の市版（表示URL）を維持する。
+// 川崎市は2026-12-07に一覧のmirai-gikai-kawasaki-web.vercel.appが404になったため
+// ここから外し、サイト側はkawasakimimamorukai.vercel.appのみを案内する。
 const directoryLinks = [
   {
     name: "埼玉県　所沢市",
@@ -86,10 +88,6 @@ const directoryLinks = [
   {
     name: "東京都　立川市",
     url: "https://mirai-gikai-tachikawa-web.vercel.app/",
-  },
-  {
-    name: "神奈川県　川崎市",
-    url: "https://mirai-gikai-kawasaki-web.vercel.app/",
   },
   {
     name: "神奈川県　相模原市",
