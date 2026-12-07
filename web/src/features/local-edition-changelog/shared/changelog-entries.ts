@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-07",
+    title: "大阪府池田市・箕面市・摂津市、岩手県矢巾町・西和賀町を追加しました",
+    href: routes.japanMap(),
+  },
+  {
+    date: "2026-12-07",
     title: "神奈川県逗子市・千葉県成田市を追加しました",
     href: routes.japanMap(),
   },
