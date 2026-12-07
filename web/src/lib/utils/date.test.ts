@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { formatDate, formatDateWithDots, getJapanTime } from "./date";
+import {
+  formatDate,
+  formatDateWithDots,
+  formatJapanIsoDate,
+  getJapanTime,
+} from "./date";
 
 describe("formatDate", () => {
   it("formats a date string in Japanese locale", () => {
@@ -63,5 +68,19 @@ describe("getJapanTime", () => {
     expect(result.getHours()).toBe(9);
 
     vi.useRealTimers();
+  });
+});
+
+describe("formatJapanIsoDate", () => {
+  it("日本時間の日付を YYYY-MM-DD で返す", () => {
+    expect(formatJapanIsoDate(new Date("2026-12-07T03:00:00Z"))).toBe(
+      "2026-12-07"
+    );
+  });
+
+  it("UTCでは前日でも日本時間の日付になる", () => {
+    expect(formatJapanIsoDate(new Date("2026-12-06T16:00:00Z"))).toBe(
+      "2026-12-07"
+    );
   });
 });
