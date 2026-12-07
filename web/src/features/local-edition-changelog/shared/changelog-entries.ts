@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-07",
+    title: "富山県砺波市を追加しました",
+    href: routes.toyamaMap(),
+  },
+  {
+    date: "2026-12-07",
     title: "岩手県雫石町・葛巻町・田野畑村・普代村を追加しました",
     href: routes.iwateMap(),
   },
