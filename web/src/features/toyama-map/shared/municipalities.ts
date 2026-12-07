@@ -58,7 +58,9 @@ export const TOYAMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 24,
     mapY: 51.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-tonami-shi-xyxk6rxbxxvxr3xwy/igfNTaddrfMJ8trvK0lAkjoZFKWyEr_00rvbtNKLzPU",
+    external: true,
   },
   {
     id: "16209",
