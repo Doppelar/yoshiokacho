@@ -92,4 +92,13 @@ describe("神奈川県の市町村への公開リンク", () => {
       )
     ).toEqual(LIVE_SITES.map(([name]) => name));
   });
+
+  it.each([
+    ["kawasaki", "https://kawasakimimamorukai.vercel.app/mirai/index.html"],
+    ["sagamihara", "https://mirai-gikai-sagamihara.vercel.app/"],
+  ])("%sは別の方が作成した版も併記する", (id, href) => {
+    expect(
+      KANAGAWA_MUNICIPALITIES.find((item) => item.id === id)?.additionalSites
+    ).toEqual([{ label: "別サイト", href }]);
+  });
 });

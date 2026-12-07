@@ -4,6 +4,8 @@ export type CoverageRegion = {
     name: string;
     status: "live" | "upcoming";
     href?: string;
+    /** 同じ市町村について、別の方が作成した版のリンク。掲載率には数えない。 */
+    additionalSites?: readonly { label: string; href: string }[];
   }[];
 };
 

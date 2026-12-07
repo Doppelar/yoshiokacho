@@ -1,15 +1,6 @@
-export type ChibaMunicipalityStatus = "live" | "upcoming";
+import type { RegionMunicipality } from "@/features/region-map/shared/types";
 
-export type ChibaMunicipality = {
-  id: string;
-  name: string;
-  type: "市" | "町" | "村";
-  mapX: number;
-  mapY: number;
-  status: ChibaMunicipalityStatus;
-  href?: string;
-  external?: boolean;
-};
+export type ChibaMunicipality = RegionMunicipality;
 
 export const CHIBA_MUNICIPALITIES: readonly ChibaMunicipality[] = [
   {

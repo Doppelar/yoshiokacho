@@ -8,6 +8,7 @@ import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { formatLiveMunicipalityNames } from "@/features/region-map/shared/utils/live-municipality-names";
 import {
   SAITAMA_MUNICIPALITIES,
   type SaitamaMunicipality,
@@ -141,7 +142,9 @@ function SelectedMunicipalityCard({
       ) : (
         <p className="mt-2 text-sm text-muted-foreground">
           {municipality.name}
-          のみらい議会は準備中です。現在は所沢市と八潮市を公開しています。
+          のみらい議会は準備中です。現在は
+          {formatLiveMunicipalityNames(SAITAMA_MUNICIPALITIES)}
+          を公開しています。
         </p>
       )}
     </section>

@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-07",
+    title:
+      "埼玉県草加市・京都府長岡京市・宮城県石巻市を追加し、神奈川県川崎市・滋賀県草津市の別サイトを併記しました",
+    href: routes.japanMap(),
+  },
+  {
+    date: "2026-12-07",
     title: "富山県砺波市を追加しました",
     href: routes.toyamaMap(),
   },

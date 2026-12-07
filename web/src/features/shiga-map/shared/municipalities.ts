@@ -1,14 +1,8 @@
-export type ShigaMunicipalityStatus = "live" | "upcoming";
+import type { RegionMunicipality } from "@/features/region-map/shared/types";
 
-export type ShigaMunicipality = {
-  id: string;
-  name: string;
+/** 滋賀県に村はない。 */
+export type ShigaMunicipality = RegionMunicipality & {
   type: "市" | "町";
-  mapX: number;
-  mapY: number;
-  status: ShigaMunicipalityStatus;
-  href?: string;
-  external?: boolean;
 };
 
 export const SHIGA_MUNICIPALITIES: readonly ShigaMunicipality[] = [
@@ -52,6 +46,12 @@ export const SHIGA_MUNICIPALITIES: readonly ShigaMunicipality[] = [
     mapY: 72.7,
     status: "live",
     href: "https://mirai-gikai-kusatsu.vercel.app",
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-kusatsu-shi-hy6xpxqdyxyxi3d/26B6MDeKetgYrgKmyVcTtfx2xDd5H-e2g5fe4pjjwEU",
+      },
+    ],
     external: true,
   },
   {
