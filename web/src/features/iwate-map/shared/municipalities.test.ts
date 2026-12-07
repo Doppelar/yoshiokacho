@@ -6,6 +6,35 @@ import { PREFECTURES } from "@/features/japan-map/shared/prefectures";
 import { routes } from "@/lib/routes";
 import { IWATE_MUNICIPALITIES } from "./municipalities";
 
+/** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
+const LIVE_SITES = [
+  [
+    "大船渡市",
+    "03203",
+    "https://muse.ai/s/mirai-gikai-ofunato-shi-xqxz78awxlzo7w/GK78nVBcFJzEgoSOzeEuSOz3XOgygfYYH4CnWCMLpmg",
+  ],
+  [
+    "雫石町",
+    "03301",
+    "https://muse.ai/s/mirai-gikai-shizukuishi-machi-xjxm6xx9yxgkjj9/h8uqOEiKdkXxE_Z4OQkn1uMVsWBqfd6HtldIsPb9Pd0",
+  ],
+  [
+    "葛巻町",
+    "03302",
+    "https://muse.ai/s/mirai-gikai-kuzumaki-machi-wxr6xx9tmxkhxxxu/AlsGoTF9sn1Hh5PV6ur7dwMicTszGvjT4toKpai329U",
+  ],
+  [
+    "田野畑村",
+    "03484",
+    "https://muse.ai/s/mirai-gikai-tanohata-mura-xpu6xxacxdxi8xbxd/Q6uwIwQUc5ya8Noya-lUxQkTcPhG1jWUAapPbC0aiag",
+  ],
+  [
+    "普代村",
+    "03485",
+    "https://muse.ai/s/mirai-gikai-fudai-mura-hr6xxagxqxwixpxv/H3kXWUgrRJ_gJyibGrZbFslBufBcFdO6wlEY14-meB8",
+  ],
+] as const;
+
 describe("岩手県の市町村への公開リンク", () => {
   it("全国地図の岩手県は外部サイトではなく県内地図を開く", () => {
     const iwate = PREFECTURES.find((prefecture) => prefecture.id === "iwate");
@@ -30,14 +59,21 @@ describe("岩手県の市町村への公開リンク", () => {
     }
   });
 
-  it("大船渡市を指定されたサイトへ案内する", () => {
-    expect(
-      IWATE_MUNICIPALITIES.find((item) => item.id === "03203")
-    ).toMatchObject({
+  it.each(LIVE_SITES)("%sを指定されたサイトへ案内する", (name, id, href) => {
+    expect(IWATE_MUNICIPALITIES.find((item) => item.id === id)).toMatchObject({
+      name,
       status: "live",
-      href: "https://muse.ai/s/mirai-gikai-ofunato-shi-xqxz78awxlzo7w/GK78nVBcFJzEgoSOzeEuSOz3XOgygfYYH4CnWCMLpmg",
+      href,
       external: true,
     });
+  });
+
+  it("公開済みはここに挙げた市町村だけにする", () => {
+    expect(
+      IWATE_MUNICIPALITIES.filter((item) => item.status === "live").map(
+        (item) => item.name
+      )
+    ).toEqual(LIVE_SITES.map(([name]) => name));
   });
 
   it("地図SVGのラベルと市町村データの名前が一致する", () => {

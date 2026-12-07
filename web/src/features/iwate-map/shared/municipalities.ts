@@ -123,7 +123,9 @@ export const IWATE_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 21.2,
     mapY: 44.2,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-shizukuishi-machi-xjxm6xx9yxgkjj9/h8uqOEiKdkXxE_Z4OQkn1uMVsWBqfd6HtldIsPb9Pd0",
+    external: true,
   },
   {
     id: "03302",
@@ -131,7 +133,9 @@ export const IWATE_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 54.9,
     mapY: 27.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kuzumaki-machi-wxr6xx9tmxkhxxxu/AlsGoTF9sn1Hh5PV6ur7dwMicTszGvjT4toKpai329U",
+    external: true,
   },
   {
     id: "03303",
@@ -219,7 +223,9 @@ export const IWATE_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 82.7,
     mapY: 32,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-tanohata-mura-xpu6xxacxdxi8xbxd/Q6uwIwQUc5ya8Noya-lUxQkTcPhG1jWUAapPbC0aiag",
+    external: true,
   },
   {
     id: "03485",
@@ -227,7 +233,9 @@ export const IWATE_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 82.3,
     mapY: 27.7,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-fudai-mura-hr6xxagxqxwixpxv/H3kXWUgrRJ_gJyibGrZbFslBufBcFdO6wlEY14-meB8",
+    external: true,
   },
   {
     id: "03501",
