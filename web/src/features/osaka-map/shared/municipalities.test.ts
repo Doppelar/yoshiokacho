@@ -14,6 +14,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-toyonaka-shi-axj6x0y4xzoxbxog/mpWUUkN5IYr199Ek1YFJacxdnqg_zA55G-lGZkcEE8g",
   ],
   [
+    "池田市",
+    "27204",
+    "https://muse.ai/s/mirai-gikai-ikeda-shi-xtl70xexpszmdj/NVT_xpdTglfvI52eJPK_6wYJKU4mHIqqOL6wwEawG00",
+  ],
+  [
     "吹田市",
     "27205",
     "https://muse.ai/s/mirai-gikai-suita-shi-xae6x0xz6xwxkzjxu/eSWcqAHz_u-_i0ubyIMw3jte3wSTMZuYxj7CQ-z3mRE",
@@ -32,6 +37,16 @@ const LIVE_SITES = [
     "茨木市",
     "27211",
     "https://muse.ai/s/mirai-gikai-ibaraki-shi-xnxf70wfxjxtxiaz/e93JnY7vj-UsYhvbWaEevuK37bxi52mF-XHN4k-zKlc",
+  ],
+  [
+    "箕面市",
+    "27220",
+    "https://muse.ai/s/mirai-gikai-minoh-shi-xgs70xf1xlxj63y/wFaJdBGoM1Kk-LetKTVPdGfPUD0uL_ACWTPSLMJsjUY",
+  ],
+  [
+    "摂津市",
+    "27224",
+    "https://muse.ai/s/mirai-gikai-settsu-shi-xge70xexhewh7xg/AKu6vugTvo8Q1Io250r8ng-hBQoMpsPXeFl4iMWtkCM",
   ],
   [
     "島本町",

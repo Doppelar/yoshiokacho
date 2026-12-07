@@ -163,7 +163,9 @@ export const IWATE_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 34.7,
     mapY: 49.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-yahaba-machi-txl6xxjxsxrxijx0xf/a1yBtYwMqlg4T-EzVdq24wNNw-a3ihsRF7ro7Jywh1Y",
+    external: true,
   },
   {
     id: "03366",
@@ -171,7 +173,9 @@ export const IWATE_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 13.4,
     mapY: 61.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-nishiwaga-machi-wt6xxjxs6zbbxe/lskaMDTcKZ_EibeNge-iimrtkd9ERc_iAL2yBSXfn84",
+    external: true,
   },
   {
     id: "03381",
