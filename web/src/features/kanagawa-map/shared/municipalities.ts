@@ -98,7 +98,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "市",
     mapX: 72,
     mapY: 67.2,
-    status: "upcoming",
+    status: "live",
+    href: "https://zushi-mirai-gikai.vercel.app/",
+    external: true,
   },
   {
     id: "miura",

@@ -9,6 +9,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-kisarazu-shi-ov6xmy0xrxdah4/h387qvmIXFdX0UaZNLDONsvFcqqd0jK1tVnvwqLo4r8",
   ],
   [
+    "成田市",
+    "narita",
+    "https://muse.ai/s/mierumirai-cheng-tian-shi-xmi6mxu8r5xup0/R58HoRcDYt5h0eoi1ZCPsuxHCNKIoAH83c4V99q9VQU",
+  ],
+  [
     "鴨川市",
     "kamogawa",
     "https://muse.ai/s/mirai-gikai-kamogawa-shi-ixj6xmy5sjxukxe/A76H2jf2QBAKgodfxR-zJ8qZDmaTkP4cctpdDaHry18",
