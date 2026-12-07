@@ -33,3 +33,17 @@ export function getJapanTime(): Date {
     new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" })
   );
 }
+
+const jstIsoDateFormat = new Intl.DateTimeFormat("en-CA", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  timeZone: "Asia/Tokyo",
+});
+
+/**
+ * 日本時間の日付を YYYY-MM-DD で返す (例: 2026-12-07)
+ */
+export function formatJapanIsoDate(date: Date): string {
+  return jstIsoDateFormat.format(date);
+}
