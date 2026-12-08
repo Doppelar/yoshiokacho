@@ -9,7 +9,9 @@ export const CHIBA_MUNICIPALITIES: readonly ChibaMunicipality[] = [
     type: "市",
     mapX: 38.4,
     mapY: 42.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-chiba-shi-xjy70xan6xrxtjxv/n0vArW0-nN2qv1vaTy-RKhLT8gYej8aCxJeNYxWNSUQ",
+    external: true,
   },
   {
     id: "choshi",

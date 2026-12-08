@@ -4,6 +4,11 @@ import { CHIBA_MUNICIPALITIES } from "./municipalities";
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
   [
+    "千葉市",
+    "chiba",
+    "https://muse.ai/s/mirai-gikai-chiba-shi-xjy70xan6xrxtjxv/n0vArW0-nN2qv1vaTy-RKhLT8gYej8aCxJeNYxWNSUQ",
+  ],
+  [
     "木更津市",
     "kisarazu",
     "https://muse.ai/s/mirai-gikai-kisarazu-shi-ov6xmy0xrxdah4/h387qvmIXFdX0UaZNLDONsvFcqqd0jK1tVnvwqLo4r8",
