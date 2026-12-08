@@ -138,7 +138,9 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 60.229,
     mapY: 40.955,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-otama-mura-xoxx6xxxmqxxxfxo2w/z_40AyxrR8L1Z3kB8TNfFs3CF9weVPkdV40Xvfl_mg0",
+    external: true,
   },
   {
     id: "07342",
@@ -154,7 +156,9 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 46.863,
     mapY: 56.823,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-tenei-mura-gp6xxxmruxbxog6/jWUtdj6OaPv_jw8KWQBvaaoYjkXPNgHYdy4aXLUMpAM",
+    external: true,
   },
   {
     id: "07362",
