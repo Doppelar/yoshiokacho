@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-08",
+    title: "富山県高岡市・氷見市・小矢部市・南砺市・射水市を追加しました",
+    href: routes.toyamaMap(),
+  },
+  {
+    date: "2026-12-08",
     title: "千葉県千葉市を追加しました",
     href: routes.chibaMap(),
   },
