@@ -13,6 +13,11 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-09",
+    title: "京都府八幡市を追加しました",
+    href: routes.kyotoMap(),
+  },
+  {
     date: "2026-12-08",
     title: "福島県大玉村・天栄村を追加しました",
     href: routes.fukushimaMap(),

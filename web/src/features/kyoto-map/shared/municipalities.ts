@@ -92,7 +92,9 @@ export const KYOTO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 70.2,
     mapY: 82.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://hiromi-ohno.net/mierumirai/",
+    external: true,
   },
   {
     id: "26211",

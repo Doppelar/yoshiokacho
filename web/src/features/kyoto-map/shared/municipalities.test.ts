@@ -13,6 +13,7 @@ const LIVE_SITES = [
     "26209",
     "https://muse.ai/s/mirai-gikai-nagaokakyou-shi-qo6xqwxdwixb7m/_x_CP2LKOq4hyPCvSSKkjvqN_TFkeprlv1Urq0U37Bc",
   ],
+  ["八幡市", "26210", "https://hiromi-ohno.net/mierumirai/"],
 ] as const;
 
 describe("京都府の市町村への公開リンク", () => {
