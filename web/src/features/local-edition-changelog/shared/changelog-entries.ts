@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-08",
+    title: "岩手県山田町・岩泉町・軽米町・洋野町・一戸町を追加しました",
+    href: routes.iwateMap(),
+  },
+  {
+    date: "2026-12-08",
     title:
       "高崎市の12月定例会（第6回）を追加し、一般質問27人の質問項目を掲載しました",
     href: routes.takasakiHome("r8-6"),

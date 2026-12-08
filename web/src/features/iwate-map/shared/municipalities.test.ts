@@ -64,6 +64,16 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-otsuchi-machi-fxt6xxrxdiwxixpxp/Vjg5yhZ32EF6qGmhy4QnYRlSYYuOUbbPLNmboWAHtfY",
   ],
   [
+    "山田町",
+    "03482",
+    "https://muse.ai/s/mirai-gikai-yamada-machi-exl6xxxh2xc8nr2/2_XvCFBiUwSqoFfwlZIm2yIhCJibt_wIf4NyMXSRo9M",
+  ],
+  [
+    "岩泉町",
+    "03483",
+    "https://muse.ai/s/mirai-gikai-iwaizumi-machi-xaxz6xxxh14xw9dg/yOTRyKTLUjvoAOr3pqLQpKSBYAMlWmlV-daytK4qEOo",
+  ],
+  [
     "田野畑村",
     "03484",
     "https://muse.ai/s/mirai-gikai-tanohata-mura-xpu6xxacxdxi8xbxd/Q6uwIwQUc5ya8Noya-lUxQkTcPhG1jWUAapPbC0aiag",
@@ -74,6 +84,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-fudai-mura-hr6xxagxqxwixpxv/H3kXWUgrRJ_gJyibGrZbFslBufBcFdO6wlEY14-meB8",
   ],
   [
+    "軽米町",
+    "03501",
+    "https://muse.ai/s/mirai-gikai-karumai-machi-mq6xxxh8xs8xrc4/sJMJTisxMsDXu1v0az4LQiZ7CRbAXQqsIKbN4SvlD-o",
+  ],
+  [
     "野田村",
     "03503",
     "https://muse.ai/s/mirai-gikai-noda-mura-xxw6xxjz5xsxd1f/V-uEp1XV-AzJHqHxFd4oTuSzNwaMeITYJMGVA5Sq5n0",
@@ -82,6 +97,16 @@ const LIVE_SITES = [
     "九戸村",
     "03506",
     "https://muse.ai/s/mirai-gikai-kunohe-mura-fxj6xxj10xaxjlxd/svLYKcU8c0JE_L7rq3iJh1PwCPo75L30-Erxv5-mNsM",
+  ],
+  [
+    "洋野町",
+    "03507",
+    "https://muse.ai/s/mirai-gikai-hirono-machi-nn6xxxhcxhxgsrxd/NEpoCUvh3AV58LZ-tHCFPYI8K-kSzsTTInl7ONgPIsA",
+  ],
+  [
+    "一戸町",
+    "03524",
+    "https://muse.ai/s/mirai-gikai-ichinohe-machi-x0w6xxxhxcxqxkc31/rZRA_pSN0S8yIqPEyhtRgdhK3BSDtXsqhHFr6GYNWBs",
   ],
 ] as const;
 

@@ -223,7 +223,9 @@ export const IWATE_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 84.9,
     mapY: 56.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-yamada-machi-exl6xxxh2xc8nr2/2_XvCFBiUwSqoFfwlZIm2yIhCJibt_wIf4NyMXSRo9M",
+    external: true,
   },
   {
     id: "03483",
@@ -231,7 +233,9 @@ export const IWATE_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 70.1,
     mapY: 36.2,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-iwaizumi-machi-xaxz6xxxh14xw9dg/yOTRyKTLUjvoAOr3pqLQpKSBYAMlWmlV-daytK4qEOo",
+    external: true,
   },
   {
     id: "03484",
@@ -259,7 +263,9 @@ export const IWATE_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 58.1,
     mapY: 11.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-karumai-machi-mq6xxxh8xs8xrc4/sJMJTisxMsDXu1v0az4LQiZ7CRbAXQqsIKbN4SvlD-o",
+    external: true,
   },
   {
     id: "03503",
@@ -287,7 +293,9 @@ export const IWATE_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 69.8,
     mapY: 9.9,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-hirono-machi-nn6xxxhcxhxgsrxd/NEpoCUvh3AV58LZ-tHCFPYI8K-kSzsTTInl7ONgPIsA",
+    external: true,
   },
   {
     id: "03524",
@@ -295,6 +303,8 @@ export const IWATE_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 44.7,
     mapY: 20,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-ichinohe-machi-x0w6xxxhxcxqxkc31/rZRA_pSN0S8yIqPEyhtRgdhK3BSDtXsqhHFr6GYNWBs",
+    external: true,
   },
 ];
