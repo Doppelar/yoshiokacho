@@ -110,10 +110,10 @@ export const HIROSHIMA_MUNICIPALITIES: readonly HiroshimaMunicipality[] = [
     mapX: 50.5,
     mapY: 60.6,
     status: "live",
-    href: "https://mirai-gikai-higashihiroshima-shi.vercel.app/",
+    // 2026-12-08: 作成者の方のサイト（https://mirai-gikai-higashihiroshima-shi.vercel.app/）が
+    // 応答しないため、いったん muse.ai の連載ページへ案内する。
+    href: "https://muse.ai/s/mirai-gikai-higashihiroshima-shi-dh6g0xzxdxixsxgr/k-CSaxKpDlU4j7GPmOOCBsD9MNdA0iD4ERKpD4uz3dQ",
     external: true,
-    // 2026-12-07: 作成者の方のサイトが応答しないため、工事中として案内する。
-    underConstruction: true,
   },
   {
     id: "hatsukaichi",
