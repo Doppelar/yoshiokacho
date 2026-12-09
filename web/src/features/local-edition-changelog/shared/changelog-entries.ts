@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-09",
+    title: "栃木県芳賀町を追加しました",
+    href: routes.tochigiMap(),
+  },
+  {
+    date: "2026-12-09",
     title: "栃木県那珂川町を追加しました",
     href: routes.tochigiMap(),
   },
