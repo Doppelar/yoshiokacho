@@ -14,9 +14,24 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-takaoka-shi-ry6xzcprxtsxxj/B700699tSOTbgTSuV9gKzx8KcuTGncI6FiS9DxpGHx4",
   ],
   [
+    "魚津市",
+    "16204",
+    "https://muse.ai/s/mirai-gikai-uozu-shi-xmj6xzxnk1xqloxc/gVpXwQLw_B4jvV9PmZnfQnWd1pmNpX94BDQxLpOJdsY",
+  ],
+  [
     "氷見市",
     "16205",
     "https://muse.ai/s/mirai-gikai-himi-shi-xay6xzcplxnxpxqy/vdq-POAO2xIq5gW6PVf6y9o4WfthZS_P4zFgybnwO4c",
+  ],
+  [
+    "滑川市",
+    "16206",
+    "https://muse.ai/s/mirai-gikai-namerikawa-shi-xwj6xzxnjxv4xkxpy/n8c4qrmmGHww5P43yHS0HrcemBsdRVX2ZL1jHY7NRVM",
+  ],
+  [
+    "黒部市",
+    "16207",
+    "https://muse.ai/s/mirai-gikai-kurobe-shi-rxc6xzxnjxtuxqxlv/g0FjRM-8NH2Z9nS6jbj7EClAaCDCKrTRpwQGjTY000k",
   ],
   [
     "砺波市",
@@ -42,6 +57,26 @@ const LIVE_SITES = [
     "舟橋村",
     "16321",
     "https://muse.ai/s/mirai-gikai-funahashi-mura-xjx06txbxsvxgd1h/Yd8Iv2iRvvVz3H2OtKLNzzG6ODz7mc8zO5CBqkqBU0o",
+  ],
+  [
+    "上市町",
+    "16322",
+    "https://muse.ai/s/mirai-gikai-kamiichi-machi-yxq6xzxnjxyxgxzgw/IGjcc1zkR9ZVpLpmmNyyX36EN5yFzC0N1DkaSZEHT8s",
+  ],
+  [
+    "立山町",
+    "16323",
+    "https://muse.ai/s/mirai-gikai-tateyama-machi-pxc6xzxnjxuxqxlxg7/eDrPRi4uTrSZVewiAe0IOerENxlbQ5vd5gzaUqK3EXQ",
+  ],
+  [
+    "入善町",
+    "16342",
+    "https://muse.ai/s/mirai-gikai-nyuzen-machi-xyj6xzxnjxtxixpxuxw/AamwlmhL7zTOyWx_pWa4qScxSJSgRsa5TSwU9LiVl5c",
+  ],
+  [
+    "朝日町",
+    "16343",
+    "https://muse.ai/s/mirai-gikai-asahi-machi-xtj6xzxnjxx6xdct/V3j6pqf_8ft_W94dkq_CgPC3-emYoXlt3zh0JSTEcAM",
   ],
 ] as const;
 

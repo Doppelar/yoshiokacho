@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-09",
+    title:
+      "富山県魚津市・滑川市・黒部市・上市町・立山町・入善町・朝日町を追加し、富山県の全市町村が揃いました",
+    href: routes.toyamaMap(),
+  },
+  {
+    date: "2026-12-09",
     title: "福島県中島村・鮫川村を追加しました",
     href: routes.fukushimaMap(),
   },
