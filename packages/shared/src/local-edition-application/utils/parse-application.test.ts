@@ -15,8 +15,9 @@ const validInput: LocalEditionApplicationInput = {
   municipalityName: " 吉岡町 ",
   contactName: " 山田太郎 ",
   email: " Staff@Example.com ",
-  siteUrl: "",
+  siteUrl: " https://example.com/mirai ",
   introduction: " 地方版の連載を始めたいです。 ",
+  isAnonymous: false,
 };
 
 describe("parseLocalEditionApplicationInput", () => {
@@ -28,10 +29,25 @@ describe("parseLocalEditionApplicationInput", () => {
         municipalityName: "吉岡町",
         contactName: "山田太郎",
         email: "staff@example.com",
-        siteUrl: null,
+        siteUrl: "https://example.com/mirai",
         introduction: "地方版の連載を始めたいです。",
+        isAnonymous: false,
       },
     });
+  });
+
+  it("サイトURLは必須にする", () => {
+    expect(
+      parseLocalEditionApplicationInput({ ...validInput, siteUrl: "   " })
+    ).toEqual({ ok: false, error: "サイトURLを入力してください。" });
+  });
+
+  it("匿名希望をそのまま残す", () => {
+    const parsed = parseLocalEditionApplicationInput({
+      ...validInput,
+      isAnonymous: true,
+    });
+    expect(parsed.ok && parsed.value.isAnonymous).toBe(true);
   });
 
   it("https のサイトURLを正規化する", () => {
@@ -105,6 +121,7 @@ describe("application row mapping", () => {
     id: "11111111-1111-4111-8111-111111111111",
     municipality_name: "吉岡町",
     contact_name: "山田太郎",
+    is_anonymous: false,
     site_url: "https://example.com",
     introduction: "紹介します",
     status: "approved",
@@ -125,6 +142,15 @@ describe("application row mapping", () => {
     );
   });
 
+  it("匿名希望の行は実名を公開用に含めない", () => {
+    const mapped = mapApprovedApplicationRow({
+      ...approvedRow,
+      is_anonymous: true,
+    });
+    expect(mapped?.contactName).toBe("匿名");
+    expect(JSON.stringify(mapped)).not.toContain("山田太郎");
+  });
+
   it("管理用の行はメールと状態を残す", () => {
     const mapped = mapApplicationRow({
       ...approvedRow,
@@ -134,6 +160,17 @@ describe("application row mapping", () => {
     });
     expect(mapped?.email).toBe("staff@example.com");
     expect(mapped?.status).toBe("pending");
+  });
+
+  it("管理用の行は実名と匿名希望の両方を残す", () => {
+    const mapped = mapApplicationRow({
+      ...approvedRow,
+      is_anonymous: true,
+      email: "staff@example.com",
+      updated_at: approvedRow.created_at,
+    });
+    expect(mapped?.contactName).toBe("山田太郎");
+    expect(mapped?.isAnonymous).toBe(true);
   });
 
   it("未知の状態は管理用の行にしない", () => {
