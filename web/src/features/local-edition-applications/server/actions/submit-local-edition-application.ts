@@ -1,19 +1,18 @@
 "use server";
 
-import { parseLocalEditionApplicationInput } from "@mirai-gikai/shared/local-edition-application/parse-application";
+import {
+  type LocalEditionApplicationInput,
+  parseLocalEditionApplicationInput,
+} from "@mirai-gikai/shared/local-edition-application/parse-application";
 import { insertLocalEditionApplication } from "../repositories/local-edition-application-repository";
 
 export type SubmitLocalEditionApplicationResult =
   | { ok: true }
   | { ok: false; error: string };
 
-export async function submitLocalEditionApplication(input: {
-  municipalityName: string;
-  contactName: string;
-  email: string;
-  siteUrl: string;
-  introduction: string;
-}): Promise<SubmitLocalEditionApplicationResult> {
+export async function submitLocalEditionApplication(
+  input: LocalEditionApplicationInput
+): Promise<SubmitLocalEditionApplicationResult> {
   const parsed = parseLocalEditionApplicationInput(input);
   if (!parsed.ok) return parsed;
 

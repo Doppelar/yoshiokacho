@@ -27,6 +27,9 @@ export const EMAIL_MAX_LENGTH = 254;
 export const SITE_URL_MAX_LENGTH = 500;
 export const INTRODUCTION_MAX_LENGTH = 2000;
 
+/** 名前の公表を望まない申請者を公開一覧でどう表示するか。 */
+export const ANONYMOUS_CONTACT_LABEL = "匿名";
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const APPLICATION_ID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -41,20 +44,24 @@ export type LocalEditionApplicationInput = {
   email: string;
   siteUrl: string;
   introduction: string;
+  /** true なら公開一覧で担当者名を匿名として表示する。 */
+  isAnonymous: boolean;
 };
 
 export type ParsedLocalEditionApplication = {
   municipalityName: string;
   contactName: string;
   email: string;
-  siteUrl: string | null;
+  siteUrl: string;
   introduction: string;
+  isAnonymous: boolean;
 };
 
 export type ApprovedApplicationRow = {
   id: string;
   municipality_name: string;
   contact_name: string;
+  is_anonymous: boolean;
   site_url: string | null;
   introduction: string;
   status: string;
@@ -64,6 +71,7 @@ export type ApprovedApplicationRow = {
 export type PublicLocalEditionApplication = {
   id: string;
   municipalityName: string;
+  /** 匿名希望なら "匿名"。実名はここに入れない。 */
   contactName: string;
   siteUrl: string | null;
   introduction: string;
@@ -83,6 +91,7 @@ export type LocalEditionApplicationRecord = {
   siteUrl: string | null;
   introduction: string;
   status: LocalEditionApplicationStatus;
+  isAnonymous: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -142,9 +151,9 @@ function parseEmail(value: string): ParseResult<string> {
   return { ok: true, value: email };
 }
 
-function parseSiteUrl(value: string): ParseResult<string | null> {
+function parseSiteUrl(value: string): ParseResult<string> {
   const trimmed = value.trim();
-  if (trimmed.length === 0) return { ok: true, value: null };
+  if (trimmed.length === 0) return fail("サイトURLを入力してください。");
   if (trimmed.length > SITE_URL_MAX_LENGTH) {
     return fail(`サイトURLは${SITE_URL_MAX_LENGTH}文字以内にしてください。`);
   }
@@ -219,8 +228,17 @@ export function parseLocalEditionApplicationInput(
       email: email.value,
       siteUrl: siteUrl.value,
       introduction: introduction.value,
+      isAnonymous: input.isAnonymous,
     },
   };
+}
+
+/** 公開一覧に出す担当者名。匿名希望なら実名を返さない。 */
+export function publicContactName(row: {
+  contact_name: string;
+  is_anonymous: boolean;
+}): string {
+  return row.is_anonymous ? ANONYMOUS_CONTACT_LABEL : row.contact_name;
 }
 
 export function mapApprovedApplicationRow(
@@ -230,7 +248,7 @@ export function mapApprovedApplicationRow(
   return {
     id: row.id,
     municipalityName: row.municipality_name,
-    contactName: row.contact_name,
+    contactName: publicContactName(row),
     siteUrl: toPublicSiteUrl(row.site_url),
     introduction: row.introduction,
     createdAt: row.created_at,
@@ -249,6 +267,7 @@ export function mapApplicationRow(
     siteUrl: toPublicSiteUrl(row.site_url),
     introduction: row.introduction,
     status: row.status,
+    isAnonymous: row.is_anonymous,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
