@@ -212,6 +212,8 @@ export const TOCHIGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 78.264,
     mapY: 42.756,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-nakagawa-machi-jxp7aedmsxbxpxp/trQ6rXZ9je1930nDfA6nMFykbN3h63r2q4mNnXhGtX8",
+    external: true,
   },
 ];
