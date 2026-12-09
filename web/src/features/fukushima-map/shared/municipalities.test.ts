@@ -19,6 +19,16 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-tenei-mura-gp6xxxmruxbxog6/jWUtdj6OaPv_jw8KWQBvaaoYjkXPNgHYdy4aXLUMpAM",
   ],
   [
+    "檜枝岐村",
+    "07364",
+    "https://muse.ai/s/mirai-gikai-hinoemata-mura-xei6xyga7xcxh7k/wW_WjLre20OhLpsoHuoZN0PR39M1BfhU4SLdpY56slE",
+  ],
+  [
+    "北塩原村",
+    "07402",
+    "https://muse.ai/s/mirai-gikai-kitashiobara-mura-xuxp6xygajlx01xy/eKrPFi_R9FExBB1mKocVFs_xImjiRtfaTd0lKgdArYk",
+  ],
+  [
     "西会津町",
     "07405",
     "https://muse.ai/s/mierumirai-nishiaizu-machi-kj6lxmlxkxyxluxo/JICgA8cO7rjskczgypCkEbEC1vyevhI7omFA6a_Bfvw",
@@ -27,6 +37,26 @@ const LIVE_SITES = [
     "会津坂下町",
     "07421",
     "https://muse.ai/s/mirai-gikai-aizubange-machi-zxb71xpxkcj8z3/-WhkmZQho4b7S3ci7KEOBVLiwg5FWujPZA16T7V8x60",
+  ],
+  [
+    "湯川村",
+    "07422",
+    "https://muse.ai/s/mirai-gikai-yugawa-mura-sxd6xyhxtqxbpmxc/OGH-RNPhM0a949n5mfKDWwzUA4BfT7XrA4tYDOsb8CA",
+  ],
+  [
+    "昭和村",
+    "07446",
+    "https://muse.ai/s/mirai-gikai-showa-mura-xpxc6xyhxtxhwnxmh/JSuAFmKrNrmGnPx3uZH1g7KAb1BdxAdhhx-v9-6X168",
+  ],
+  [
+    "西郷村",
+    "07461",
+    "https://muse.ai/s/mirai-gikai-nishigo-mura-oo6xyi9hfxqhxa/B1PxuzDTpGKtMKTG6V6AT7PmUtQeiJO54m1MP2zuTI8",
+  ],
+  [
+    "泉崎村",
+    "07464",
+    "https://muse.ai/s/mirai-gikai-izumizaki-mura-yxv6xyia6exkxg0/l2O7KEoVpYIiuxeXtf_UAeneE9AGPgsGrwJCFeDzyDw",
   ],
 ] as const;
 
