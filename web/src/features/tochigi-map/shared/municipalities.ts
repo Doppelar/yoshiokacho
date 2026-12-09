@@ -164,7 +164,9 @@ export const TOCHIGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 67.468,
     mapY: 61.806,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-haga-machi-vxv7af1rqovxp/L89p4Rl67jRm1ws89XfXTJDU37eBZ5ZMjciNE5y4rhU",
+    external: true,
   },
   {
     id: "09361",
