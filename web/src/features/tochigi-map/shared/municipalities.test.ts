@@ -1,0 +1,62 @@
+import { describe, expect, it } from "vitest";
+import { TOCHIGI_MUNICIPALITIES } from "./municipalities";
+
+/** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
+const LIVE_SITES = [
+  [
+    "宇都宮市",
+    "09201",
+    "https://muse.ai/s/mirai-gikai-utsunomiya-shi-zj6qaxfyexjxql/NWwRR-fcSOt8JIT6gL8JNg8V46GEAj1SCpGv6CxoVIY",
+  ],
+  [
+    "栃木市",
+    "09203",
+    "https://muse.ai/s/mirai-gikai-tochigi-shi-xgs6xmxyxqmnc5xk/b4W5UfUPSgxohe17RdcUMRZHPNmqRl1-N86zpTvegJo",
+  ],
+  [
+    "鹿沼市",
+    "09205",
+    "https://muse.ai/s/mirai-gikai-kanuma-shi-xsxx6xv4gxhxmyixy/oZl9bWVqN-9TcR9C-ary5Ys-_3SFyrABapXZYdjUhx0",
+  ],
+  [
+    "日光市",
+    "09206",
+    "https://muse.ai/s/mirai-gikai-nikko-shi-xqxe6xxxwacsxdku/n5wIeiIcxk8ODv8nSZeMOoyFB90KKDrv1LsCddQuxME",
+  ],
+  [
+    "下野市",
+    "09216",
+    "https://muse.ai/s/mirai-gikai-shimotsuke-shi-pi6xwmxzxfxxxi0xx/jG7t2xwKPfGC0ThdfKRViYsDZIog8F18WwSxaipoJCk",
+  ],
+  [
+    "益子町",
+    "09342",
+    "https://muse.ai/s/mirai-gikai-mashiko-machi-ext6qbxnxdxhko4/g-VODhZtj-aSZMmzPtkNjYGweOfj-SK_UmCCFkyaXEY",
+  ],
+  [
+    "那珂川町",
+    "09411",
+    "https://muse.ai/s/mirai-gikai-nakagawa-machi-jxp7aedmsxbxpxp/trQ6rXZ9je1930nDfA6nMFykbN3h63r2q4mNnXhGtX8",
+  ],
+] as const;
+
+describe("栃木県の市町村への公開リンク", () => {
+  it.each(LIVE_SITES)("%sを指定されたサイトへ案内する", (name, id, href) => {
+    expect(TOCHIGI_MUNICIPALITIES.find((item) => item.id === id)).toMatchObject(
+      {
+        name,
+        status: "live",
+        href,
+        external: true,
+      }
+    );
+  });
+
+  it("公開済みはここに挙げた市町村だけにする", () => {
+    expect(
+      TOCHIGI_MUNICIPALITIES.filter((item) => item.status === "live").map(
+        (item) => item.name
+      )
+    ).toEqual(LIVE_SITES.map(([name]) => name));
+  });
+});
