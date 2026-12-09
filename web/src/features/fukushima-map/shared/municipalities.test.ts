@@ -58,6 +58,16 @@ const LIVE_SITES = [
     "07464",
     "https://muse.ai/s/mirai-gikai-izumizaki-mura-yxv6xyia6exkxg0/l2O7KEoVpYIiuxeXtf_UAeneE9AGPgsGrwJCFeDzyDw",
   ],
+  [
+    "中島村",
+    "07465",
+    "https://muse.ai/s/mirai-gikai-nakajima-mura-xaxj6xynkgru3xy/HC0Y5KriHfUsT54OATRvehgCLnVV_vUWGNkh08LYGy4",
+  ],
+  [
+    "鮫川村",
+    "07484",
+    "https://muse.ai/s/mirai-gikai-samegawa-mura-xqxj6xynk5xc8xl4/0Z2K0TlT0CYQ7SW75vG6vjs9GV-cQ-bN93ySKQnYKBI",
+  ],
 ] as const;
 
 describe("福島県の市町村への公開リンク", () => {

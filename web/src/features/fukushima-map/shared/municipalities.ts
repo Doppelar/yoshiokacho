@@ -318,7 +318,9 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 61.362,
     mapY: 63.788,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-nakajima-mura-xaxj6xynkgru3xy/HC0Y5KriHfUsT54OATRvehgCLnVV_vUWGNkh08LYGy4",
+    external: true,
   },
   {
     id: "07466",
@@ -358,7 +360,9 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 68.441,
     mapY: 70.25,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-samegawa-mura-xqxj6xynk5xc8xl4/0Z2K0TlT0CYQ7SW75vG6vjs9GV-cQ-bN93ySKQnYKBI",
+    external: true,
   },
   {
     id: "07501",
