@@ -3,11 +3,7 @@ import { MIYAGI_MUNICIPALITIES } from "./municipalities";
 
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
-  [
-    "仙台市",
-    "04100",
-    "https://muse.ai/s/mirai-gikai-sendai-shi-zm6xjgt7txfxjb/SPITCqHLZQVQPYGE8upgvFMoMny1qY56Jr8tbK-yjTI",
-  ],
+  ["仙台市", "04100", "https://mirai-gikai-sendai.vercel.app/"],
   [
     "石巻市",
     "04202",
