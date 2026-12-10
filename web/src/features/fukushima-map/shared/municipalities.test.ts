@@ -9,6 +9,21 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-aizuwakamatsu-shi-yxb6lxq8xelxygxm/WYg5gDVoP7Xxy08NL-Iz8qUIImSzP_uq3ppDnLmsW3o",
   ],
   [
+    "桑折町",
+    "07301",
+    "https://muse.ai/s/mirai-gikai-koori-machi-if6xyxuxibxo7xvxs/WlBIVRH1KUfZ1YpC-6L63xQGia5DhLjybAStvEhc328",
+  ],
+  [
+    "国見町",
+    "07303",
+    "https://muse.ai/s/mirai-gikai-kunimi-machi-xnxv6xyxyxf5jxk3x0/VSrlZsS9uacbgYflnCUMu893vNFJlw9sZJkkW2BXXPM",
+  ],
+  [
+    "川俣町",
+    "07308",
+    "https://muse.ai/s/mirai-gikai-kawamata-machi-qxi6xyxv7cxw6mg/wcetxnS6m1Ygp5o7j4lJKzjAz96xb0Hz3d-cJB3OF3Y",
+  ],
+  [
     "大玉村",
     "07322",
     "https://muse.ai/s/mirai-gikai-otama-mura-xoxx6xxxmqxxxfxo2w/z_40AyxrR8L1Z3kB8TNfFs3CF9weVPkdV40Xvfl_mg0",
