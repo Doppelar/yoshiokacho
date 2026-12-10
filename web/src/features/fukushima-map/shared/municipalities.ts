@@ -378,7 +378,9 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 64.49,
     mapY: 59.89,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-tamakawa-mura-xdxl6xyxtzdixsfxt/p6qecv0hEOrRSkRW_l0VG_l1lx4Vqq1VlpDQlQdrUWI",
+    external: true,
   },
   {
     id: "07503",
@@ -386,7 +388,9 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 70.541,
     mapY: 60.206,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-hirata-mura-xme6xyxtyxkxexbxvxa/jijh_2PwojDO6PWKtSLn6Tsp3CZoR5FDTI6auCG-QAM",
+    external: true,
   },
   {
     id: "07504",
@@ -450,7 +454,9 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 83.052,
     mapY: 53.484,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kawauchi-mura-xyxs6xyxu1xjdxhxvxm/7f6XtQ-6P4xmOeDohOqaRxUoMHPeH5rdBnzgRiLKUww",
+    external: true,
   },
   {
     id: "07545",
@@ -482,7 +488,9 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 81.466,
     mapY: 43.237,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-katsurao-mura-txl6xyxtxtxhlxt3xf/0Aq0VpHZIlsj8B3P_qiA8PjseY-u6Zovr8tYxx0NlDk",
+    external: true,
   },
   {
     id: "07561",
@@ -498,6 +506,8 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 78.854,
     mapY: 33.764,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-iitate-mura-rxa6xyxulxjxivxnv/xZ1r6L6Exlw90oJb2gg5p3-nlzT-SxpLYOpcxz0gzeg",
+    external: true,
   },
 ];

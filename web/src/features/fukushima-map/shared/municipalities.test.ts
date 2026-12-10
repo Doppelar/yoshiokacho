@@ -68,6 +68,31 @@ const LIVE_SITES = [
     "07484",
     "https://muse.ai/s/mirai-gikai-samegawa-mura-xqxj6xynk5xc8xl4/0Z2K0TlT0CYQ7SW75vG6vjs9GV-cQ-bN93ySKQnYKBI",
   ],
+  [
+    "玉川村",
+    "07502",
+    "https://muse.ai/s/mirai-gikai-tamakawa-mura-xdxl6xyxtzdixsfxt/p6qecv0hEOrRSkRW_l0VG_l1lx4Vqq1VlpDQlQdrUWI",
+  ],
+  [
+    "平田村",
+    "07503",
+    "https://muse.ai/s/mirai-gikai-hirata-mura-xme6xyxtyxkxexbxvxa/jijh_2PwojDO6PWKtSLn6Tsp3CZoR5FDTI6auCG-QAM",
+  ],
+  [
+    "川内村",
+    "07544",
+    "https://muse.ai/s/mirai-gikai-kawauchi-mura-xyxs6xyxu1xjdxhxvxm/7f6XtQ-6P4xmOeDohOqaRxUoMHPeH5rdBnzgRiLKUww",
+  ],
+  [
+    "葛尾村",
+    "07548",
+    "https://muse.ai/s/mirai-gikai-katsurao-mura-txl6xyxtxtxhlxt3xf/0Aq0VpHZIlsj8B3P_qiA8PjseY-u6Zovr8tYxx0NlDk",
+  ],
+  [
+    "飯舘村",
+    "07564",
+    "https://muse.ai/s/mirai-gikai-iitate-mura-rxa6xyxulxjxivxnv/xZ1r6L6Exlw90oJb2gg5p3-nlzT-SxpLYOpcxz0gzeg",
+  ],
 ] as const;
 
 describe("福島県の市町村への公開リンク", () => {
