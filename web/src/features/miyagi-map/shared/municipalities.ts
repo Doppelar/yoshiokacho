@@ -9,7 +9,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 34.8,
     mapY: 56.4,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-sendai-shi-zm6xjgt7txfxjb/SPITCqHLZQVQPYGE8upgvFMoMny1qY56Jr8tbK-yjTI",
+    // 2026-12-11: 専用サイトができたため差し替え。前の案内先（muse.ai の連載ページ）:
+    // https://muse.ai/s/mirai-gikai-sendai-shi-zm6xjgt7txfxjb/SPITCqHLZQVQPYGE8upgvFMoMny1qY56Jr8tbK-yjTI
+    href: "https://mirai-gikai-sendai.vercel.app/",
     external: true,
   },
   {

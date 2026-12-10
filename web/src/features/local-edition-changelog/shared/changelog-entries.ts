@@ -13,6 +13,12 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-11",
+    title:
+      "宮城県仙台市の案内先を、みらい議会＠仙台市の専用サイトに変更しました",
+    href: routes.miyagiMap(),
+  },
+  {
     date: "2026-12-10",
     title: "千葉県我孫子市を追加しました",
     href: routes.chibaMap(),
