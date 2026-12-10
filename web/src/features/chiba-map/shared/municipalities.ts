@@ -167,7 +167,9 @@ export const CHIBA_MUNICIPALITIES: readonly ChibaMunicipality[] = [
     type: "市",
     mapX: 30.2,
     mapY: 21.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://claude.ai/artifact/2gutbwTB4FcvSPJYHwgzvs",
+    external: true,
   },
   {
     id: "kamogawa",

@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-10",
+    title: "千葉県我孫子市を追加しました",
+    href: routes.chibaMap(),
+  },
+  {
+    date: "2026-12-10",
     title: "福島県桑折町・国見町・川俣町を追加しました",
     href: routes.fukushimaMap(),
   },
