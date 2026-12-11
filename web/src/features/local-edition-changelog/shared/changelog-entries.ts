@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-11",
+    title: "福井県の市町村地図を追加し、福井市を掲載しました",
+    href: routes.fukuiMap(),
+  },
+  {
+    date: "2026-12-11",
     title: "北海道泊村・神恵内村・占冠村・音威子府村・初山別村を追加しました",
     href: routes.hokkaidoMap(),
   },

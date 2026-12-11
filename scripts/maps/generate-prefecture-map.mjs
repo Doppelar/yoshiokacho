@@ -16,6 +16,7 @@ const PADDING = 24;
 const PREFECTURES = {
   aichi: { code: "23", name: "愛知県", labelSize: 11 },
   chiba: { code: "12", name: "千葉県", labelSize: 11 },
+  fukui: { code: "18", name: "福井県", labelSize: 12 },
   fukuoka: { code: "40", name: "福岡県", labelSize: 11 },
   gifu: { code: "21", name: "岐阜県", labelSize: 11 },
   gunma: { code: "10", name: "群馬県", labelSize: 12 },

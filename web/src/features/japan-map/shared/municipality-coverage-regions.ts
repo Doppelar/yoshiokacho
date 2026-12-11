@@ -2,6 +2,7 @@ import { AICHI_MUNICIPALITIES } from "@/features/aichi-map/shared/municipalities
 import { AOMORI_MUNICIPALITIES } from "@/features/aomori-map/shared/municipalities";
 import { CHIBA_MUNICIPALITIES } from "@/features/chiba-map/shared/municipalities";
 import { EHIME_MUNICIPALITIES } from "@/features/ehime-map/shared/municipalities";
+import { FUKUI_MUNICIPALITIES } from "@/features/fukui-map/shared/municipalities";
 import { FUKUOKA_MUNICIPALITIES } from "@/features/fukuoka-map/shared/municipalities";
 import { FUKUSHIMA_MUNICIPALITIES } from "@/features/fukushima-map/shared/municipalities";
 import { GIFU_MUNICIPALITIES } from "@/features/gifu-map/shared/municipalities";
@@ -74,6 +75,7 @@ export const MUNICIPALITY_COVERAGE_REGIONS: readonly CoverageRegion[] = [
   { prefectureId: "yamaguchi", municipalities: YAMAGUCHI_MUNICIPALITIES },
   { prefectureId: "wakayama", municipalities: WAKAYAMA_MUNICIPALITIES },
   { prefectureId: "yamagata", municipalities: YAMAGATA_MUNICIPALITIES },
+  { prefectureId: "fukui", municipalities: FUKUI_MUNICIPALITIES },
   {
     prefectureId: "hyogo",
     municipalities: [
