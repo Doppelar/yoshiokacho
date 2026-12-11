@@ -14,6 +14,17 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-11",
+    title: "北海道島牧村を追加しました",
+    href: routes.hokkaidoMap(),
+  },
+  {
+    date: "2026-12-11",
+    title:
+      "宮城県多賀城市の案内先を、みらい議会＠多賀城市の専用サイトに変更しました",
+    href: routes.miyagiMap(),
+  },
+  {
+    date: "2026-12-11",
     title:
       "山形県の市町村地図を追加して山形市を掲載し、福島県郡山市を追加しました",
     href: routes.yamagataMap(),

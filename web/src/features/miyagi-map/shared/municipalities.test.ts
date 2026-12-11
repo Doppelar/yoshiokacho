@@ -19,11 +19,7 @@ const LIVE_SITES = [
     "04205",
     "https://muse.ai/s/mirai-gikai-kesennuma-shi-xjc6x0cxfhxixoxhxf/zKv3m17B3jEFAZOM9EaLdiLw_O7ZTG-st9aK9BxYCnc",
   ],
-  [
-    "多賀城市",
-    "04209",
-    "https://muse.ai/s/mirai-gikai-tagajo-shi-kxb6xqxrrxvexu5xa/-dggdASfRIp89-51NDae2i2KG0L4K56UrxLEu02itQQ",
-  ],
+  ["多賀城市", "04209", "https://mirai-gikai-tagajo.vercel.app/"],
   [
     "登米市",
     "04212",
