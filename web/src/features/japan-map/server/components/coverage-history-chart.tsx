@@ -32,7 +32,7 @@ function linePoints(
 
 /**
  * 掲載自治体数の推移を積み上げ面グラフで描く。
- * 下が専用サイト、上がMUSE版で、面の上端が合計になる。
+ * 下がみらい議会地方版、上がMUSE版で、面の上端が合計になる。
  * 目盛りと日付は HTML で置くので、横に伸ばしても文字がゆがまない。
  */
 export function CoverageHistoryChart({ chart }: { chart: CoverageChart }) {

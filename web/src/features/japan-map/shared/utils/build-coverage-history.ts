@@ -6,7 +6,7 @@ export type MunicipalityCoveragePoint = {
   date: string;
   /** MUSE（muse.ai）で公開されている自治体の数 */
   muse: number;
-  /** それ以外（専用サイト・このサイト内のページ）で公開されている自治体の数 */
+  /** それ以外（みらい議会地方版：このサイト内のページ・有志の方のサイト）で公開されている自治体の数 */
   localEdition: number;
 };
 
@@ -83,7 +83,7 @@ export type CoverageChartPoint = MunicipalityCoveragePoint & {
   total: number;
   /** 横位置（0〜100％）。期間の長さに対する日付の位置。 */
   x: number;
-  /** 専用サイト分の高さ（0〜100％、下から） */
+  /** みらい議会地方版の高さ（0〜100％、下から） */
   localEditionY: number;
   /** 合計の高さ（0〜100％、下から） */
   totalY: number;
