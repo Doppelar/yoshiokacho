@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-11",
+    title: "北海道猿払村・西興部村・中札内村・更別村を追加しました",
+    href: routes.hokkaidoMap(),
+  },
+  {
+    date: "2026-12-11",
     title: "福井県の市町村地図を追加し、福井市を掲載しました",
     href: routes.fukuiMap(),
   },
