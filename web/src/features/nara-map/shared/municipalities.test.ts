@@ -99,6 +99,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-tawaramoto-cho-gn7bgxdxdh2xgy/M5zmY0-3JACRBuzJB-xVGQFMTlTJ_4_L6Qf4IniKduY",
   ],
   [
+    "高取町",
+    "takatori",
+    "https://muse.ai/s/mirai-gikai-takatori-cho-gj7bmzxqzbxpw/n46XT8SNgTFXXgP8-m9CGODDw78BBSAkEt9d3uyGiek",
+  ],
+  [
     "上牧町",
     "kammaki",
     "https://muse.ai/s/mirai-gikai-kanmaki-cho-xwr7bmrdxvxb9q/L4YaO4uXk1RXrqBMzTI-byp02VcLyRv0HOjIVkMK3Cg",
@@ -119,9 +124,79 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-kawai-cho-ar7bmrbdxlkc/DJ-ALpojgcSUm3aZR3vRC7ESF6MvTfrd7R9cbtMHF0g",
   ],
   [
+    "吉野町",
+    "yoshino",
+    "https://muse.ai/s/mirai-gikai-yoshino-cho-zxp7bmxr6wkxe1/o3rgXKTFyKQ0VwKHgAcuJnL7aYazuvJ1AwWVYjCG928",
+  ],
+  [
     "大淀町",
     "oyodo",
     "https://muse.ai/s/mirai-gikai-oyodo-cho-uxg7bmrajxoxis/wdvsS0P6bchEL3quhYx9wH3bnr8VJqkzUTCb3RTgipw",
+  ],
+  [
+    "下市町",
+    "shimoichi",
+    "https://muse.ai/s/mirai-gikai-shimoichi-cho-xqo7bnxexlxzxgxoxw/kh314otAkWcCfhr_qjeecg2XasxlpKRER8PocQJw0xU",
+  ],
+  [
+    "山添村",
+    "yamazoe",
+    "https://muse.ai/s/mirai-gikai-yamazoe-mura-xgi7bqnxzzo5i/8pouaEmKuD81N3WTskGV3PonP2LBNW3wNphkrhDLkFo",
+  ],
+  [
+    "曽爾村",
+    "soni",
+    "https://muse.ai/s/mirai-gikai-soni-mura-xxi7bqnm45k5/jdgDu-2uof2yd7hapUGYnjNvEDRVxt61GuWk64g8YSg",
+  ],
+  [
+    "御杖村",
+    "mitsue",
+    "https://muse.ai/s/mirai-gikai-mitsue-mura-xri7bqnq7xq3xv/tDv5Yp6S0oqasWva67FxsmIpvG1JZMbSoSoi4WGSsM8",
+  ],
+  [
+    "明日香村",
+    "asuka",
+    "https://muse.ai/s/mirai-gikai-asuka-mura-xle7bnfxv14y1/Mb6qUbeXpDCo52jsaaMzfaG2otqDMlUes8kKznxEM4k",
+  ],
+  [
+    "黒滝村",
+    "kurotaki",
+    "https://muse.ai/s/mirai-gikai-kurotaki-mura-bxq7brxsiqxmxk5/HP7o1ICVLe5kvSQlciLUukG_2a5bSOZfYyNZZPClnNs",
+  ],
+  [
+    "天川村",
+    "tenkawa",
+    "https://muse.ai/s/mirai-gikai-tenkawa-mura-xtxh7bqvxvxzxrxs5/YnSars2vpLPpmJSQwmGitho5AcyJNKALhIvb8k5nABs",
+  ],
+  [
+    "野迫川村",
+    "nosegawa",
+    "https://muse.ai/s/mirai-gikai-nosegawa-mura-zxe7bskzxgvwxf/3l8TtsuChbClV2H4c1DXqVR18ZCQVdkRgTPkxI8Znnk",
+  ],
+  [
+    "十津川村",
+    "totsukawa",
+    "https://muse.ai/s/mirai-gikai-totsukawa-mura-xli7bqnubxaxnxl/OZiPUx9q66Q3oz_Ia4ItpmZzjZgAKwOsEzpApoYWsRI",
+  ],
+  [
+    "下北山村",
+    "shimokitayama",
+    "https://muse.ai/s/mirai-gikai-shimokitayama-mura-xnxd7brv7rxtk3/Rh_ynQpDJODTz7YT91gi7UbbIg0_lOixV4dzkM3wVYE",
+  ],
+  [
+    "上北山村",
+    "kamikitayama",
+    "https://muse.ai/s/mirai-gikai-kamikitayama-mura-gxn7bsaxxsxeixg/bxESx-D8vSBkz7krz2dGSa_xg9fMh-3yW9sBdrwNnkg",
+  ],
+  [
+    "川上村",
+    "kawakami",
+    "https://muse.ai/s/mirai-gikai-kawakami-mura-kxn7brkwjxj0u/RvEhLst819oBnHhPY4SLvJgAL5UC1lAkRWnrRa_xylc",
+  ],
+  [
+    "東吉野村",
+    "higashiyoshino",
+    "https://muse.ai/s/mirai-gikai-higashiyoshino-mura-xqi7bqnqxnxnwe/MKPln-wPUcNKDO2OWp_IDWY9qhnZPKZYef0J0H7ChOw",
   ],
 ] as const;
 

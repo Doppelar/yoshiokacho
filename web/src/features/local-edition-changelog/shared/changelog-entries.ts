@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-11",
+    title: "奈良県の残り15町村を追加し、奈良県の全市町村が揃いました",
+    href: routes.naraMap(),
+  },
+  {
+    date: "2026-12-11",
     title:
       "宮城県仙台市の案内先を、みらい議会＠仙台市の専用サイトに変更しました",
     href: routes.miyagiMap(),
