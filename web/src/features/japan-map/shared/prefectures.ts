@@ -218,7 +218,8 @@ export const PREFECTURES: readonly Prefecture[] = [
     lat: 36.07,
     mapX: 56,
     mapY: 48,
-    status: "upcoming",
+    status: "live",
+    href: routes.fukuiMap(),
   },
   {
     id: "yamanashi",

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { AOMORI_MUNICIPALITIES } from "@/features/aomori-map/shared/municipalities";
 import { CHIBA_MUNICIPALITIES } from "@/features/chiba-map/shared/municipalities";
+import { FUKUI_MUNICIPALITIES } from "@/features/fukui-map/shared/municipalities";
 import { FUKUSHIMA_MUNICIPALITIES } from "@/features/fukushima-map/shared/municipalities";
 import { GIFU_MUNICIPALITIES } from "@/features/gifu-map/shared/municipalities";
 import { HOKKAIDO_MUNICIPALITIES } from "@/features/hokkaido-map/shared/municipalities";
@@ -42,6 +43,7 @@ describe("県別市町村地図データ", () => {
     ["滋賀県", SHIGA_MUNICIPALITIES, 19],
     ["和歌山県", WAKAYAMA_MUNICIPALITIES, 30],
     ["山形県", YAMAGATA_MUNICIPALITIES, 35],
+    ["福井県", FUKUI_MUNICIPALITIES, 17],
   ] as const) {
     it(name + "の全自治体を重複せず保持し、地図上に配置する", () => {
       expect(data).toHaveLength(expectedCount);
