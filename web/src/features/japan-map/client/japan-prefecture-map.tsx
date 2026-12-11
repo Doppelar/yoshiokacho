@@ -1,5 +1,6 @@
 "use client";
 
+import { ExternalLink } from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,6 +16,7 @@ import {
   PREFECTURES,
   type Prefecture,
 } from "../shared/prefectures";
+import { REGION_LINKS } from "../shared/region-links";
 
 export function JapanPrefectureMap() {
   const [selectedId, setSelectedId] = useState("gunma");
@@ -60,6 +62,7 @@ export function JapanPrefectureMap() {
           <PrefectureGroup
             key={region}
             title={region}
+            href={REGION_LINKS[region]}
             items={PREFECTURES.filter((item) => item.region === region)}
             selectedId={selectedId}
             onSelect={setSelectedId}
@@ -72,11 +75,13 @@ export function JapanPrefectureMap() {
 
 function PrefectureGroup({
   title,
+  href,
   items,
   selectedId,
   onSelect,
 }: {
   title: string;
+  href?: string;
   items: readonly Prefecture[];
   selectedId: string;
   onSelect: (id: string) => void;
@@ -84,7 +89,20 @@ function PrefectureGroup({
   return (
     <div className="mb-4">
       <h3 className="mb-2 text-sm font-semibold text-muted-foreground">
-        {title}
+        {href ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-primary underline underline-offset-2 hover:opacity-80"
+          >
+            {title}
+            <ExternalLink className="size-3.5" aria-hidden="true" />
+            <span className="sr-only">（新しいタブで開きます）</span>
+          </a>
+        ) : (
+          title
+        )}
       </h3>
       <div className="flex flex-wrap gap-2">
         {items.map((item) => (
