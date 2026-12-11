@@ -983,7 +983,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 39.8,
     mapY: 10.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-sarufutsu-mura-vxj6x0xg3pxmxjl7/nlL5iYu4ktlEkDRI_Rk7FTX4x71wL3pvSy0DpAPvAGE",
+    external: true,
   },
   {
     id: "01512",
@@ -1151,7 +1153,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 50.5,
     mapY: 30.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-nishiokoppe-mura-txj6x0xg2xrxwxmvxn/PFbKFkuhFH_za1M-IQ_dfsKus5gz35idrgzDAApTayA",
+    external: true,
   },
   {
     id: "01563",
@@ -1343,7 +1347,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 52.6,
     mapY: 67.7,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-nakasatsunai-mura-xab6x0xg3wkkxkxk/qU2uaPt7RUaJfilf5LOQC6oGkmx1BifZ-u7TZY4Y_uE",
+    external: true,
   },
   {
     id: "01639",
@@ -1351,7 +1357,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 54.2,
     mapY: 67.9,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-sarabetsu-mura-rxh6x0xg54xeuxjxh/3ZJtpditkN0dTibnUfDYNpmfLmxxZZkBd2ZkCDgMtyk",
+    external: true,
   },
   {
     id: "01641",
