@@ -75,7 +75,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 51.6,
     mapY: 57,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-tagajo-shi-kxb6xqxrrxvexu5xa/-dggdASfRIp89-51NDae2i2KG0L4K56UrxLEu02itQQ",
+    // 2026-12-11: 専用サイトができたため差し替え。前の案内先（muse.ai の連載ページ）:
+    // https://muse.ai/s/mirai-gikai-tagajo-shi-kxb6xqxrrxvexu5xa/-dggdASfRIp89-51NDae2i2KG0L4K56UrxLEu02itQQ
+    href: "https://mirai-gikai-tagajo.vercel.app/",
     external: true,
   },
   {

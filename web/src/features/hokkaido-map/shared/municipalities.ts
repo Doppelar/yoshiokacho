@@ -489,7 +489,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 12.7,
     mapY: 67.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-shimamaki-mura-xfxg6x0zxumaxqxyxt/nSbATaCkoAYX3S_bIvi6daBkZ76DpsBLPSLGITuZELQ",
+    external: true,
   },
   {
     id: "01392",
