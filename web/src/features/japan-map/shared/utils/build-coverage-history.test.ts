@@ -40,7 +40,7 @@ describe("countCoverageByKind", () => {
     ).toBe(1);
   });
 
-  it("両方の公開形態があれば、登録順によらず専用サイトに1件計上する", () => {
+  it("両方の公開形態があれば、登録順によらずみらい議会地方版に1件計上する", () => {
     const municipalities = [
       { name: "川崎市 ", status: "live", href: MUSE },
       { name: "川崎市", status: "live", href: "/kawasaki" },

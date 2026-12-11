@@ -49,9 +49,9 @@ export function CoverageHistoryBoard() {
       swatch: "bg-topic-industry",
     },
     {
-      label: "専用サイト",
+      label: "みらい議会地方版",
       value: current.localEdition,
-      description: "みらい議会地方版・有志の専用サイト",
+      description: "このサイト内のページ・有志の方のサイト",
       swatch: "bg-primary-accent",
     },
   ] as const;
@@ -122,7 +122,7 @@ export function CoverageHistoryBoard() {
                   MUSE版
                 </th>
                 <th scope="col" className="px-4 py-2 text-right font-bold">
-                  専用サイト
+                  みらい議会地方版
                 </th>
                 <th scope="col" className="px-4 py-2 text-right font-bold">
                   合計
@@ -166,7 +166,7 @@ export function CoverageHistoryBoard() {
         </p>
         <p>
           「MUSE版」は muse.ai
-          で公開されているもの、「専用サイト」はこのサイト内のページと、有志の方が用意された専用サイトです。
+          で公開されているもの、「みらい議会地方版」はこのサイト内のページと、有志の方が用意されたサイトです。
         </p>
         <p>
           記録はこのリポジトリの production
