@@ -51,6 +51,7 @@ export const routes = {
   iwateMap: () => "/iwate" as const,
   gifuMap: () => "/gifu" as const,
   wakayamaMap: () => "/wakayama" as const,
+  yamagataMap: () => "/yamagata" as const,
   otaHome: (sessionId?: string) =>
     sessionId
       ? (`/ota?session=${encodeURIComponent(sessionId)}` as const)
