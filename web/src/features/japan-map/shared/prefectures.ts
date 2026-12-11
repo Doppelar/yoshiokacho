@@ -88,7 +88,8 @@ export const PREFECTURES: readonly Prefecture[] = [
     lat: 38.24,
     mapX: 85,
     mapY: 30,
-    status: "upcoming",
+    status: "live",
+    href: routes.yamagataMap(),
   },
   {
     id: "fukushima",

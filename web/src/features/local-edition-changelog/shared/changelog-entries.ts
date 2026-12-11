@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-11",
+    title:
+      "山形県の市町村地図を追加して山形市を掲載し、福島県郡山市を追加しました",
+    href: routes.yamagataMap(),
+  },
+  {
+    date: "2026-12-11",
     title: "奈良県の残り15町村を追加し、奈良県の全市町村が揃いました",
     href: routes.naraMap(),
   },
