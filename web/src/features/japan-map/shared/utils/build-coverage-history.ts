@@ -41,6 +41,28 @@ export function countCoverageByKind(
   return { muse, localEdition: published.size - muse, total: published.size };
 }
 
+/**
+ * みらい議会地方版として数えた市区町村のうち、MUSE版もあるものの数。
+ * 両方ある場合は countCoverageByKind がみらい議会地方版に1件だけ数えるため、その内訳を示すのに使う。
+ */
+export function countMuseOverlap(regions: readonly CoverageRegion[]): number {
+  const overlapping = new Set<string>();
+  for (const region of regions) {
+    for (const municipality of region.municipalities) {
+      const href = municipality.href?.trim();
+      if (municipality.status !== "live" || !href || isMuseUrl(href)) continue;
+      const otherHrefs = [
+        municipality.museHref,
+        ...(municipality.additionalSites ?? []).map((site) => site.href),
+      ];
+      if (otherHrefs.some((other) => isMuseUrl(other))) {
+        overlapping.add(`${region.prefectureId}:${municipality.name.trim()}`);
+      }
+    }
+  }
+  return overlapping.size;
+}
+
 export function totalOf(point: MunicipalityCoveragePoint): number {
   return point.muse + point.localEdition;
 }

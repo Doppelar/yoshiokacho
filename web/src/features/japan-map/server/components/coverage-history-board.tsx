@@ -8,6 +8,7 @@ import { MUNICIPALITY_COVERAGE_REGIONS } from "../../shared/municipality-coverag
 import {
   buildCoverageChart,
   countCoverageByKind,
+  countMuseOverlap,
   coverageSpanInDays,
   withCurrentPoint,
 } from "../../shared/utils/build-coverage-history";
@@ -24,6 +25,7 @@ function formatMonthDay(date: string): string {
 
 export function CoverageHistoryBoard() {
   const current = countCoverageByKind(MUNICIPALITY_COVERAGE_REGIONS);
+  const museOverlap = countMuseOverlap(MUNICIPALITY_COVERAGE_REGIONS);
   const history = withCurrentPoint(
     MUNICIPALITY_COVERAGE_HISTORY,
     current,
@@ -167,6 +169,10 @@ export function CoverageHistoryBoard() {
         <p>
           「MUSE版」は muse.ai
           で公開されているもの、「みらい議会地方版」はこのサイト内のページと、有志の方が用意されたサイトです。
+        </p>
+        <p>
+          両方ある市区町村（現在{museOverlap}
+          自治体）は、みらい議会地方版として1回だけ数えます。
         </p>
         <p>
           記録はこのリポジトリの production

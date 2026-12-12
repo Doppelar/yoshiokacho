@@ -6,6 +6,8 @@ export type CoverageRegion = {
     href?: string;
     /** 同じ市町村について、別の方が作成した版のリンク。掲載率には数えない。 */
     additionalSites?: readonly { label: string; href: string }[];
+    /** このサイト内のページと別に用意された MUSE 版のリンク（群馬県）。掲載率には数えない。 */
+    museHref?: string;
   }[];
 };
 
