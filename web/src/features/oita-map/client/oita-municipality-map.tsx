@@ -3,11 +3,16 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  LocalEditionAreaLegend,
+  LocalEditionAreas,
+} from "@/features/region-map/client/local-edition-areas";
 import { CodhMapAttribution } from "@/features/region-map/client/map-attribution";
 import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import {
   OITA_MUNICIPALITIES,
   type OitaMunicipality,
@@ -35,6 +40,10 @@ export function OitaMunicipalityMap() {
             className="h-auto w-full"
             priority
           />
+          <LocalEditionAreas
+            imageSrc="/img/oita-municipality-map.svg"
+            municipalities={OITA_MUNICIPALITIES}
+          />
           {OITA_MUNICIPALITIES.map((item) => (
             <MapHotspot
               key={item.id}
@@ -43,12 +52,20 @@ export function OitaMunicipalityMap() {
               mapY={item.mapY}
               selected={item.id === selectedId}
               href={item.href}
+              areaFilled={hasLocalEditionArea(
+                "/img/oita-municipality-map.svg",
+                item
+              )}
               external={item.external}
               onSelect={() => setSelectedId(item.id)}
               showLabel={false}
             />
           ))}
         </div>
+        <LocalEditionAreaLegend
+          imageSrc="/img/oita-municipality-map.svg"
+          municipalities={OITA_MUNICIPALITIES}
+        />
         <CodhMapAttribution prefectureCode="44" />
       </div>
 

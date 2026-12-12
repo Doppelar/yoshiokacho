@@ -3,10 +3,15 @@
 import Image from "next/image";
 import { useState } from "react";
 import {
+  LocalEditionAreaLegend,
+  LocalEditionAreas,
+} from "@/features/region-map/client/local-edition-areas";
+import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
 import { ProvisionalLegend } from "@/features/region-map/client/provisional-mark";
+import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import {
   countProvisionalEditions,
   isProvisionalEdition,
@@ -29,6 +34,10 @@ export function NaganoMunicipalityMap() {
             className="h-auto w-full"
             priority
           />
+          <LocalEditionAreas
+            imageSrc="/img/nagano-municipality-map.svg"
+            municipalities={NAGANO_MUNICIPALITIES}
+          />
           {NAGANO_MUNICIPALITIES.map((item) => (
             <MapHotspot
               key={item.id}
@@ -37,12 +46,20 @@ export function NaganoMunicipalityMap() {
               mapY={item.mapY}
               selected={item.id === selectedId}
               href={item.href}
+              areaFilled={hasLocalEditionArea(
+                "/img/nagano-municipality-map.svg",
+                item
+              )}
               external={item.external}
               provisional={isProvisionalEdition("20", item.href)}
               onSelect={() => setSelectedId(item.id)}
             />
           ))}
         </div>
+        <LocalEditionAreaLegend
+          imageSrc="/img/nagano-municipality-map.svg"
+          municipalities={NAGANO_MUNICIPALITIES}
+        />
         <p className="mt-2 text-xs text-mirai-text-secondary">
           地図：
           <a

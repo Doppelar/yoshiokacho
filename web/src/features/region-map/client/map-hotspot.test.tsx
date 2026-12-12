@@ -73,3 +73,40 @@ describe("自治体リンクのMUSEマーク", () => {
     ).toBe(href);
   });
 });
+
+describe("みらい議会地方版の地図上の示し方", () => {
+  it("形に色を付けているときは黒い点を出さず、リンクは残す", () => {
+    render(
+      <MapHotspot
+        name="名取市"
+        mapX={40}
+        mapY={60}
+        selected={false}
+        href="https://mirai-gikai-natori.vercel.app/"
+        external
+        areaFilled
+        onSelect={() => undefined}
+      />
+    );
+    const link = screen.getByRole("link", { name: "名取市のみらい議会" });
+    const dot = link.querySelector("span");
+    expect(dot?.className).toContain("bg-transparent");
+    expect(dot?.className).not.toContain("bg-black");
+  });
+
+  it("形に色を付けていないときは、これまでどおり黒い点で示す", () => {
+    render(
+      <MapHotspot
+        name="石巻市"
+        mapX={40}
+        mapY={60}
+        selected={false}
+        href="https://muse.ai/s/mirai-gikai-example/id"
+        external
+        onSelect={() => undefined}
+      />
+    );
+    const link = screen.getByRole("link", { name: /石巻市のみらい議会/ });
+    expect(link.querySelector("span")?.className).toContain("bg-black");
+  });
+});

@@ -23,6 +23,8 @@ type MapHotspotProps = {
   provisional?: boolean;
   /** 作成者の方のサイトが今は表示できない状態 */
   underConstruction?: boolean;
+  /** 市町村の形に色を付けているときは、黒い点を出さずに形で示す */
+  areaFilled?: boolean;
   onSelect: () => void;
 };
 
@@ -36,6 +38,7 @@ export function MapHotspot({
   external,
   provisional = false,
   underConstruction = false,
+  areaFilled = false,
   onSelect,
 }: MapHotspotProps) {
   const live = Boolean(href);
@@ -56,11 +59,15 @@ export function MapHotspot({
   const dotClass = cn(
     "rounded-full border-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black",
     live ? "h-5 w-5 sm:h-6 sm:w-6" : "h-3.5 w-3.5 sm:h-4 sm:w-4",
-    selected
-      ? "border-[#f4c430] bg-black"
-      : live
-        ? "border-white bg-black"
-        : "border-white bg-[#8aa399]/80"
+    live && areaFilled
+      ? selected
+        ? "border-[#f4c430] bg-transparent"
+        : "border-transparent bg-transparent"
+      : selected
+        ? "border-[#f4c430] bg-black"
+        : live
+          ? "border-white bg-black"
+          : "border-white bg-[#8aa399]/80"
   );
 
   if (live && href) {

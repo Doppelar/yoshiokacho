@@ -3,11 +3,16 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  LocalEditionAreaLegend,
+  LocalEditionAreas,
+} from "@/features/region-map/client/local-edition-areas";
 import { CodhMapAttribution } from "@/features/region-map/client/map-attribution";
 import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import {
   AICHI_MUNICIPALITIES,
   type AichiMunicipality,
@@ -35,6 +40,10 @@ export function AichiMunicipalityMap() {
             className="h-auto w-full"
             priority
           />
+          <LocalEditionAreas
+            imageSrc="/img/aichi-municipality-map.svg"
+            municipalities={AICHI_MUNICIPALITIES}
+          />
           {AICHI_MUNICIPALITIES.map((item) => (
             <MapHotspot
               key={item.id}
@@ -43,12 +52,20 @@ export function AichiMunicipalityMap() {
               mapY={item.mapY}
               selected={item.id === selectedId}
               href={item.href}
+              areaFilled={hasLocalEditionArea(
+                "/img/aichi-municipality-map.svg",
+                item
+              )}
               external={item.external}
               onSelect={() => setSelectedId(item.id)}
               showLabel={false}
             />
           ))}
         </div>
+        <LocalEditionAreaLegend
+          imageSrc="/img/aichi-municipality-map.svg"
+          municipalities={AICHI_MUNICIPALITIES}
+        />
         <CodhMapAttribution prefectureCode="23" />
       </div>
 

@@ -3,11 +3,16 @@
 import Image from "next/image";
 import { Fragment, useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  LocalEditionAreaLegend,
+  LocalEditionAreas,
+} from "@/features/region-map/client/local-edition-areas";
 import { CodhMapAttribution } from "@/features/region-map/client/map-attribution";
 import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import {
   KANAGAWA_MUNICIPALITIES,
   type KanagawaMunicipality,
@@ -35,6 +40,10 @@ export function KanagawaMunicipalityMap() {
             className="h-auto w-full"
             priority
           />
+          <LocalEditionAreas
+            imageSrc="/img/kanagawa-municipality-map.svg"
+            municipalities={KANAGAWA_MUNICIPALITIES}
+          />
           {KANAGAWA_MUNICIPALITIES.map((item) => (
             <MapHotspot
               key={item.id}
@@ -43,12 +52,20 @@ export function KanagawaMunicipalityMap() {
               mapY={item.mapY}
               selected={item.id === selectedId}
               href={item.href}
+              areaFilled={hasLocalEditionArea(
+                "/img/kanagawa-municipality-map.svg",
+                item
+              )}
               external={item.external}
               onSelect={() => setSelectedId(item.id)}
               showLabel={false}
             />
           ))}
         </div>
+        <LocalEditionAreaLegend
+          imageSrc="/img/kanagawa-municipality-map.svg"
+          municipalities={KANAGAWA_MUNICIPALITIES}
+        />
         <CodhMapAttribution prefectureCode="14" />
       </div>
 
