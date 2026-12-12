@@ -13,6 +13,11 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-13",
+    title: "北海道陸別町を追加しました",
+    href: routes.hokkaidoMap(),
+  },
+  {
     date: "2026-12-12",
     title:
       "兵庫県の地図を追加し、加古川市を公開しました（宝塚市も地図から開けます）",
