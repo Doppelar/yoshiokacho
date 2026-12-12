@@ -9,6 +9,7 @@ import { GIFU_MUNICIPALITIES } from "@/features/gifu-map/shared/municipalities";
 import { GUNMA_MUNICIPALITIES } from "@/features/gunma-map/shared/municipalities";
 import { HIROSHIMA_MUNICIPALITIES } from "@/features/hiroshima-map/shared/municipalities";
 import { HOKKAIDO_MUNICIPALITIES } from "@/features/hokkaido-map/shared/municipalities";
+import { HYOGO_MUNICIPALITIES } from "@/features/hyogo-map/shared/municipalities";
 import { IBARAKI_MUNICIPALITIES } from "@/features/ibaraki-map/shared/municipalities";
 import { ISHIKAWA_MUNICIPALITIES } from "@/features/ishikawa-map/shared/municipalities";
 import { IWATE_MUNICIPALITIES } from "@/features/iwate-map/shared/municipalities";
@@ -36,11 +37,7 @@ import { WAKAYAMA_MUNICIPALITIES } from "@/features/wakayama-map/shared/municipa
 import { YAMAGATA_MUNICIPALITIES } from "@/features/yamagata-map/shared/municipalities";
 import { YAMAGUCHI_MUNICIPALITIES } from "@/features/yamaguchi-map/shared/municipalities";
 import { YAMANASHI_MUNICIPALITIES } from "@/features/yamanashi-map/shared/municipalities";
-import { PREFECTURES } from "./prefectures";
 import type { CoverageRegion } from "./utils/calculate-municipality-coverage";
-
-// 宝塚市は既存の全国地図から直接公開しており、市町村データをまだ持たない。
-const takarazuka = PREFECTURES.find((prefecture) => prefecture.id === "hyogo");
 
 /** 市町村と東京23区が対象。都道府県議会や政令指定都市の行政区は含めない。 */
 export const MUNICIPALITY_COVERAGE_REGIONS: readonly CoverageRegion[] = [
@@ -79,17 +76,8 @@ export const MUNICIPALITY_COVERAGE_REGIONS: readonly CoverageRegion[] = [
   { prefectureId: "wakayama", municipalities: WAKAYAMA_MUNICIPALITIES },
   { prefectureId: "yamagata", municipalities: YAMAGATA_MUNICIPALITIES },
   { prefectureId: "fukui", municipalities: FUKUI_MUNICIPALITIES },
+  { prefectureId: "hyogo", municipalities: HYOGO_MUNICIPALITIES },
   { prefectureId: "ibaraki", municipalities: IBARAKI_MUNICIPALITIES },
   { prefectureId: "kumamoto", municipalities: KUMAMOTO_MUNICIPALITIES },
   { prefectureId: "yamanashi", municipalities: YAMANASHI_MUNICIPALITIES },
-  {
-    prefectureId: "hyogo",
-    municipalities: [
-      {
-        name: "宝塚市",
-        status: takarazuka?.status ?? "upcoming",
-        href: takarazuka?.external ? takarazuka.href : undefined,
-      },
-    ],
-  },
 ];
