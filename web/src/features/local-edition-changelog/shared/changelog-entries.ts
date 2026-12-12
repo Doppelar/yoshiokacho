@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-12",
+    title:
+      "兵庫県の地図を追加し、加古川市を公開しました（宝塚市も地図から開けます）",
+    href: routes.hyogoMap(),
+  },
+  {
+    date: "2026-12-12",
     title: "茨城県の地図を追加し、水戸市を公開しました",
     href: routes.ibarakiMap(),
   },

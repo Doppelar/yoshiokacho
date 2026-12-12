@@ -330,8 +330,7 @@ export const PREFECTURES: readonly Prefecture[] = [
     mapX: 46,
     mapY: 53,
     status: "live",
-    href: "https://mirai-gikai-takarazuka.vercel.app/",
-    external: true,
+    href: routes.hyogoMap(),
   },
   {
     id: "nara",

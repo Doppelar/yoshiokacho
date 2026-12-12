@@ -5,6 +5,7 @@ import { FUKUI_MUNICIPALITIES } from "@/features/fukui-map/shared/municipalities
 import { FUKUSHIMA_MUNICIPALITIES } from "@/features/fukushima-map/shared/municipalities";
 import { GIFU_MUNICIPALITIES } from "@/features/gifu-map/shared/municipalities";
 import { HOKKAIDO_MUNICIPALITIES } from "@/features/hokkaido-map/shared/municipalities";
+import { HYOGO_MUNICIPALITIES } from "@/features/hyogo-map/shared/municipalities";
 import { IBARAKI_MUNICIPALITIES } from "@/features/ibaraki-map/shared/municipalities";
 import { IWATE_MUNICIPALITIES } from "@/features/iwate-map/shared/municipalities";
 import { KANAGAWA_MUNICIPALITIES } from "@/features/kanagawa-map/shared/municipalities";
@@ -47,6 +48,7 @@ describe("県別市町村地図データ", () => {
     ["和歌山県", WAKAYAMA_MUNICIPALITIES, 30],
     ["山形県", YAMAGATA_MUNICIPALITIES, 35],
     ["福井県", FUKUI_MUNICIPALITIES, 17],
+    ["兵庫県", HYOGO_MUNICIPALITIES, 41],
     ["茨城県", IBARAKI_MUNICIPALITIES, 44],
     ["熊本県", KUMAMOTO_MUNICIPALITIES, 45],
     ["山梨県", YAMANASHI_MUNICIPALITIES, 27],
