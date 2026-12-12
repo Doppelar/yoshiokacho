@@ -490,7 +490,8 @@ export const PREFECTURES: readonly Prefecture[] = [
     lat: 32.79,
     mapX: 15,
     mapY: 66,
-    status: "upcoming",
+    status: "live",
+    href: routes.kumamotoMap(),
   },
   {
     id: "oita",

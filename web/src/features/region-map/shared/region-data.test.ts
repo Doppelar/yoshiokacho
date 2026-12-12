@@ -7,6 +7,7 @@ import { GIFU_MUNICIPALITIES } from "@/features/gifu-map/shared/municipalities";
 import { HOKKAIDO_MUNICIPALITIES } from "@/features/hokkaido-map/shared/municipalities";
 import { IWATE_MUNICIPALITIES } from "@/features/iwate-map/shared/municipalities";
 import { KANAGAWA_MUNICIPALITIES } from "@/features/kanagawa-map/shared/municipalities";
+import { KUMAMOTO_MUNICIPALITIES } from "@/features/kumamoto-map/shared/municipalities";
 import { KYOTO_MUNICIPALITIES } from "@/features/kyoto-map/shared/municipalities";
 import { MIYAGI_MUNICIPALITIES } from "@/features/miyagi-map/shared/municipalities";
 import { NARA_MUNICIPALITIES } from "@/features/nara-map/shared/municipalities";
@@ -45,6 +46,7 @@ describe("県別市町村地図データ", () => {
     ["和歌山県", WAKAYAMA_MUNICIPALITIES, 30],
     ["山形県", YAMAGATA_MUNICIPALITIES, 35],
     ["福井県", FUKUI_MUNICIPALITIES, 17],
+    ["熊本県", KUMAMOTO_MUNICIPALITIES, 45],
     ["山梨県", YAMANASHI_MUNICIPALITIES, 27],
   ] as const) {
     it(name + "の全自治体を重複せず保持し、地図上に配置する", () => {

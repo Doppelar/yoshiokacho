@@ -12,6 +12,7 @@ import { HOKKAIDO_MUNICIPALITIES } from "@/features/hokkaido-map/shared/municipa
 import { ISHIKAWA_MUNICIPALITIES } from "@/features/ishikawa-map/shared/municipalities";
 import { IWATE_MUNICIPALITIES } from "@/features/iwate-map/shared/municipalities";
 import { KANAGAWA_MUNICIPALITIES } from "@/features/kanagawa-map/shared/municipalities";
+import { KUMAMOTO_MUNICIPALITIES } from "@/features/kumamoto-map/shared/municipalities";
 import { KYOTO_MUNICIPALITIES } from "@/features/kyoto-map/shared/municipalities";
 import { MIE_MUNICIPALITIES } from "@/features/mie-map/shared/municipalities";
 import { MIYAGI_MUNICIPALITIES } from "@/features/miyagi-map/shared/municipalities";
@@ -77,6 +78,7 @@ export const MUNICIPALITY_COVERAGE_REGIONS: readonly CoverageRegion[] = [
   { prefectureId: "wakayama", municipalities: WAKAYAMA_MUNICIPALITIES },
   { prefectureId: "yamagata", municipalities: YAMAGATA_MUNICIPALITIES },
   { prefectureId: "fukui", municipalities: FUKUI_MUNICIPALITIES },
+  { prefectureId: "kumamoto", municipalities: KUMAMOTO_MUNICIPALITIES },
   { prefectureId: "yamanashi", municipalities: YAMANASHI_MUNICIPALITIES },
   {
     prefectureId: "hyogo",
