@@ -25,6 +25,10 @@ type MapHotspotProps = {
   underConstruction?: boolean;
   /** 市町村の形に色を付けているときは、黒い点を出さずに形で示す */
   areaFilled?: boolean;
+  /** 地図に出す名前。省略時は name（全国地図では「群馬」のような短い表記を渡す） */
+  label?: string;
+  /** 公開済みは点を出さず、名前のラベルそのものを点の位置の目印にする（全国地図） */
+  labelOnly?: boolean;
   onSelect: () => void;
 };
 
@@ -39,6 +43,8 @@ export function MapHotspot({
   provisional = false,
   underConstruction = false,
   areaFilled = false,
+  label: labelText = name,
+  labelOnly = false,
   onSelect,
 }: MapHotspotProps) {
   const live = Boolean(href);
@@ -54,11 +60,18 @@ export function MapHotspot({
   const style = { left: `${mapX}%`, top: `${mapY}%` };
   const wrapperClass = cn(
     "absolute -translate-x-1/2 -translate-y-1/2",
-    live ? "z-20" : "z-10"
+    // 選んだものは、近くの点やラベルに隠れないよう一番手前に出す
+    selected ? "z-30" : live ? "z-20" : "z-10"
   );
   const dotClass = cn(
+    // 全国地図は、スマートフォンでは点、それより広い画面ではラベルを目印にする
+    labelOnly && live && "sm:opacity-0",
     "rounded-full border-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black",
-    live ? "h-5 w-5 sm:h-6 sm:w-6" : "h-3.5 w-3.5 sm:h-4 sm:w-4",
+    live
+      ? labelOnly
+        ? "h-3.5 w-3.5"
+        : "h-5 w-5 sm:h-6 sm:w-6"
+      : "h-3.5 w-3.5 sm:h-4 sm:w-4",
     live && areaFilled
       ? selected
         ? "border-[#f4c430] bg-transparent"
@@ -72,8 +85,20 @@ export function MapHotspot({
 
   if (live && href) {
     const label = (
-      <span className="absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded bg-black px-1.5 py-0.5 text-[10px] font-bold leading-none text-white shadow">
-        {name}
+      <span
+        className={cn(
+          "absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black px-1.5 py-0.5 text-[10px] font-bold leading-none text-white shadow",
+          labelOnly
+            ? cn(
+                "sm:top-1/2 sm:-translate-y-1/2 sm:mt-0 sm:text-xs",
+                selected
+                  ? "top-full mt-1 ring-2 ring-[#f4c430]"
+                  : "hidden sm:inline-block"
+              )
+            : "top-full mt-1"
+        )}
+      >
+        {labelText}
         {provisional && <ProvisionalStatus />}
         {underConstruction && <UnderConstructionMark />}
       </span>

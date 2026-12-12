@@ -110,3 +110,43 @@ describe("みらい議会地方版の地図上の示し方", () => {
     expect(link.querySelector("span")?.className).toContain("bg-black");
   });
 });
+
+describe("全国地図のラベル表示（labelOnly）", () => {
+  it("公開済みは短い名前のラベルを目印にし、リンク先は変えない", () => {
+    render(
+      <MapHotspot
+        name="群馬県"
+        label="群馬"
+        labelOnly
+        mapX={50}
+        mapY={50}
+        selected={false}
+        href={routes.gunmaMap()}
+        onSelect={() => undefined}
+      />
+    );
+    const link = screen.getByRole("link", { name: "群馬県のみらい議会" });
+    expect(link.getAttribute("href")).toBe(routes.gunmaMap());
+    expect(screen.getByText("群馬")).toBeTruthy();
+    // 広い画面では点を消してラベルを目印にする
+    expect(link.querySelector("span")?.className).toContain("sm:opacity-0");
+  });
+
+  it("選んでいるものは一番手前に出す", () => {
+    render(
+      <MapHotspot
+        name="群馬県"
+        label="群馬"
+        labelOnly
+        mapX={50}
+        mapY={50}
+        selected
+        href={routes.gunmaMap()}
+        onSelect={() => undefined}
+      />
+    );
+    expect(
+      screen.getByRole("link", { name: "群馬県のみらい議会" }).className
+    ).toContain("z-30");
+  });
+});

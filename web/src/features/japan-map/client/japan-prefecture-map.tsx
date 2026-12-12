@@ -17,11 +17,12 @@ import {
   type Prefecture,
 } from "../shared/prefectures";
 import { REGION_LINKS } from "../shared/region-links";
+import { shortPrefectureName } from "../shared/utils/short-prefecture-name";
 
 /** 都道府県ごとの形（<path id="p-<都道府県ID>">）。scripts/maps/generate-japan-map.mjs が生成する。 */
 const PREFECTURE_SHAPES_SRC = "/img/japan-prefecture-shapes.svg";
 const MAP_WIDTH = 800;
-const MAP_HEIGHT = 785;
+const MAP_HEIGHT = 885;
 
 type JapanPrefectureMapProps = {
   /** 全市町村の掲載を達成した都道府県。地図で形に色を付ける。 */
@@ -76,6 +77,8 @@ export function JapanPrefectureMap({
               selected={item.id === selectedId}
               href={item.href}
               areaFilled={completed.has(item.id)}
+              label={shortPrefectureName(item.name)}
+              labelOnly
               external={item.external}
               onSelect={() => setSelectedId(item.id)}
             />
