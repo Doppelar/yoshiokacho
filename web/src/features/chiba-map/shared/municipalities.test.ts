@@ -35,6 +35,11 @@ const LIVE_SITES = [
     "futtsu",
     "https://muse.ai/s/mirai-gikai-futtsu-shi-lxn6xmcixoxnxyxo7/i_iVHWTyf0ODv_HJuFGJLj0Dlzf_zHaGs66JM5H9a7w",
   ],
+  [
+    "浦安市",
+    "urayasu",
+    "https://muse.ai/s/mirai-gikai-urayasu-shi-ixa6xpxv72xeb72/-IfQUdxS5tNOOfGW-_YqmPm2XtVjsI-GEUKljiE0Xfs",
+  ],
   ["いすみ市", "isumi", "https://shigikai-watch-z5ws.vercel.app/"],
 ] as const;
 

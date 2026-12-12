@@ -217,7 +217,9 @@ export const CHIBA_MUNICIPALITIES: readonly ChibaMunicipality[] = [
     type: "市",
     mapX: 16.9,
     mapY: 39,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-urayasu-shi-ixa6xpxv72xeb72/-IfQUdxS5tNOOfGW-_YqmPm2XtVjsI-GEUKljiE0Xfs",
+    external: true,
   },
   {
     id: "yotsukaido",

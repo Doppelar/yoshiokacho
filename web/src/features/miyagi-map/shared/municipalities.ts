@@ -290,7 +290,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 80,
     mapY: 45.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-onagawacho-xwxv73xs13xs8xpxo/prZMwBh7imkCr0YKowM05CDKa-M6z8GwkvlY6jtueEw",
+    external: true,
   },
   {
     id: "04606",

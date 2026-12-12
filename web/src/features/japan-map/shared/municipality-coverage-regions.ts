@@ -9,6 +9,7 @@ import { GIFU_MUNICIPALITIES } from "@/features/gifu-map/shared/municipalities";
 import { GUNMA_MUNICIPALITIES } from "@/features/gunma-map/shared/municipalities";
 import { HIROSHIMA_MUNICIPALITIES } from "@/features/hiroshima-map/shared/municipalities";
 import { HOKKAIDO_MUNICIPALITIES } from "@/features/hokkaido-map/shared/municipalities";
+import { IBARAKI_MUNICIPALITIES } from "@/features/ibaraki-map/shared/municipalities";
 import { ISHIKAWA_MUNICIPALITIES } from "@/features/ishikawa-map/shared/municipalities";
 import { IWATE_MUNICIPALITIES } from "@/features/iwate-map/shared/municipalities";
 import { KANAGAWA_MUNICIPALITIES } from "@/features/kanagawa-map/shared/municipalities";
@@ -78,6 +79,7 @@ export const MUNICIPALITY_COVERAGE_REGIONS: readonly CoverageRegion[] = [
   { prefectureId: "wakayama", municipalities: WAKAYAMA_MUNICIPALITIES },
   { prefectureId: "yamagata", municipalities: YAMAGATA_MUNICIPALITIES },
   { prefectureId: "fukui", municipalities: FUKUI_MUNICIPALITIES },
+  { prefectureId: "ibaraki", municipalities: IBARAKI_MUNICIPALITIES },
   { prefectureId: "kumamoto", municipalities: KUMAMOTO_MUNICIPALITIES },
   { prefectureId: "yamanashi", municipalities: YAMANASHI_MUNICIPALITIES },
   {

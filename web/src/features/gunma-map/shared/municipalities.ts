@@ -43,6 +43,8 @@ export const GUNMA_MUNICIPALITIES: readonly Municipality[] = [
     mapY: 62.6,
     status: "live",
     href: routes.takasakiHome(),
+    museHref:
+      "https://muse.ai/s/mirai-gikai-takasaki-shi-th77xh717yxm3/qOaGy4icbsIdLYHYiXqJTSa7ZFl3O8Uy_qeDzpAuRMU",
   },
   {
     id: "kiryu",
@@ -425,7 +427,8 @@ export const GUNMA_MUNICIPALITIES: readonly Municipality[] = [
     mapX: 77.5,
     mapY: 73.8,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-oizumi-machi-zp6oxmjot9xpz/J-1FOvVXMtWAeYuU4UQ4kTCCBfkYCl6dCtK8dLMFRE4",
+    // 以前の版（みらい議会＠大泉町）: https://muse.ai/s/mirai-gikai-oizumi-machi-zp6oxmjot9xpz/J-1FOvVXMtWAeYuU4UQ4kTCCBfkYCl6dCtK8dLMFRE4
+    href: "https://muse.ai/s/mirai-gikai-oizumi-machi-sr6xgkxrgvnue/5nLAxgMwM_5JJhioxST4zhyP_KOIT_nsSRRcmIkRLBg",
     external: true,
   },
   {

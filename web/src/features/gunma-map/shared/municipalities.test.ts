@@ -14,9 +14,19 @@ describe("群馬県の市町村データ", () => {
     );
   });
 
+  it("高崎市はサイト内ページを本体にして MUSE 版を併記する", () => {
+    const takasaki = GUNMA_MUNICIPALITIES.find(
+      (item) => item.id === "takasaki"
+    );
+    expect(takasaki?.external).not.toBe(true);
+    expect(takasaki?.museHref).toBe(
+      "https://muse.ai/s/mirai-gikai-takasaki-shi-th77xh717yxm3/qOaGy4icbsIdLYHYiXqJTSa7ZFl3O8Uy_qeDzpAuRMU"
+    );
+  });
+
   it("museHref は MUSE のページだけを指す", () => {
     const withMuseHref = GUNMA_MUNICIPALITIES.filter((item) => item.museHref);
-    expect(withMuseHref.map((item) => item.name)).toEqual(["吉岡町"]);
+    expect(withMuseHref.map((item) => item.name)).toEqual(["高崎市", "吉岡町"]);
     for (const item of withMuseHref) {
       expect(isMuseUrl(item.museHref)).toBe(true);
     }

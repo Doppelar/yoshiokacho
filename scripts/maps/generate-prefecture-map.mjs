@@ -17,6 +17,7 @@ const PREFECTURES = {
   aichi: { code: "23", name: "愛知県", labelSize: 11 },
   chiba: { code: "12", name: "千葉県", labelSize: 11 },
   fukui: { code: "18", name: "福井県", labelSize: 12 },
+  ibaraki: { code: "08", name: "茨城県", labelSize: 12 },
   kumamoto: { code: "43", name: "熊本県", labelSize: 12 },
   yamanashi: { code: "19", name: "山梨県", labelSize: 12 },
   fukuoka: { code: "40", name: "福岡県", labelSize: 11 },

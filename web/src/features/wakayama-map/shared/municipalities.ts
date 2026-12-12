@@ -56,7 +56,9 @@ export const WAKAYAMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 82.4,
     mapY: 64.6,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-shingu-shi-xxn73xezddxwxcxz/yQYqdqvMu49T8yFD7_q8F8J6LDsuoJ_VR8a2ekU-AhE",
+    external: true,
   },
   {
     id: "30208",
