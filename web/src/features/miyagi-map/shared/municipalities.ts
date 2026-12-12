@@ -122,7 +122,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 41.4,
     mapY: 27.7,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-osaki-shi-xbu713mobhxtx0/NicOKgq9Cfc7zouHxhfyey28wFEHmkcB-DWeHa7DEoU",
+    external: true,
   },
   {
     id: "04216",
