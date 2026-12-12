@@ -53,6 +53,7 @@ export const routes = {
   wakayamaMap: () => "/wakayama" as const,
   yamagataMap: () => "/yamagata" as const,
   fukuiMap: () => "/fukui" as const,
+  ibarakiMap: () => "/ibaraki" as const,
   kumamotoMap: () => "/kumamoto" as const,
   yamanashiMap: () => "/yamanashi" as const,
   otaHome: (sessionId?: string) =>

@@ -9,6 +9,11 @@ import { WAKAYAMA_MUNICIPALITIES } from "./municipalities";
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
   [
+    "新宮市",
+    "30207",
+    "https://muse.ai/s/mirai-gikai-shingu-shi-xxn73xezddxwxcxz/yQYqdqvMu49T8yFD7_q8F8J6LDsuoJ_VR8a2ekU-AhE",
+  ],
+  [
     "古座川町",
     "30424",
     "https://muse.ai/s/mirai-gikai-kozagawa-machi-ke70xgxi4n6xb8/6BUd_iDKqWjAEg64vSzG_cUKLLxO5ZAw5X2CwOBQ62I",

@@ -110,7 +110,8 @@ export const PREFECTURES: readonly Prefecture[] = [
     lat: 36.34,
     mapX: 85,
     mapY: 51,
-    status: "upcoming",
+    status: "live",
+    href: routes.ibarakiMap(),
   },
   {
     id: "tochigi",

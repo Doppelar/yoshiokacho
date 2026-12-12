@@ -26,6 +26,11 @@ const LIVE_SITES = [
     "04212",
     "https://muse.ai/s/mirai-gikai-tome-shi-xvs6xwxi19xzxgaf/lkmJlUjco8NBQ2Cu_ZSmY5W1_mFptHEg8oNVdqircR8",
   ],
+  [
+    "女川町",
+    "04581",
+    "https://muse.ai/s/mirai-gikai-onagawacho-xwxv73xs13xs8xpxo/prZMwBh7imkCr0YKowM05CDKa-M6z8GwkvlY6jtueEw",
+  ],
 ] as const;
 
 describe("宮城県の市町村への公開リンク", () => {

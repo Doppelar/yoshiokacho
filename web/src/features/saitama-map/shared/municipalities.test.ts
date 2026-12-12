@@ -3,6 +3,11 @@ import { SAITAMA_MUNICIPALITIES } from "./municipalities";
 
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
+  [
+    "熊谷市",
+    "kumagaya",
+    "https://muse.ai/s/mirai-gikai-kumagaya-shi-xrxu6xgmxgjewxjh/GBiQ1gPUvXY6aM9bNZ85JfI_nP3Oc4NnK7e8Qrp8h5M",
+  ],
   ["所沢市", "tokorozawa", "https://mirai-gikai-tokorozawa.vercel.app/"],
   [
     "草加市",

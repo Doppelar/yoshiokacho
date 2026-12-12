@@ -107,7 +107,9 @@ export const GIFU_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 44.2,
     mapY: 78,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kakamigahara-shi-hw6xvxv1jxaxixy7/8tlCsM-Dl3M9nF08HpCscSwioaPv81Ao5KvyHi5RFuw",
+    external: true,
   },
   {
     id: "21214",

@@ -1275,7 +1275,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 54.4,
     mapY: 80.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-erimo-machi-xlxn6xgmdxdajcxn/nuA57R3jPVhDqDoncuEM4Ss19pJxFhZHrTcnCoGpR8g",
+    external: true,
   },
   {
     id: "01610",

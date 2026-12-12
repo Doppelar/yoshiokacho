@@ -26,7 +26,9 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     type: "市",
     mapX: 21.2,
     mapY: 63.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-hamamatsu-shi-ac79q4xwmxvxyc/EdEKFo3f6SXL-Bz3ONSTd2he2WJdVMCrOAjVwQHSsDc",
+    external: true,
   },
   {
     id: "numazu",
