@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Container } from "@/components/layouts/container";
 import { About } from "@/components/top/about";
 import { ComingSoonSection } from "@/components/top/coming-soon-section";
@@ -16,10 +17,16 @@ import { CurrentDietSession } from "@/features/diet-sessions/client/components/c
 import { getCurrentDietSession } from "@/features/diet-sessions/server/loaders/get-current-diet-session";
 import { getLatestClosedDietSession } from "@/features/diet-sessions/server/loaders/get-latest-closed-diet-session";
 import { CouncilSwitchBanner } from "@/features/gunma-map/client/council-switch-banner";
+import { routes } from "@/lib/routes";
 import { getJapanTime } from "@/lib/utils/date";
 
 /** カテゴリタブの「注目」から飛ばす先。 */
 const FEATURED_ANCHOR = "featured";
+
+// 吉岡町のトップ。クエリ付きのURLで重複して登録されないよう、正規URLを示す
+export const metadata: Metadata = {
+  alternates: { canonical: routes.home() },
+};
 
 export default async function Home() {
   const japanTime = getJapanTime();

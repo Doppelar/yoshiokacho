@@ -65,7 +65,7 @@ export function CoverageHistoryBoard() {
           href={routes.japanMap()}
           className="text-sm font-bold text-primary-accent underline underline-offset-2"
         >
-          全国の都道府県を見る
+          みらい議会 全国版（全国の都道府県）を見る
         </Link>
         <h1 className="text-3xl font-bold leading-tight">掲載自治体数の推移</h1>
         <p className="text-base leading-7 text-mirai-text">

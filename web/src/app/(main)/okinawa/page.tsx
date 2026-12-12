@@ -3,24 +3,27 @@ import Link from "next/link";
 import { Container } from "@/components/layouts/container";
 import { OkinawaMunicipalityMap } from "@/features/okinawa-map/client/okinawa-municipality-map";
 import { DirectoryNotice } from "@/features/region-map/server/components/directory-notice";
+import { PrefectureStructuredData } from "@/features/region-map/server/components/prefecture-structured-data";
 import { routes } from "@/lib/routes";
+import { nationalPageMetadata } from "@/lib/seo/national-site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = nationalPageMetadata(routes.okinawaMap(), {
   title: "沖縄県の市町村 | みらい議会",
   description:
     "沖縄県の地図から市町村を選び、各自治体のみらい議会を開きます。現在は石垣市を公開しています。",
-};
+});
 
 export default function OkinawaMapPage() {
   return (
     <Container className="pt-24 pb-16 md:pt-12">
       <DirectoryNotice />
+      <PrefectureStructuredData prefectureId="okinawa" />
       <div className="mb-8 space-y-3">
         <Link
           href={routes.japanMap() as Route}
           className="text-sm font-bold underline underline-offset-2 hover:opacity-80"
         >
-          全国の都道府県を見る
+          みらい議会 全国版（全国の都道府県）を見る
         </Link>
         <p className="text-sm font-bold text-primary-accent">沖縄県</p>
         <h1 className="text-3xl font-bold leading-tight">市町村のみらい議会</h1>

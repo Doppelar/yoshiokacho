@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IryoForumPage } from "@/features/iryo-forum/server/components/iryo-forum-page";
 import { IRYO_FORUM } from "@/features/iryo-forum/shared/forum";
+import { routes } from "@/lib/routes";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,7 @@ const description = `${IRYO_FORUM.question}${IRYO_FORUM.description}`;
 export const metadata: Metadata = {
   title,
   description,
+  alternates: { canonical: routes.iryoForum() },
   openGraph: {
     type: "website",
     locale: "ja_JP",

@@ -12,7 +12,7 @@ export function LocalEditionUpdatesPage() {
         href={routes.japanMap()}
         className="text-sm font-bold text-primary-accent underline underline-offset-2"
       >
-        全国の都道府県を見る
+        みらい議会 全国版（全国の都道府県）を見る
       </Link>
       <h1 className="mt-6 text-3xl font-bold leading-tight">
         地方版の更新履歴

@@ -11,7 +11,8 @@ import { SITE_URL } from "@/lib/site-url";
 const STATIC_PATHS: readonly { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: routes.billsList(), priority: 0.9 },
-  { path: routes.japanMap(), priority: 0.9 },
+  { path: routes.japanMap(), priority: 1 },
+  { path: routes.municipalityCoverageHistory(), priority: 0.5 },
   { path: routes.localEditionUpdates(), priority: 0.5 },
   { path: routes.takasakiHome(), priority: 0.8 },
   { path: routes.takasakiQuestionCounts(), priority: 0.7 },
