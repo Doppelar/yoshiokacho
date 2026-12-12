@@ -13,6 +13,22 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-12",
+    title:
+      "北海道の釧路・根室・十勝の12町（白糠町・羅臼町・標津町・別海町・中標津町・標茶町・弟子屈町・厚岸町・浜中町・浦幌町・釧路町・足寄町）を追加しました",
+    href: routes.hokkaidoMap(),
+  },
+  {
+    date: "2026-12-12",
+    title: "千葉県館山市・神奈川県横須賀市を追加しました",
+    href: routes.chibaMap(),
+  },
+  {
+    date: "2026-12-12",
+    title: "山梨県の市町村地図を追加し、甲府市を掲載しました",
+    href: routes.yamanashiMap(),
+  },
+  {
     date: "2026-12-11",
     title: "北海道猿払村・西興部村・中札内村・更別村を追加しました",
     href: routes.hokkaidoMap(),

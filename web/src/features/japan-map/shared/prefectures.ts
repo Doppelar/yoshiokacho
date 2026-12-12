@@ -229,7 +229,8 @@ export const PREFECTURES: readonly Prefecture[] = [
     lat: 35.66,
     mapX: 72,
     mapY: 53,
-    status: "upcoming",
+    status: "live",
+    href: routes.yamanashiMap(),
   },
   {
     id: "nagano",
