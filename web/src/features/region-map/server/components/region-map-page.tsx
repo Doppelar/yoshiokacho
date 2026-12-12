@@ -1,8 +1,10 @@
 import { DirectoryNotice } from "@/features/region-map/server/components/directory-notice";
+import { PrefectureStructuredData } from "./prefecture-structured-data";
 import "server-only";
 
 import Link from "next/link";
 import { Container } from "@/components/layouts/container";
+import { PREFECTURES } from "@/features/japan-map/shared/prefectures";
 import { routes } from "@/lib/routes";
 import { ProvisionalStatus } from "../../client/provisional-mark";
 import { RegionMunicipalityMap } from "../../client/region-municipality-map";
@@ -15,6 +17,9 @@ import {
 } from "../../shared/utils/provisional-edition";
 
 export function RegionMapPage(config: RegionMapConfig) {
+  const prefectureId = PREFECTURES.find(
+    (item) => item.name === config.prefectureName
+  )?.id;
   const liveCount = config.municipalities.filter((item) => item.href).length;
   const provisionalCount = countProvisionalEditions(
     config.prefectureCode,
@@ -27,12 +32,13 @@ export function RegionMapPage(config: RegionMapConfig) {
   return (
     <Container className="pt-36 pb-16 md:pt-12">
       <DirectoryNotice />
+      {prefectureId && <PrefectureStructuredData prefectureId={prefectureId} />}
       <div className="mb-8 space-y-3">
         <Link
           href={routes.japanMap()}
           className="text-sm font-bold text-primary-accent underline underline-offset-2"
         >
-          全国の都道府県を見る
+          みらい議会 全国版（全国の都道府県）を見る
         </Link>
         <p className="text-sm font-bold text-primary-accent">
           {config.prefectureName}

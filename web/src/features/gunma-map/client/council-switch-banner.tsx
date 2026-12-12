@@ -20,7 +20,7 @@ export function CouncilSwitchBanner({
           href={routes.japanMap() as Route}
           className="inline-flex font-bold underline underline-offset-2 hover:opacity-80"
         >
-          日本地図を見る
+          みらい議会 全国版（日本地図）を見る
         </Link>
         <Link
           href={routes.gunmaMap() as Route}

@@ -13,7 +13,7 @@ export const primaryLinks: FooterLink[] = [
     href: routes.home(),
   },
   {
-    label: "全国の都道府県",
+    label: "みらい議会 全国版",
     href: routes.japanMap(),
   },
   {
