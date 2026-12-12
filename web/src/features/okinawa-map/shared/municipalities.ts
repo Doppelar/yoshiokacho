@@ -37,6 +37,8 @@ export const OKINAWA_MUNICIPALITIES: readonly OkinawaMunicipality[] = [
     status: "live",
     href: "https://ishigaki-gikai-app-web-coral.vercel.app/",
     external: true,
+    // 2026-12-12: 作成者の方のサイトが Vercel のログインを求める設定になり、誰でも見られる状態ではないため、工事中として案内する。
+    underConstruction: true,
   },
   {
     id: "urasoe",
