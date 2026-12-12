@@ -8,7 +8,8 @@
 // web/public/img/japan-prefecture-map.svg（地図）と
 // web/public/img/japan-prefecture-shapes.svg（都道府県ごとの形。<path id="p-<都道府県ID>">）を書き出す。
 // --apply を付けると prefectures.ts の mapX/mapY（点の位置、%）も更新する。
-// 沖縄県は左上の別枠に描く。小笠原諸島（東京都）と奄美以南（鹿児島県）は地図の枠に収まらないため描かない。
+// 沖縄県は左上の別枠に描く。八丈島より南の伊豆諸島・小笠原諸島（東京都）、トカラ列島より南（鹿児島県）、
+// 北方領土は、地図の枠を広げすぎるため描かない。
 import { readFileSync, writeFileSync } from "node:fs";
 
 const WIDTH = 800;
@@ -76,9 +77,11 @@ const features = Object.values(topology.objects)[0].geometries.map((g) => {
   const polygons = (g.type === "Polygon" ? [g.arcs] : g.arcs)
     .map((polygon) => polygon.map(ring))
     .filter((polygon) => {
-      const [, lat] = polygonCenter(polygon);
-      if (id === "tokyo") return lat > 32; // 小笠原諸島
-      if (id === "kagoshima") return lat > 29.5; // トカラ列島・奄美群島
+      const [lon, lat] = polygonCenter(polygon);
+      if (id === "tokyo") return lat > 33.5; // 八丈島より南の伊豆諸島・小笠原諸島
+      if (id === "kagoshima") return lat > 30.2; // トカラ列島・奄美群島
+      // 北方領土は北海道の市町村地図と同じく描かない（地図の枠を広げすぎるため）
+      if (id === "hokkaido") return lon < 145.6 || lat < 43.2;
       return true;
     });
   return { id, name, polygons, inset: id === "okinawa" };
@@ -207,15 +210,56 @@ const probe = createProjection([okinawa], BOX.width, 0, 0, 10);
 BOX.height = probe.height + 16;
 const inset = createProjection([okinawa], BOX.width, BOX.x, BOX.y + 16, 10);
 
+// ページでは都道府県名の短い表記（群馬・東京など）をラベルとして点の位置に置く。
+// 幅 REFERENCE_WIDTH px で表示したときに重ならないよう、ラベルを上下に押し分けた位置を点の位置にする。
+const REFERENCE_WIDTH = 600;
+const PX = WIDTH / REFERENCE_WIDTH;
+const shortName = (name) => (name === "北海道" ? name : name.replace(/[都府県]$/, ""));
+
 const shapes = [];
-const positions = {};
+const labels = [];
 for (const feature of features) {
   const { project } = feature.inset ? inset : main;
   shapes.push({ id: feature.id, d: pathData(feature.polygons, project) });
   const [x, y] = project(labelPoint(feature.polygons));
-  positions[feature.id] = {
-    mapX: Number(((x / WIDTH) * 100).toFixed(1)),
-    mapY: Number(((y / HEIGHT) * 100).toFixed(1)),
+  labels.push({
+    id: feature.id,
+    x,
+    y,
+    w: (shortName(feature.name).length * 11 + 10) * PX,
+    h: 17 * PX,
+  });
+}
+
+// 重なる2つのラベルを、重なりの半分ずつ上下に離す。
+for (let iteration = 0; iteration < 200; iteration++) {
+  let moved = false;
+  for (let i = 0; i < labels.length; i++) {
+    for (let j = i + 1; j < labels.length; j++) {
+      const a = labels[i];
+      const b = labels[j];
+      const overlapX = (a.w + b.w) / 2 - Math.abs(a.x - b.x);
+      const overlapY = (a.h + b.h) / 2 - Math.abs(a.y - b.y);
+      if (overlapX <= 0 || overlapY <= 0) continue;
+      const shift = overlapY / 2 + 0.1;
+      if (a.y <= b.y) {
+        a.y -= shift;
+        b.y += shift;
+      } else {
+        a.y += shift;
+        b.y -= shift;
+      }
+      moved = true;
+    }
+  }
+  if (!moved) break;
+}
+
+const positions = {};
+for (const label of labels) {
+  positions[label.id] = {
+    mapX: Number(((label.x / WIDTH) * 100).toFixed(1)),
+    mapY: Number(((label.y / HEIGHT) * 100).toFixed(1)),
   };
 }
 
