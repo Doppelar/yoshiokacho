@@ -9,6 +9,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-chiba-shi-xjy70xan6xrxtjxv/n0vArW0-nN2qv1vaTy-RKhLT8gYej8aCxJeNYxWNSUQ",
   ],
   [
+    "館山市",
+    "tateyama",
+    "https://muse.ai/s/mirai-gikai-tateyama-shi-ba72xlsnzi5xx/ockRdhOxq8lGR47fcPbxLxeh9QFXZxvKC-pZ8UBAfNk",
+  ],
+  [
     "木更津市",
     "kisarazu",
     "https://muse.ai/s/mirai-gikai-kisarazu-shi-ov6xmy0xrxdah4/h387qvmIXFdX0UaZNLDONsvFcqqd0jK1tVnvwqLo4r8",

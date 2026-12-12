@@ -46,7 +46,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "市",
     mapX: 79.1,
     mapY: 75.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-yokosuka-shi-mr72xlxjwixs2w/AkjAiZQKJggpda_x_P4OgI6ns5hr6gsN6KiibVxN988",
+    external: true,
   },
   {
     id: "hiratsuka",

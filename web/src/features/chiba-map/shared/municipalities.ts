@@ -43,7 +43,9 @@ export const CHIBA_MUNICIPALITIES: readonly ChibaMunicipality[] = [
     type: "市",
     mapX: 13.7,
     mapY: 91.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-tateyama-shi-ba72xlsnzi5xx/ockRdhOxq8lGR47fcPbxLxeh9QFXZxvKC-pZ8UBAfNk",
+    external: true,
   },
   {
     id: "kisarazu",

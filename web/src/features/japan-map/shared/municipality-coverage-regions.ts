@@ -33,6 +33,7 @@ import { TOYAMA_MUNICIPALITIES } from "@/features/toyama-map/shared/municipaliti
 import { WAKAYAMA_MUNICIPALITIES } from "@/features/wakayama-map/shared/municipalities";
 import { YAMAGATA_MUNICIPALITIES } from "@/features/yamagata-map/shared/municipalities";
 import { YAMAGUCHI_MUNICIPALITIES } from "@/features/yamaguchi-map/shared/municipalities";
+import { YAMANASHI_MUNICIPALITIES } from "@/features/yamanashi-map/shared/municipalities";
 import { PREFECTURES } from "./prefectures";
 import type { CoverageRegion } from "./utils/calculate-municipality-coverage";
 
@@ -76,6 +77,7 @@ export const MUNICIPALITY_COVERAGE_REGIONS: readonly CoverageRegion[] = [
   { prefectureId: "wakayama", municipalities: WAKAYAMA_MUNICIPALITIES },
   { prefectureId: "yamagata", municipalities: YAMAGATA_MUNICIPALITIES },
   { prefectureId: "fukui", municipalities: FUKUI_MUNICIPALITIES },
+  { prefectureId: "yamanashi", municipalities: YAMANASHI_MUNICIPALITIES },
   {
     prefectureId: "hyogo",
     municipalities: [

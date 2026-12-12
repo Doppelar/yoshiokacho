@@ -20,6 +20,7 @@ import { TOYAMA_MUNICIPALITIES } from "@/features/toyama-map/shared/municipaliti
 import { WAKAYAMA_MUNICIPALITIES } from "@/features/wakayama-map/shared/municipalities";
 import { YAMAGATA_MUNICIPALITIES } from "@/features/yamagata-map/shared/municipalities";
 import { YAMAGUCHI_MUNICIPALITIES } from "@/features/yamaguchi-map/shared/municipalities";
+import { YAMANASHI_MUNICIPALITIES } from "@/features/yamanashi-map/shared/municipalities";
 
 describe("県別市町村地図データ", () => {
   for (const [name, data, expectedCount] of [
@@ -44,6 +45,7 @@ describe("県別市町村地図データ", () => {
     ["和歌山県", WAKAYAMA_MUNICIPALITIES, 30],
     ["山形県", YAMAGATA_MUNICIPALITIES, 35],
     ["福井県", FUKUI_MUNICIPALITIES, 17],
+    ["山梨県", YAMANASHI_MUNICIPALITIES, 27],
   ] as const) {
     it(name + "の全自治体を重複せず保持し、地図上に配置する", () => {
       expect(data).toHaveLength(expectedCount);

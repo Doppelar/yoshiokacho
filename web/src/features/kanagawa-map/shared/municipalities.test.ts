@@ -10,6 +10,11 @@ const LIVE_SITES = [
   ],
   ["相模原市", "sagamihara", "https://miraigikai-sagamihara.vercel.app/"],
   [
+    "横須賀市",
+    "yokosuka",
+    "https://muse.ai/s/mirai-gikai-yokosuka-shi-mr72xlxjwixs2w/AkjAiZQKJggpda_x_P4OgI6ns5hr6gsN6KiibVxN988",
+  ],
+  [
     "平塚市",
     "hiratsuka",
     "https://muse.ai/s/mirai-gikai-hiratsuka-shi-xad6xwgqx0xexw8xk/sFeNTdJhdkuxm0K6XRoufAMRPLt0shaWwDIv6EFm9T8",
