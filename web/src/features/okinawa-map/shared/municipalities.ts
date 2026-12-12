@@ -9,6 +9,8 @@ export type OkinawaMunicipality = {
   status: OkinawaMunicipalityStatus;
   href?: string;
   external?: boolean;
+  /** 公開済みだが、作成者のサイトが今は見られないため工事中として示す */
+  underConstruction?: boolean;
 };
 
 export const OKINAWA_MUNICIPALITIES: readonly OkinawaMunicipality[] = [

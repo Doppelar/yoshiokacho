@@ -8,6 +8,7 @@ import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { UnderConstructionLegend } from "@/features/region-map/shared/components/under-construction-mark";
 import {
   OKINAWA_MUNICIPALITIES,
   type OkinawaMunicipality,
@@ -44,6 +45,7 @@ export function OkinawaMunicipalityMap() {
               selected={item.id === selectedId}
               href={item.href}
               external={item.external}
+              underConstruction={item.underConstruction}
               onSelect={() => setSelectedId(item.id)}
               showLabel={false}
             />
@@ -53,6 +55,10 @@ export function OkinawaMunicipalityMap() {
       </div>
 
       {selected && <SelectedMunicipalityCard municipality={selected} />}
+
+      {OKINAWA_MUNICIPALITIES.some((item) => item.underConstruction) && (
+        <UnderConstructionLegend />
+      )}
 
       <section>
         <h2 className="mb-3 text-lg font-bold">市町村を選ぶ</h2>
@@ -103,6 +109,7 @@ function MunicipalityGroup({
             selected={selectedId === item.id}
             href={item.href}
             external={item.external}
+            underConstruction={item.underConstruction}
             onSelect={() => onSelect(item.id)}
           />
         ))}
@@ -126,7 +133,9 @@ function SelectedMunicipalityCard({
       {live ? (
         <>
           <p className="mt-2 text-sm">
-            {municipality.name}の議会ページを開きます。
+            {municipality.underConstruction
+              ? `${municipality.name}のページは工事中で、今は開けない場合があります。`
+              : `${municipality.name}の議会ページを開きます。`}
           </p>
           <Button asChild className="mt-4">
             <a
