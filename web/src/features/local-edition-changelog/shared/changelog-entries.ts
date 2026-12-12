@@ -15,6 +15,22 @@ export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-12",
     title:
+      "大分県のページに、大分県議会のみらい議会（みらいぎかいっち＠大分県）へのリンクを追加しました",
+    href: routes.oitaMap(),
+  },
+  {
+    date: "2026-12-12",
+    title: "宮城県名取市を追加しました",
+    href: routes.miyagiMap(),
+  },
+  {
+    date: "2026-12-12",
+    title: "熊本県の地図を追加し、八代市を公開しました",
+    href: routes.kumamotoMap(),
+  },
+  {
+    date: "2026-12-12",
+    title:
       "沖縄県石垣市のサイトが一時的に見られないため、工事中の表示にしました",
     href: routes.okinawaMap(),
   },

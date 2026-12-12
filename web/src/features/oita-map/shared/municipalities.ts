@@ -11,6 +11,10 @@ export type OitaMunicipality = {
   external?: boolean;
 };
 
+// 大分県議会のみらい議会（県全体のサイト）。
+export const OITA_PREF_COUNCIL_HREF =
+  "https://mirai-gikai-oitapref-web.vercel.app/";
+
 export const OITA_MUNICIPALITIES: readonly OitaMunicipality[] = [
   {
     id: "oita",
