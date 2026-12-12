@@ -3,12 +3,17 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  LocalEditionAreaLegend,
+  LocalEditionAreas,
+} from "@/features/region-map/client/local-edition-areas";
 import { CodhMapAttribution } from "@/features/region-map/client/map-attribution";
 import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
 import { UnderConstructionLegend } from "@/features/region-map/shared/components/under-construction-mark";
+import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import {
   OKINAWA_MUNICIPALITIES,
   type OkinawaMunicipality,
@@ -36,6 +41,10 @@ export function OkinawaMunicipalityMap() {
             className="h-auto w-full"
             priority
           />
+          <LocalEditionAreas
+            imageSrc="/img/okinawa-municipality-map.svg"
+            municipalities={OKINAWA_MUNICIPALITIES}
+          />
           {OKINAWA_MUNICIPALITIES.map((item) => (
             <MapHotspot
               key={item.id}
@@ -44,6 +53,10 @@ export function OkinawaMunicipalityMap() {
               mapY={item.mapY}
               selected={item.id === selectedId}
               href={item.href}
+              areaFilled={hasLocalEditionArea(
+                "/img/okinawa-municipality-map.svg",
+                item
+              )}
               external={item.external}
               underConstruction={item.underConstruction}
               onSelect={() => setSelectedId(item.id)}
@@ -51,6 +64,10 @@ export function OkinawaMunicipalityMap() {
             />
           ))}
         </div>
+        <LocalEditionAreaLegend
+          imageSrc="/img/okinawa-municipality-map.svg"
+          municipalities={OKINAWA_MUNICIPALITIES}
+        />
         <CodhMapAttribution prefectureCode="47" />
       </div>
 

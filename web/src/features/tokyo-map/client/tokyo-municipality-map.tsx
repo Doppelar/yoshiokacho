@@ -4,9 +4,14 @@ import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
+  LocalEditionAreaLegend,
+  LocalEditionAreas,
+} from "@/features/region-map/client/local-edition-areas";
+import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import {
   TOKYO_GROUPS,
   TOKYO_MUNICIPALITIES,
@@ -54,6 +59,10 @@ export function TokyoMunicipalityMap() {
                 className="h-auto w-full"
                 priority
               />
+              <LocalEditionAreas
+                imageSrc={map.src}
+                municipalities={TOKYO_MUNICIPALITIES.filter(map.includes)}
+              />
               {TOKYO_MUNICIPALITIES.filter(map.includes).map((item) =>
                 item.mapX === undefined || item.mapY === undefined ? null : (
                   <MapHotspot
@@ -63,6 +72,7 @@ export function TokyoMunicipalityMap() {
                     mapY={item.mapY}
                     selected={item.id === selectedId}
                     href={item.href}
+                    areaFilled={hasLocalEditionArea(map.src, item)}
                     external={item.external}
                     onSelect={() => setSelectedId(item.id)}
                     showLabel={false}
@@ -70,6 +80,10 @@ export function TokyoMunicipalityMap() {
                 )
               )}
             </div>
+            <LocalEditionAreaLegend
+              imageSrc={map.src}
+              municipalities={TOKYO_MUNICIPALITIES.filter(map.includes)}
+            />
           </figure>
         ))}
         <p className="px-1 text-xs text-mirai-text-secondary">

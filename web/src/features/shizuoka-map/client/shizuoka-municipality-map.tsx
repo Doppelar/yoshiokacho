@@ -3,11 +3,16 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  LocalEditionAreaLegend,
+  LocalEditionAreas,
+} from "@/features/region-map/client/local-edition-areas";
 import { CodhMapAttribution } from "@/features/region-map/client/map-attribution";
 import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import {
   SHIZUOKA_MUNICIPALITIES,
   type ShizuokaMunicipality,
@@ -34,6 +39,10 @@ export function ShizuokaMunicipalityMap() {
             className="h-auto w-full"
             priority
           />
+          <LocalEditionAreas
+            imageSrc="/img/shizuoka-municipality-map.svg"
+            municipalities={SHIZUOKA_MUNICIPALITIES}
+          />
           {SHIZUOKA_MUNICIPALITIES.map((item) => (
             <MapHotspot
               key={item.id}
@@ -42,12 +51,20 @@ export function ShizuokaMunicipalityMap() {
               mapY={item.mapY}
               selected={item.id === selectedId}
               href={item.href}
+              areaFilled={hasLocalEditionArea(
+                "/img/shizuoka-municipality-map.svg",
+                item
+              )}
               external={item.external}
               onSelect={() => setSelectedId(item.id)}
               showLabel={false}
             />
           ))}
         </div>
+        <LocalEditionAreaLegend
+          imageSrc="/img/shizuoka-municipality-map.svg"
+          municipalities={SHIZUOKA_MUNICIPALITIES}
+        />
         <CodhMapAttribution prefectureCode="22" />
       </div>
 

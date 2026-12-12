@@ -5,6 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  LocalEditionAreaLegend,
+  LocalEditionAreas,
+} from "@/features/region-map/client/local-edition-areas";
 import { CodhMapAttribution } from "@/features/region-map/client/map-attribution";
 import {
   MapChoiceChip,
@@ -16,6 +20,7 @@ import {
 } from "@/features/region-map/client/provisional-mark";
 import { MuseMark } from "@/features/region-map/shared/components/muse-mark";
 import { isMuseUrl } from "@/features/region-map/shared/utils/is-muse-url";
+import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import {
   countProvisionalEditions,
   isProvisionalEdition,
@@ -47,6 +52,10 @@ export function GunmaMunicipalityMap() {
             className="h-auto w-full"
             priority
           />
+          <LocalEditionAreas
+            imageSrc="/img/gunma-municipality-map.svg"
+            municipalities={GUNMA_MUNICIPALITIES}
+          />
           {GUNMA_MUNICIPALITIES.map((item) => (
             <MapHotspot
               key={item.id}
@@ -55,6 +64,10 @@ export function GunmaMunicipalityMap() {
               mapY={item.mapY}
               selected={item.id === selectedId}
               href={item.href}
+              areaFilled={hasLocalEditionArea(
+                "/img/gunma-municipality-map.svg",
+                item
+              )}
               external={item.external}
               provisional={isProvisionalEdition("10", item.href)}
               onSelect={() => setSelectedId(item.id)}
@@ -62,6 +75,10 @@ export function GunmaMunicipalityMap() {
             />
           ))}
         </div>
+        <LocalEditionAreaLegend
+          imageSrc="/img/gunma-municipality-map.svg"
+          municipalities={GUNMA_MUNICIPALITIES}
+        />
         <CodhMapAttribution prefectureCode="10" />
       </div>
 

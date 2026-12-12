@@ -387,7 +387,8 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     name: "南知多町",
     type: "町",
     mapX: 22.9,
-    mapY: 79.9,
+    // 美浜町との境界のすぐ上にあったため、南知多町の形の内側へ少し下げた。
+    mapY: 81.3,
     status: "upcoming",
   },
   {

@@ -4,10 +4,15 @@ import Image from "next/image";
 import { Fragment, useState } from "react";
 import { UnderConstructionLegend } from "../shared/components/under-construction-mark";
 import type { RegionMapConfig } from "../shared/types";
+import { hasLocalEditionArea } from "../shared/utils/local-edition-areas";
 import {
   countProvisionalEditions,
   isProvisionalEdition,
 } from "../shared/utils/provisional-edition";
+import {
+  LocalEditionAreaLegend,
+  LocalEditionAreas,
+} from "./local-edition-areas";
 import { CodhMapAttribution } from "./map-attribution";
 import { MapChoiceChip, MapHotspot } from "./map-hotspot";
 import { ProvisionalLegend } from "./provisional-mark";
@@ -39,6 +44,10 @@ export function RegionMunicipalityMap({
             className="h-auto w-full"
             priority
           />
+          <LocalEditionAreas
+            imageSrc={imageSrc}
+            municipalities={municipalities}
+          />
           {municipalities.map((item) => (
             <MapHotspot
               key={item.id}
@@ -47,6 +56,7 @@ export function RegionMunicipalityMap({
               mapY={item.mapY}
               selected={item.id === selectedId}
               href={item.href}
+              areaFilled={hasLocalEditionArea(imageSrc, item)}
               external={item.external}
               provisional={isProvisionalEdition(prefectureCode, item.href)}
               underConstruction={item.underConstruction}
@@ -55,6 +65,10 @@ export function RegionMunicipalityMap({
             />
           ))}
         </div>
+        <LocalEditionAreaLegend
+          imageSrc={imageSrc}
+          municipalities={municipalities}
+        />
         <CodhMapAttribution prefectureCode={prefectureCode} />
       </div>
       <p className="text-sm text-mirai-text-secondary" aria-live="polite">
