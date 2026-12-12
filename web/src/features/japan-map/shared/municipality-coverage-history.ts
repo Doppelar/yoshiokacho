@@ -27,5 +27,10 @@ export const MUNICIPALITY_COVERAGE_HISTORY: readonly MunicipalityCoveragePoint[]
     { date: "2026-12-02", muse: 305, localEdition: 34 },
     { date: "2026-12-05", muse: 305, localEdition: 35 },
     { date: "2026-12-06", muse: 355, localEdition: 35 },
-    { date: "2026-12-07", muse: 370, localEdition: 35 },
+    { date: "2026-12-07", muse: 383, localEdition: 36 },
+    { date: "2026-12-08", muse: 397, localEdition: 35 },
+    { date: "2026-12-09", muse: 414, localEdition: 36 },
+    { date: "2026-12-10", muse: 422, localEdition: 37 },
+    { date: "2026-12-11", muse: 449, localEdition: 41 },
+    { date: "2026-12-12", muse: 472, localEdition: 44 },
   ];
