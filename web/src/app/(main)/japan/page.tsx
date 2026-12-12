@@ -5,6 +5,8 @@ import { JapanPrefectureMap } from "@/features/japan-map/client/japan-prefecture
 import { PrefectureCouncilLink } from "@/features/japan-map/client/prefecture-council-link";
 import { LocalEditionLinkCollection } from "@/features/japan-map/server/components/local-edition-link-collection";
 import { MunicipalityCoverage } from "@/features/japan-map/server/components/municipality-coverage";
+import { MUNICIPALITY_COVERAGE_REGIONS } from "@/features/japan-map/shared/municipality-coverage-regions";
+import { getCompletedPrefectures } from "@/features/japan-map/shared/utils/get-completed-prefectures";
 import { ApplicationCallToAction } from "@/features/local-edition-applications/client/components/application-call-to-action";
 import { LocalEditionChangelog } from "@/features/local-edition-changelog/client/components/local-edition-changelog";
 import { FeedbackBoardLink } from "@/features/local-edition-feedback/server/components/feedback-board-link";
@@ -16,6 +18,9 @@ export const metadata: Metadata = {
 };
 
 export default function JapanMapPage() {
+  const completedPrefectureIds = getCompletedPrefectures(
+    MUNICIPALITY_COVERAGE_REGIONS
+  ).map((item) => item.prefectureId);
   return (
     <Container className="pt-24 pb-16 md:pt-12">
       <IryoForumBanner />
@@ -32,7 +37,7 @@ export default function JapanMapPage() {
       </div>
       <ApplicationCallToAction />
       <PrefectureCouncilLink />
-      <JapanPrefectureMap />
+      <JapanPrefectureMap completedPrefectureIds={completedPrefectureIds} />
       <FeedbackBoardLink />
       <LocalEditionChangelog />
       <LocalEditionLinkCollection />

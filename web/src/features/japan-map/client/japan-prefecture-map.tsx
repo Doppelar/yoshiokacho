@@ -18,7 +18,20 @@ import {
 } from "../shared/prefectures";
 import { REGION_LINKS } from "../shared/region-links";
 
-export function JapanPrefectureMap() {
+/** 都道府県ごとの形（<path id="p-<都道府県ID>">）。scripts/maps/generate-japan-map.mjs が生成する。 */
+const PREFECTURE_SHAPES_SRC = "/img/japan-prefecture-shapes.svg";
+const MAP_WIDTH = 800;
+const MAP_HEIGHT = 785;
+
+type JapanPrefectureMapProps = {
+  /** 全市町村の掲載を達成した都道府県。地図で形に色を付ける。 */
+  completedPrefectureIds?: readonly string[];
+};
+
+export function JapanPrefectureMap({
+  completedPrefectureIds = [],
+}: JapanPrefectureMapProps) {
+  const completed = new Set(completedPrefectureIds);
   const [selectedId, setSelectedId] = useState("gunma");
   const selected =
     PREFECTURES.find((item) => item.id === selectedId) ??
@@ -29,13 +42,31 @@ export function JapanPrefectureMap() {
       <div className="overflow-hidden rounded-2xl border bg-[#c5d6ea] p-2 sm:p-3">
         <div className="relative">
           <Image
-            src="/img/japan-prefecture-map.gif"
+            src="/img/japan-prefecture-map.svg"
             alt="日本の都道府県地図"
-            width={480}
-            height={365}
+            width={MAP_WIDTH}
+            height={MAP_HEIGHT}
             className="h-auto w-full"
             priority
           />
+          {completed.size > 0 && (
+            <svg
+              aria-hidden="true"
+              data-testid="completed-prefecture-areas"
+              viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 h-full w-full fill-primary-accent opacity-60 mix-blend-multiply"
+            >
+              {PREFECTURES.filter((item) => completed.has(item.id)).map(
+                (item) => (
+                  <use
+                    key={item.id}
+                    href={`${PREFECTURE_SHAPES_SRC}#p-${item.id}`}
+                  />
+                )
+              )}
+            </svg>
+          )}
           {PREFECTURES.map((item) => (
             <MapHotspot
               key={item.id}
@@ -44,13 +75,32 @@ export function JapanPrefectureMap() {
               mapY={item.mapY}
               selected={item.id === selectedId}
               href={item.href}
+              areaFilled={completed.has(item.id)}
               external={item.external}
               onSelect={() => setSelectedId(item.id)}
             />
           ))}
         </div>
-        <p className="px-1 pt-2 text-right text-[10px] text-slate-700/80">
-          © ONECOMPATH
+        {completed.size > 0 && (
+          <p className="flex items-center gap-2 px-1 pt-2 text-xs text-mirai-text-secondary">
+            <span
+              aria-hidden="true"
+              className="inline-block h-3 w-3 rounded-sm bg-primary-accent opacity-60"
+            />
+            色の付いた都道府県は、全市町村の掲載を達成しています。
+          </p>
+        )}
+        <p className="px-1 pt-1 text-right text-[10px] text-slate-700/80">
+          地図：
+          <a
+            href="https://geoshape.ex.nii.ac.jp/city/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            『歴史的行政区域データセットβ版』（CODH作成）
+          </a>
+          を加工（CC BY 4.0）
         </p>
       </div>
 
