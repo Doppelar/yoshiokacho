@@ -1,0 +1,71 @@
+name: Link check
+
+# 市町村地図などの外部リンクが開けるかを毎朝確かめる。
+# 切れていれば「リンク切れの自動チェック」イシューを立てて（あれば更新して）知らせ、
+# 直ったらそのイシューを閉じる。
+on:
+  schedule:
+    - cron: "0 21 * * *" # 毎朝 6:00（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-check
+  cancel-in-progress: true
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+      - name: Check external links
+        id: check
+        run: |
+          set +e
+          node .github/scripts/link-health.js --report link-report.md
+          code=$?
+          if [ "$code" -ne 0 ]; then broken=true; else broken=false; fi
+          echo "broken=$broken" >> "$GITHUB_OUTPUT"
+          cat link-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the issue
+        if: steps.check.outputs.broken == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="リンク切れの自動チェック"
+          {
+            echo "毎朝の自動チェックで、開けないリンクが見つかりました。"
+            echo
+            cat link-report.md
+            echo
+            echo "直し方: リンクを新しい URL に差し替えるか、しばらく直らない場合は該当の市町村に \`underConstruction: true\` を付けて工事中として案内してください。すべて直ると、このイシューは自動で閉じます。"
+            echo
+            echo "実行の記録: $RUN_URL"
+          } > issue-body.md
+          number=$(gh issue list --state open --search "in:title $title" --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file issue-body.md
+          else
+            gh issue create --title "$title" --body-file issue-body.md
+          fi
+      - name: Close the issue when all links work
+        if: steps.check.outputs.broken == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="リンク切れの自動チェック"
+          for number in $(gh issue list --state open --search "in:title $title" --json number,title \
+            --jq ".[] | select(.title == \"$title\") | .number"); do
+            gh issue close "$number" --comment "すべてのリンクが開けるようになったため、自動で閉じます。"
+          done

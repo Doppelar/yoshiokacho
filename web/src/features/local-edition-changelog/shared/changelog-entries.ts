@@ -15,6 +15,12 @@ export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-12",
     title:
+      "沖縄県石垣市のサイトが一時的に見られないため、工事中の表示にしました",
+    href: routes.okinawaMap(),
+  },
+  {
+    date: "2026-12-12",
+    title:
       "北海道の釧路・根室・十勝の12町（白糠町・羅臼町・標津町・別海町・中標津町・標茶町・弟子屈町・厚岸町・浜中町・浦幌町・釧路町・足寄町）を追加しました",
     href: routes.hokkaidoMap(),
   },

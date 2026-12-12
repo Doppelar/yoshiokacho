@@ -1,0 +1,171 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {
+  findLinks,
+  classifyLinkResponse,
+  formatReport,
+  MUSE_GENERIC_TITLE,
+} = require("./link-health.js");
+
+test("市町村データから名前・リンク・工事中かどうかを取り出す", () => {
+  const source = `export const DATA = [
+  {
+    id: "a",
+    name: "石垣市",
+    status: "live",
+    href: "https://one.example/",
+    underConstruction: true,
+  },
+  {
+    id: "b",
+    name: "宮古島市",
+    status: "live",
+    href: routes.okinawaMap(),
+  },
+  {
+    id: "c",
+    name: "相模原市",
+    href: "https://two.example/",
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://three.example/",
+      },
+    ],
+  },
+];`;
+  assert.deepEqual(findLinks(source), [
+    { name: "石垣市", url: "https://one.example/", underConstruction: true },
+    { name: "相模原市", url: "https://two.example/", underConstruction: false },
+    {
+      name: "相模原市（別サイト）",
+      url: "https://three.example/",
+      underConstruction: false,
+    },
+  ]);
+});
+
+test("地方名からの案内先も取り出す", () => {
+  const source = `export const REGION_LINKS = {
+  東北: "https://tohoku.example/",
+};`;
+  assert.deepEqual(findLinks(source), [
+    { name: "東北", url: "https://tohoku.example/", underConstruction: false },
+  ]);
+});
+
+test("コメントに残した前の URL は調べない", () => {
+  const source = `  {
+    name: "仙台市",
+    // https://muse.ai/s/old/Key
+    href: "https://new.example/",
+  },`;
+  assert.deepEqual(
+    findLinks(source).map((link) => link.url),
+    ["https://new.example/"]
+  );
+});
+
+const page = (title) => `<html><head><title>${title}</title></head></html>`;
+
+test("開けるページは問題なし", () => {
+  assert.deepEqual(
+    classifyLinkResponse({
+      url: "https://site.example/",
+      status: 200,
+      finalUrl: "https://site.example/",
+      body: page("みらい議会＠郡山市"),
+    }),
+    { ok: true, reason: "" }
+  );
+});
+
+test("つながらない・エラーのページは切れている", () => {
+  assert.equal(
+    classifyLinkResponse({
+      url: "https://a.example/",
+      status: 0,
+      finalUrl: "",
+      body: "",
+    }).ok,
+    false
+  );
+  assert.deepEqual(
+    classifyLinkResponse({
+      url: "https://a.example/",
+      status: 404,
+      finalUrl: "https://a.example/",
+      body: "",
+    }),
+    { ok: false, reason: "HTTP 404" }
+  );
+});
+
+test("Vercel のログイン画面に飛ばされたら切れている", () => {
+  const result = classifyLinkResponse({
+    url: "https://ishigaki.example.vercel.app/",
+    status: 200,
+    finalUrl: "https://vercel.com/login?next=%2Fsso-api",
+    body: page("Login – Vercel"),
+  });
+  assert.equal(result.ok, false);
+  assert.match(result.reason, /ログイン/);
+});
+
+test("muse.ai は題名がサービス名だけなら共有ページが消えている", () => {
+  const url = "https://muse.ai/s/mirai-gikai-x/Key";
+  assert.equal(
+    classifyLinkResponse({
+      url,
+      status: 200,
+      finalUrl: url,
+      body: page(MUSE_GENERIC_TITLE),
+    }).ok,
+    false
+  );
+  assert.equal(
+    classifyLinkResponse({
+      url,
+      status: 200,
+      finalUrl: url,
+      body: page("みらい議会＠甲府市"),
+    }).ok,
+    true
+  );
+});
+
+test("muse.ai の公開に失敗しているページは切れている", () => {
+  const url = "https://muse.ai/s/mirai-gikai-x/Key";
+  const body = `${page("みらい議会＠甲府市")}<script>{\\"deployment_status\\":\\"failed\\"}</script>`;
+  assert.deepEqual(
+    classifyLinkResponse({ url, status: 200, finalUrl: url, body }),
+    { ok: false, reason: "muse.ai の公開に失敗している" }
+  );
+});
+
+test("報告には切れたリンクと、工事中で除いたものを分けて書く", () => {
+  const report = formatReport({
+    checked: 3,
+    broken: [
+      {
+        name: "A市",
+        reason: "HTTP 404",
+        url: "https://a.example/",
+        file: "x.ts",
+      },
+    ],
+    skipped: [
+      {
+        name: "石垣市",
+        reason: "Vercel のログインが必要",
+        url: "https://b.example/",
+      },
+    ],
+  });
+  assert.match(report, /確認したリンク: 3 件 ／ 切れているリンク: 1 件/);
+  assert.match(
+    report,
+    /\| A市 \| HTTP 404 \| https:\/\/a\.example\/ \| `x\.ts` \|/
+  );
+  assert.match(report, /- 石垣市: Vercel のログインが必要/);
+});
