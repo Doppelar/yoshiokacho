@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildCoverageChart,
   countCoverageByKind,
+  countMuseOverlap,
   coverageAxisMax,
   coverageSpanInDays,
   totalOf,
@@ -215,6 +216,60 @@ describe("totalOf と coverageSpanInDays", () => {
     expect(coverageSpanInDays([])).toBe(0);
     expect(
       coverageSpanInDays([{ date: "2026-10-13", muse: 0, localEdition: 18 }])
+    ).toBe(0);
+  });
+});
+
+describe("countMuseOverlap", () => {
+  it("みらい議会地方版として数えた市町村のうち、MUSE版もあるものを数える", () => {
+    expect(
+      countMuseOverlap([
+        {
+          prefectureId: "gunma",
+          municipalities: [
+            {
+              name: "高崎市",
+              status: "live",
+              href: "/takasaki",
+              museHref: MUSE,
+            },
+            { name: "桐生市", status: "live", href: MUSE },
+            { name: "前橋市", status: "live", href: "/maebashi" },
+          ],
+        },
+        {
+          prefectureId: "shiga",
+          municipalities: [
+            {
+              name: "草津市",
+              status: "live",
+              href: "https://example.vercel.app/",
+              additionalSites: [{ label: "別サイト", href: MUSE }],
+            },
+          ],
+        },
+      ])
+    ).toBe(2);
+  });
+
+  it("別サイトがどちらもMUSE以外、または準備中のものは数えない", () => {
+    expect(
+      countMuseOverlap([
+        {
+          prefectureId: "kanagawa",
+          municipalities: [
+            {
+              name: "相模原市",
+              status: "live",
+              href: "https://a.vercel.app/",
+              additionalSites: [
+                { label: "別サイト", href: "https://b.vercel.app/" },
+              ],
+            },
+            { name: "横浜市", status: "upcoming", museHref: MUSE },
+          ],
+        },
+      ])
     ).toBe(0);
   });
 });
