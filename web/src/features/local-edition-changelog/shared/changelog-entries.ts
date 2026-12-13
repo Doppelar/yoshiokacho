@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-13",
+    title: "大分県大分市のMUSE版を別サイトとして追加しました",
+    href: routes.oitaMap(),
+  },
+  {
+    date: "2026-12-13",
     title: "神奈川県厚木市のみらい議会地方版を追加しました",
     href: routes.kanagawaMap(),
   },
