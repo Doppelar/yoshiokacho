@@ -97,7 +97,9 @@ export const CHIBA_MUNICIPALITIES: readonly ChibaMunicipality[] = [
     type: "市",
     mapX: 42.1,
     mapY: 34,
-    status: "upcoming",
+    status: "live",
+    href: "https://sakura-gikai-watch.vercel.app/index.html",
+    external: true,
   },
   {
     id: "togane",
