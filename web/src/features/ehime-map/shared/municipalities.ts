@@ -39,7 +39,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 35.702,
     mapY: 88.397,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-ainan-cho-xoxv7fzjfxh5fxw/_KSicwuDhSsDvyAcXyI6nq2wwGK6gt41Ho7E33Utd9o",
+    external: true,
   },
   {
     id: "38214",

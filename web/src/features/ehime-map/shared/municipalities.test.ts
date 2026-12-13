@@ -19,6 +19,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-uwajima-shi-xgxg7fyx0xtzxpxda/AApHuJlf9urzdLbHiJOI9UVfrTon_Ln5ElBfXtWaPwI",
   ],
   [
+    "愛南町",
+    "38506",
+    "https://muse.ai/s/mirai-gikai-ainan-cho-xoxv7fzjfxh5fxw/_KSicwuDhSsDvyAcXyI6nq2wwGK6gt41Ho7E33Utd9o",
+  ],
+  [
     "西予市",
     "38214",
     "https://muse.ai/s/mirai-gikai-seiyo-shi-kr7fyx0xvxpxh9w/3EzUwsYnX3kG5XOgMJKNTwr2wOlnoU2k7oWPeiVbuJw",
