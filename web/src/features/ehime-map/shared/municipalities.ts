@@ -69,7 +69,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 65.594,
     mapY: 7.637,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kamijima-cho-qxk7fxaqxqxhwfxs/6dKP4mkppNyWiHdtZuLvG6l4XC47V0ZVaZxzsjSWVoo",
+    external: true,
   },
   {
     id: "38204",
