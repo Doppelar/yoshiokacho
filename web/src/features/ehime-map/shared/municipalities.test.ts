@@ -83,6 +83,11 @@ const LIVE_SITES = [
     "38422",
     "https://muse.ai/s/mirai-gikai-uchiko-cho-xexn7fzxmt9hixs/MIk2G42YQXD5WxQFTM10KLg331yIUjNlT3O8QmsnhDc",
   ],
+  [
+    "鬼北町",
+    "38488",
+    "https://muse.ai/s/mirai-gikai-kihoku-cho-gp7fzxsykpxl0/w-xsKPJgxAhqy9dnBqD4Zv8LjlqFIjNzw4qJMCgp5K4",
+  ],
 ] as const;
 
 describe("愛媛県の市町村への公開リンク", () => {
