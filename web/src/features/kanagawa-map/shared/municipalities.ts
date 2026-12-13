@@ -129,8 +129,14 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 45,
     mapY: 39.1,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-atsugi-shi-txc6xwfxjxlxvnkxd/fNV0-IcPCXnGVxqI8soFoUs5tTOPRJ1OgYTUQSI9ogE",
+    href: "https://mirai-gikai-atsugi.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-atsugi-shi-txc6xwfxjxlxvnkxd/fNV0-IcPCXnGVxqI8soFoUs5tTOPRJ1OgYTUQSI9ogE",
+      },
+    ],
   },
   {
     id: "yamato",

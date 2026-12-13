@@ -30,11 +30,7 @@ const LIVE_SITES = [
     "hadano",
     "https://muse.ai/s/mirai-gikai-hadano-shi-xuxd6xwgxsxavejs/Bu37K82oRH7KD8vHJWT0mpsdgLHLAKIu07s2Yht6X_g",
   ],
-  [
-    "厚木市",
-    "atsugi",
-    "https://muse.ai/s/mirai-gikai-atsugi-shi-txc6xwfxjxlxvnkxd/fNV0-IcPCXnGVxqI8soFoUs5tTOPRJ1OgYTUQSI9ogE",
-  ],
+  ["厚木市", "atsugi", "https://mirai-gikai-atsugi.vercel.app/"],
   [
     "大和市",
     "yamato",
@@ -105,6 +101,10 @@ describe("神奈川県の市町村への公開リンク", () => {
 
   it.each([
     ["sagamihara", "https://mirai-gikai-sagamihara.vercel.app/"],
+    [
+      "atsugi",
+      "https://muse.ai/s/mirai-gikai-atsugi-shi-txc6xwfxjxlxvnkxd/fNV0-IcPCXnGVxqI8soFoUs5tTOPRJ1OgYTUQSI9ogE",
+    ],
   ])("%sは別の方が作成した版も併記する", (id, href) => {
     expect(
       KANAGAWA_MUNICIPALITIES.find((item) => item.id === id)?.additionalSites
