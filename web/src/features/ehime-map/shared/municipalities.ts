@@ -167,7 +167,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 44.944,
     mapY: 51.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-uchiko-cho-xexn7fzxmt9hixs/MIk2G42YQXD5WxQFTM10KLg331yIUjNlT3O8QmsnhDc",
+    external: true,
   },
   {
     id: "38442",
