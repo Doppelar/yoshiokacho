@@ -78,6 +78,11 @@ const LIVE_SITES = [
     "38402",
     "https://muse.ai/s/mierumirai-tobe-cho-ban-xgxv6nxwpxtxzrd2/3eLTW13LpRXEtaSR_kFebLFddqXM_cuQFQ5hqE8Vgc0",
   ],
+  [
+    "内子町",
+    "38422",
+    "https://muse.ai/s/mirai-gikai-uchiko-cho-xexn7fzxmt9hixs/MIk2G42YQXD5WxQFTM10KLg331yIUjNlT3O8QmsnhDc",
+  ],
 ] as const;
 
 describe("愛媛県の市町村への公開リンク", () => {
