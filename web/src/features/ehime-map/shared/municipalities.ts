@@ -29,7 +29,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 34.534,
     mapY: 76.449,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-uwajima-shi-xgxg7fyx0xtzxpxda/AApHuJlf9urzdLbHiJOI9UVfrTon_Ln5ElBfXtWaPwI",
+    external: true,
   },
   {
     id: "38506",
@@ -45,7 +47,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 38.371,
     mapY: 62.654,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-seiyo-shi-kr7fyx0xvxpxh9w/3EzUwsYnX3kG5XOgMJKNTwr2wOlnoU2k7oWPeiVbuJw",
+    external: true,
   },
   {
     id: "38215",
@@ -71,7 +75,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 27.775,
     mapY: 57.645,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-yawatahama-shi-xlxd7fz2y1xrzxd/KN_dwXb4eE-ockb94ce6-HrSOkqcVboPVwzInx7dHdg",
+    external: true,
   },
   {
     id: "38205",
@@ -99,7 +105,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 36.554,
     mapY: 54.663,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-ozu-shi-xlxg7fyx0xqc2lxd/7AA2FID7APFA1vEn15jETQEhO32A4pJbO8jX6Z0x3q0",
+    external: true,
   },
   {
     id: "38210",

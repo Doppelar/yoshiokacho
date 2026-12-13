@@ -14,9 +14,24 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-imabari-shi-exg7fwoxevxpog/52lDI6bfxp4IH1AGv6U3xrNfp99gptdxXDuXXPslkG8",
   ],
   [
+    "宇和島市",
+    "38203",
+    "https://muse.ai/s/mirai-gikai-uwajima-shi-xgxg7fyx0xtzxpxda/AApHuJlf9urzdLbHiJOI9UVfrTon_Ln5ElBfXtWaPwI",
+  ],
+  [
+    "西予市",
+    "38214",
+    "https://muse.ai/s/mirai-gikai-seiyo-shi-kr7fyx0xvxpxh9w/3EzUwsYnX3kG5XOgMJKNTwr2wOlnoU2k7oWPeiVbuJw",
+  ],
+  [
     "東温市",
     "38215",
     "https://muse.ai/s/mierumirai-touonshi-ban-ii6n57k6xwko/hp8cQB_9VMo_tIRJ5AEllu5ktMg-ulxwuJ2mkOhzK10",
+  ],
+  [
+    "八幡浜市",
+    "38204",
+    "https://muse.ai/s/mirai-gikai-yawatahama-shi-xlxd7fz2y1xrzxd/KN_dwXb4eE-ockb94ce6-HrSOkqcVboPVwzInx7dHdg",
   ],
   [
     "新居浜市",
@@ -27,6 +42,11 @@ const LIVE_SITES = [
     "西条市",
     "38206",
     "https://muse.ai/s/mirai-gikai-saijo-shi-it7fwxsxoauxhy/BYPMbAO4HCB6FWMyFWdlUBtoWOD1AFnbFJDZbyCOEmU",
+  ],
+  [
+    "大洲市",
+    "38207",
+    "https://muse.ai/s/mirai-gikai-ozu-shi-xlxg7fyx0xqc2lxd/7AA2FID7APFA1vEn15jETQEhO32A4pJbO8jX6Z0x3q0",
   ],
   [
     "伊予市",
