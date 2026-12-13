@@ -189,7 +189,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 42.55,
     mapY: 74.651,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-matsuno-cho-pk7fxayitwxmj/44U7Dnx6qFInt4x6SQ4WK2hEvzgxrQ-7-IJTUK6EXGA",
+    external: true,
   },
   {
     id: "38488",

@@ -94,6 +94,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-ikata-cho-xlg7fxa2xbxcxdff/9zIC40_WLbDgrxLRinhGl22vO6DQuhsTbyld7FUNXAM",
   ],
   [
+    "松野町",
+    "38484",
+    "https://muse.ai/s/mirai-gikai-matsuno-cho-pk7fxayitwxmj/44U7Dnx6qFInt4x6SQ4WK2hEvzgxrQ-7-IJTUK6EXGA",
+  ],
+  [
     "鬼北町",
     "38488",
     "https://muse.ai/s/mirai-gikai-kihoku-cho-gp7fzxsykpxl0/w-xsKPJgxAhqy9dnBqD4Zv8LjlqFIjNzw4qJMCgp5K4",
