@@ -12,6 +12,7 @@ import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { formatLiveMunicipalityNames } from "@/features/region-map/shared/utils/live-municipality-names";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import {
   OITA_MUNICIPALITIES,
@@ -169,7 +170,8 @@ function SelectedMunicipalityCard({
       ) : (
         <p className="mt-2 text-sm text-muted-foreground">
           {municipality.name}
-          のみらい議会は準備中です。現在は大分市を公開しています。
+          のみらい議会は準備中です。現在は
+          {formatLiveMunicipalityNames(OITA_MUNICIPALITIES)}を公開しています。
         </p>
       )}
     </section>

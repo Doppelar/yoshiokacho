@@ -40,7 +40,9 @@ export const OITA_MUNICIPALITIES: readonly OitaMunicipality[] = [
     type: "市",
     mapX: 46.7,
     mapY: 44.7,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-beppu-shi-oo7fw7exrh22/fiiOAO40rQPSoeNpERC7BLDS20UR6qNDsMciueMTrmY",
+    external: true,
   },
   {
     id: "nakatsu",
