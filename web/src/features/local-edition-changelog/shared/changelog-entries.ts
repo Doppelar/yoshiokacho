@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-13",
+    title: "愛媛県今治市・新居浜市・西条市・四国中央市を追加しました",
+    href: routes.ehimeMap(),
+  },
+  {
+    date: "2026-12-13",
     title: "大分県別府市を追加しました",
     href: routes.oitaMap(),
   },
