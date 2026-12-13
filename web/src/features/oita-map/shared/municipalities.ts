@@ -9,6 +9,8 @@ export type OitaMunicipality = {
   status: OitaMunicipalityStatus;
   href?: string;
   external?: boolean;
+  /** 同じ市町村について、別の方が作成した版があるときのリンク。 */
+  additionalSites?: readonly { label: string; href: string }[];
 };
 
 // 大分県議会のみらい議会（県全体のサイト）。
@@ -25,6 +27,12 @@ export const OITA_MUNICIPALITIES: readonly OitaMunicipality[] = [
     status: "live",
     href: "https://mirai-gikai-oitacity-web.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-oita-shi-xmk7fvxrxzeicu/BNRp92SQ6N4YP1VIPtiSVcyXF5O6ohlUjgyTvfsLJTw",
+      },
+    ],
   },
   {
     id: "beppu",
