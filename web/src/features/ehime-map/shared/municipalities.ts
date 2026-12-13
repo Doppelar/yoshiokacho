@@ -193,6 +193,8 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 44.543,
     mapY: 68.644,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kihoku-cho-gp7fzxsykpxl0/w-xsKPJgxAhqy9dnBqD4Zv8LjlqFIjNzw4qJMCgp5K4",
+    external: true,
   },
 ];
