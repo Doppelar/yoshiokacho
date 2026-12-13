@@ -23,6 +23,7 @@ const LIVE_SITES = [
     "narita",
     "https://muse.ai/s/mierumirai-cheng-tian-shi-xmi6mxu8r5xup0/R58HoRcDYt5h0eoi1ZCPsuxHCNKIoAH83c4V99q9VQU",
   ],
+  ["佐倉市", "sakura", "https://sakura-gikai-watch.vercel.app/index.html"],
   ["我孫子市", "abiko", "https://claude.ai/artifact/2gutbwTB4FcvSPJYHwgzvs"],
   [
     "鴨川市",
