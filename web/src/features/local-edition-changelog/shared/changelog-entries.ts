@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-13",
+    title: "愛媛県松野町を追加し、愛媛県の全20市町がそろいました",
+    href: routes.ehimeMap(),
+  },
+  {
+    date: "2026-12-13",
     title: "愛媛県上島町を追加しました",
     href: routes.ehimeMap(),
   },
