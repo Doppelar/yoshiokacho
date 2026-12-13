@@ -34,6 +34,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mierumirai-touonshi-ban-ii6n57k6xwko/hp8cQB_9VMo_tIRJ5AEllu5ktMg-ulxwuJ2mkOhzK10",
   ],
   [
+    "上島町",
+    "38356",
+    "https://muse.ai/s/mirai-gikai-kamijima-cho-qxk7fxaqxqxhwfxs/6dKP4mkppNyWiHdtZuLvG6l4XC47V0ZVaZxzsjSWVoo",
+  ],
+  [
     "八幡浜市",
     "38204",
     "https://muse.ai/s/mirai-gikai-yawatahama-shi-xlxd7fz2y1xrzxd/KN_dwXb4eE-ockb94ce6-HrSOkqcVboPVwzInx7dHdg",
