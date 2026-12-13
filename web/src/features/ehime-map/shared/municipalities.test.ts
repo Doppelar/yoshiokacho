@@ -84,6 +84,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-uchiko-cho-xexn7fzxmt9hixs/MIk2G42YQXD5WxQFTM10KLg331yIUjNlT3O8QmsnhDc",
   ],
   [
+    "伊方町",
+    "38442",
+    "https://muse.ai/s/mirai-gikai-ikata-cho-xlg7fxa2xbxcxdff/9zIC40_WLbDgrxLRinhGl22vO6DQuhsTbyld7FUNXAM",
+  ],
+  [
     "鬼北町",
     "38488",
     "https://muse.ai/s/mirai-gikai-kihoku-cho-gp7fzxsykpxl0/w-xsKPJgxAhqy9dnBqD4Zv8LjlqFIjNzw4qJMCgp5K4",
