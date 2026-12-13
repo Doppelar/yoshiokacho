@@ -177,7 +177,9 @@ export const EHIME_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 16.128,
     mapY: 60.133,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-ikata-cho-xlg7fxa2xbxcxdff/9zIC40_WLbDgrxLRinhGl22vO6DQuhsTbyld7FUNXAM",
+    external: true,
   },
   {
     id: "38484",
