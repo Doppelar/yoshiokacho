@@ -97,7 +97,8 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 68.8,
     mapY: 27.2,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-tome-shi-xvs6xwxi19xzxgaf/lkmJlUjco8NBQ2Cu_ZSmY5W1_mFptHEg8oNVdqircR8",
+    // 以前の版: https://muse.ai/s/mirai-gikai-tome-shi-xvs6xwxi19xzxgaf/lkmJlUjco8NBQ2Cu_ZSmY5W1_mFptHEg8oNVdqircR8
+    href: "https://muse.ai/s/mirai-gikai-tome-shi-oe74xq2xfvixsxk/MU4WKQZyqhpl_G3cBJw19HdgSuxT_iPIh6UMOJI9j5s",
     external: true,
   },
   {

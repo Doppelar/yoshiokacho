@@ -9,6 +9,11 @@ import { YAMAGATA_MUNICIPALITIES } from "./municipalities";
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
   ["山形市", "06201", "https://mirai-gikai-yamagata.vercel.app/"],
+  [
+    "米沢市",
+    "06202",
+    "https://muse.ai/s/mirai-gikai-yonezawa-shi-wxj74xqpvhtx0xq/9aN6KcS9OfME0aMSJ81_nNWcYTFf90SB1BeMKl9J9Ss",
+  ],
 ] as const;
 
 describe("山形県の市町村への公開リンク", () => {
