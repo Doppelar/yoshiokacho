@@ -180,7 +180,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 24.4,
     mapY: 64.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-kawasaki-machi-xvxt74xpxeuxw8xuxp/GBGZNeoGoVT5-oJX07iDIniWcppm96c83KWor87SkVU",
+    external: true,
   },
   {
     id: "04341",
