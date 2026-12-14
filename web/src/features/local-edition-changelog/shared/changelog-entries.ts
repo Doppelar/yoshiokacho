@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-14",
+    title: "宮城県白石市を追加しました",
+    href: routes.miyagiMap(),
+  },
+  {
+    date: "2026-12-14",
     title: "山形県米沢市を追加し、宮城県登米市のリンクを新しい版に更新しました",
     href: routes.yamagataMap(),
   },
