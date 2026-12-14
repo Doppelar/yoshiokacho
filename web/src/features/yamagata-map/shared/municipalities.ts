@@ -18,7 +18,9 @@ export const YAMAGATA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 52.6,
     mapY: 89.7,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-yonezawa-shi-wxj74xqpvhtx0xq/9aN6KcS9OfME0aMSJ81_nNWcYTFf90SB1BeMKl9J9Ss",
+    external: true,
   },
   {
     id: "06203",
