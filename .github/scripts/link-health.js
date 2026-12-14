@@ -1,7 +1,9 @@
 // 市町村地図などに載せている外部リンクが、今も開けるかを確かめる。
 //
-// 使い方: node .github/scripts/link-health.js [--report <file>]
+// 使い方: node .github/scripts/link-health.js [--report <file>] [--status <file>]
 // 切れたリンクがあれば終了コード 1。--report を付けると Markdown の報告を書き出す。
+// --status を付けると、管理ページ（/japan/link-status）が読む JSON を書き出す。
+// 同じファイルに前回までの結果があれば、履歴として引き継ぐ。
 
 const DATA_FILE =
   /^web\/src\/features\/[^/]+\/shared\/(municipalities|prefectures|region-links)\.ts$/;
@@ -88,6 +90,60 @@ function formatReport({ broken, skipped, checked }) {
   return lines.join("\n");
 }
 
+/** 履歴に残す回数。毎朝1回なので、おおよそ2か月分。 */
+const STATUS_HISTORY_LIMIT = 60;
+
+/** データファイルの場所から都道府県の ID を取り出す（gunma-map → gunma）。 */
+function prefectureIdOf(file) {
+  const dir = file.match(/^web\/src\/features\/([^/]+)\//)?.[1] ?? "";
+  if (!dir.endsWith("-map") || dir === "japan-map" || dir === "region-map") {
+    return "";
+  }
+  return dir.slice(0, -"-map".length);
+}
+
+function statusItem(item) {
+  return {
+    name: item.name || "",
+    reason: item.reason,
+    url: item.url,
+    prefectureId: prefectureIdOf(item.file),
+  };
+}
+
+/**
+ * 管理ページ用の JSON を組み立てる。
+ * previous は前回までのファイルの中身（なければ null）。
+ */
+function buildStatus({
+  broken,
+  skipped,
+  checked,
+  checkedAt,
+  runUrl,
+  previous,
+}) {
+  const latest = {
+    checkedAt,
+    runUrl,
+    checked,
+    broken: broken.map(statusItem),
+    skipped: skipped.map(statusItem),
+  };
+  const earlier = Array.isArray(previous?.history) ? previous.history : [];
+  const history = [
+    {
+      checkedAt,
+      runUrl,
+      checked,
+      broken: broken.length,
+      skipped: skipped.length,
+    },
+    ...earlier,
+  ].slice(0, STATUS_HISTORY_LIMIT);
+  return { version: 1, latest, history };
+}
+
 async function fetchOnce(url) {
   try {
     const response = await fetch(url, {
@@ -148,6 +204,25 @@ async function main() {
   console.log(report);
   const reportIndex = process.argv.indexOf("--report");
   if (reportIndex > 0) writeFileSync(process.argv[reportIndex + 1], report);
+  const statusIndex = process.argv.indexOf("--status");
+  if (statusIndex > 0) {
+    const statusFile = process.argv[statusIndex + 1];
+    let previous = null;
+    try {
+      previous = JSON.parse(readFileSync(statusFile, "utf8"));
+    } catch {
+      // 初回や壊れているときは、履歴なしで書き直す。
+    }
+    const status = buildStatus({
+      broken,
+      skipped,
+      checked: links.length,
+      checkedAt: new Date().toISOString(),
+      runUrl: process.env.RUN_URL ?? "",
+      previous,
+    });
+    writeFileSync(statusFile, `${JSON.stringify(status, null, 2)}\n`);
+  }
   process.exitCode = broken.length ? 1 : 0;
 }
 
@@ -157,5 +232,7 @@ module.exports = {
   findLinks,
   classifyLinkResponse,
   formatReport,
+  buildStatus,
+  prefectureIdOf,
   MUSE_GENERIC_TITLE,
 };

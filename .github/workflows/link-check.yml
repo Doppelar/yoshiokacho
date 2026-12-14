@@ -3,13 +3,14 @@ name: Link check
 # 市町村地図などの外部リンクが開けるかを毎朝確かめる。
 # 切れていれば「リンク切れの自動チェック」イシューを立てて（あれば更新して）知らせ、
 # 直ったらそのイシューを閉じる。
+# 結果は link-status ブランチの link-status.json にも残し、管理ページ（/japan/link-status）で見られるようにする。
 on:
   schedule:
     - cron: "0 21 * * *" # 毎朝 6:00（日本時間）
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # link-status ブランチに結果を書くため（production には書かない）
   issues: write
 
 concurrency:
@@ -27,11 +28,21 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "22"
+      - name: Fetch previous status
+        run: |
+          mkdir -p status
+          if curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/link-status/link-status.json" -o status/link-status.json; then
+            echo "前回までの結果を読み込みました"
+          else
+            rm -f status/link-status.json
+          fi
       - name: Check external links
         id: check
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set +e
-          node .github/scripts/link-health.js --report link-report.md
+          node .github/scripts/link-health.js --report link-report.md --status status/link-status.json
           code=$?
           if [ "$code" -ne 0 ]; then broken=true; else broken=false; fi
           echo "broken=$broken" >> "$GITHUB_OUTPUT"
@@ -69,3 +80,18 @@ jobs:
             --jq ".[] | select(.title == \"$title\") | .number"); do
             gh issue close "$number" --comment "すべてのリンクが開けるようになったため、自動で閉じます。"
           done
+      - name: Publish status for the admin page
+        if: always() && hashFiles('status/link-status.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd status
+          git init -q -b link-status
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # このブランチは結果を置くだけなので、Vercel にデプロイさせない。
+          mkdir -p web
+          printf '{\n  "git": { "deploymentEnabled": false }\n}\n' > web/vercel.json
+          git add link-status.json web/vercel.json
+          git commit -q -m "chore: リンク確認の結果を更新"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" link-status

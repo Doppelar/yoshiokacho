@@ -16,6 +16,7 @@ export const routes = {
       : ("/japan/feedback" as const),
   localEditionApplications: () => "/japan/local-edition-applications" as const,
   municipalityCoverageHistory: () => "/japan/coverage-history" as const,
+  linkStatus: () => "/japan/link-status" as const,
   iryoForum: () => "/japan/iryo" as const,
   aomoriMap: () => "/aomori" as const,
   ehimeMap: () => "/ehime" as const,
