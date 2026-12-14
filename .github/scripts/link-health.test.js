@@ -4,6 +4,8 @@ const {
   findLinks,
   classifyLinkResponse,
   formatReport,
+  buildStatus,
+  prefectureIdOf,
   MUSE_GENERIC_TITLE,
 } = require("./link-health.js");
 
@@ -168,4 +170,84 @@ test("報告には切れたリンクと、工事中で除いたものを分け�
     /\| A市 \| HTTP 404 \| https:\/\/a\.example\/ \| `x\.ts` \|/
   );
   assert.match(report, /- 石垣市: Vercel のログインが必要/);
+});
+
+test("データファイルの場所から都道府県の ID を取り出す", () => {
+  assert.equal(
+    prefectureIdOf("web/src/features/gunma-map/shared/municipalities.ts"),
+    "gunma"
+  );
+  assert.equal(
+    prefectureIdOf("web/src/features/japan-map/shared/prefectures.ts"),
+    ""
+  );
+  assert.equal(
+    prefectureIdOf("web/src/features/region-map/shared/region-links.ts"),
+    ""
+  );
+});
+
+test("管理ページ用の結果を組み立て、前回までの履歴を新しい順に引き継ぐ", () => {
+  const broken = [
+    {
+      name: "吉岡町",
+      reason: "HTTP 404",
+      url: "https://a.example/",
+      file: "web/src/features/gunma-map/shared/municipalities.ts",
+    },
+  ];
+  const previous = {
+    version: 1,
+    history: [
+      {
+        checkedAt: "2026-12-13T09:00:00.000Z",
+        runUrl: "r1",
+        checked: 500,
+        broken: 0,
+        skipped: 0,
+      },
+    ],
+  };
+  const status = buildStatus({
+    broken,
+    skipped: [],
+    checked: 510,
+    checkedAt: "2026-12-14T09:00:00.000Z",
+    runUrl: "r2",
+    previous,
+  });
+  assert.deepEqual(status.latest, {
+    checkedAt: "2026-12-14T09:00:00.000Z",
+    runUrl: "r2",
+    checked: 510,
+    broken: [
+      {
+        name: "吉岡町",
+        reason: "HTTP 404",
+        url: "https://a.example/",
+        prefectureId: "gunma",
+      },
+    ],
+    skipped: [],
+  });
+  assert.deepEqual(
+    status.history.map((item) => [item.checkedAt, item.broken]),
+    [
+      ["2026-12-14T09:00:00.000Z", 1],
+      ["2026-12-13T09:00:00.000Z", 0],
+    ]
+  );
+});
+
+test("前回のファイルがなくても、履歴1件で組み立てる", () => {
+  const status = buildStatus({
+    broken: [],
+    skipped: [],
+    checked: 3,
+    checkedAt: "2026-12-14T09:00:00.000Z",
+    runUrl: "",
+    previous: null,
+  });
+  assert.equal(status.history.length, 1);
+  assert.equal(status.latest.broken.length, 0);
 });
