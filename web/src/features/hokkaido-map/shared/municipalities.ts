@@ -311,7 +311,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 26.2,
     mapY: 66.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-date-shi-bk72d7xy8wyxn/DpDxqldbtibCBudsk1VZif1NBq0O4BhokG2OZDVY3iM",
+    external: true,
   },
   {
     id: "01234",
