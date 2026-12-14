@@ -155,8 +155,14 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 41.4,
     mapY: 48.4,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-isehara-shi-rxg6xwexkxfr1xz7/9JcrzM6FDJG0wv5RJxVRS5LRODMPXPK0n6chIhqkTOY",
+    href: "https://mirai-gikai-isehara.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-isehara-shi-rxg6xwexkxfr1xz7/9JcrzM6FDJG0wv5RJxVRS5LRODMPXPK0n6chIhqkTOY",
+      },
+    ],
   },
   {
     id: "ebina",
@@ -165,8 +171,14 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 51.8,
     mapY: 43.8,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-ebina-shi-xdv6xwg7jsxtxyd/a9eiyZf4WUDVuFOLqsBBgE1YNvFAEORwLUri4YcP4fg",
+    href: "https://mirai-gikai-ebina.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-ebina-shi-xdv6xwg7jsxtxyd/a9eiyZf4WUDVuFOLqsBBgE1YNvFAEORwLUri4YcP4fg",
+      },
+    ],
   },
   {
     id: "zama",

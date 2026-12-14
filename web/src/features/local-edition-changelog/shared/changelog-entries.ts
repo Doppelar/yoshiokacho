@@ -13,6 +13,11 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-14",
+    title: "神奈川県伊勢原市・海老名市のみらい議会地方版を追加しました",
+    href: routes.kanagawaMap(),
+  },
+  {
     date: "2026-12-13",
     title: "千葉県佐倉市を追加しました",
     href: routes.chibaMap(),
