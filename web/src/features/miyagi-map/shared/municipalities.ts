@@ -50,7 +50,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 23.6,
     mapY: 79.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-shiroishi-shi-hu74xusxvuz9d/Oci3Xu6-iCLX6Kuh-LfP88jk-LEaWzuQsOVL23spyrY",
+    external: true,
   },
   {
     id: "04207",
