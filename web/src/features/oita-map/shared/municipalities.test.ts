@@ -10,14 +10,20 @@ describe("大分県の市町村への公開リンク", () => {
     ).toEqual(["大分市", "別府市"]);
   });
 
-  it("別府市はMUSE版へ案内する", () => {
+  it("別府市はみらい議会地方版へ案内し、MUSE版を別サイトとして併記する", () => {
     expect(
       OITA_MUNICIPALITIES.find((item) => item.id === "beppu")
     ).toMatchObject({
       name: "別府市",
       status: "live",
-      href: "https://muse.ai/s/mirai-gikai-beppu-shi-oo7fw7exrh22/fiiOAO40rQPSoeNpERC7BLDS20UR6qNDsMciueMTrmY",
+      href: "https://mirai-gikai-beppu.vercel.app/",
       external: true,
+      additionalSites: [
+        {
+          label: "別サイト",
+          href: "https://muse.ai/s/mirai-gikai-beppu-shi-oo7fw7exrh22/fiiOAO40rQPSoeNpERC7BLDS20UR6qNDsMciueMTrmY",
+        },
+      ],
     });
   });
 
