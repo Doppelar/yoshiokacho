@@ -36,16 +36,8 @@ const LIVE_SITES = [
     "yamato",
     "https://muse.ai/s/mirai-gikai-yamato-shi-xly6xwioxvgxh1f/DtojTVLBzgN2qpq4XtI_004aIGJjcKDQW9uXPstMbAo",
   ],
-  [
-    "伊勢原市",
-    "isehara",
-    "https://muse.ai/s/mirai-gikai-isehara-shi-rxg6xwexkxfr1xz7/9JcrzM6FDJG0wv5RJxVRS5LRODMPXPK0n6chIhqkTOY",
-  ],
-  [
-    "海老名市",
-    "ebina",
-    "https://muse.ai/s/mirai-gikai-ebina-shi-xdv6xwg7jsxtxyd/a9eiyZf4WUDVuFOLqsBBgE1YNvFAEORwLUri4YcP4fg",
-  ],
+  ["伊勢原市", "isehara", "https://mirai-gikai-isehara.vercel.app/"],
+  ["海老名市", "ebina", "https://mirai-gikai-ebina.vercel.app/"],
   [
     "座間市",
     "zama",
@@ -104,6 +96,14 @@ describe("神奈川県の市町村への公開リンク", () => {
     [
       "atsugi",
       "https://muse.ai/s/mirai-gikai-atsugi-shi-txc6xwfxjxlxvnkxd/fNV0-IcPCXnGVxqI8soFoUs5tTOPRJ1OgYTUQSI9ogE",
+    ],
+    [
+      "isehara",
+      "https://muse.ai/s/mirai-gikai-isehara-shi-rxg6xwexkxfr1xz7/9JcrzM6FDJG0wv5RJxVRS5LRODMPXPK0n6chIhqkTOY",
+    ],
+    [
+      "ebina",
+      "https://muse.ai/s/mirai-gikai-ebina-shi-xdv6xwg7jsxtxyd/a9eiyZf4WUDVuFOLqsBBgE1YNvFAEORwLUri4YcP4fg",
     ],
   ])("%sは別の方が作成した版も併記する", (id, href) => {
     expect(
