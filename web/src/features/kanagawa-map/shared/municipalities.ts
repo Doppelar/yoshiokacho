@@ -12,7 +12,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "市",
     mapX: 70.4,
     mapY: 39.9,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-yokohama.vercel.app/",
+    external: true,
   },
   {
     id: "kawasaki",
