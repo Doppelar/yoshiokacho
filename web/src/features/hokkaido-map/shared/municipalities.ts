@@ -331,7 +331,9 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 30.9,
     mapY: 49.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-ishikari.vercel.app/",
+    external: true,
   },
   {
     id: "01236",
