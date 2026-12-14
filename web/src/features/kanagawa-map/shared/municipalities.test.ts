@@ -3,6 +3,7 @@ import { KANAGAWA_MUNICIPALITIES } from "./municipalities";
 
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
+  ["横浜市", "yokohama", "https://mirai-gikai-yokohama.vercel.app/"],
   [
     "川崎市",
     "kawasaki",
