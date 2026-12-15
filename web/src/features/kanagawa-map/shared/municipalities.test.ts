@@ -45,21 +45,9 @@ const LIVE_SITES = [
     "manazuru",
     "https://muse.ai/s/mirai-gikai-manazuru-machi-zi6xwzrxfxz95r/EmVPCsSLIX_qYY_0luK28HXgliQkCguBwCk29akXSvw",
   ],
-  [
-    "湯河原町",
-    "yugawara",
-    "https://muse.ai/s/mirai-gikai-yugawara-machi-xng6xwxhnhlxzrp/v8z-Aa3A-RtTYLTTSpoHM6RsPJ3KEEtLKDhkrnynOMk",
-  ],
-  [
-    "愛川町",
-    "aikawa",
-    "https://muse.ai/s/mirai-gikai-aikawa-machi-xlz6xwyxpaxpxoxy1/MPkKP2l7sQ8p51VU0lk8-it_12dpQYtiJ846YVEIamM",
-  ],
-  [
-    "清川村",
-    "kiyokawa",
-    "https://muse.ai/s/mirai-gikai-kiyokawa-mura-xfxb6xwwbvwxvn5/lraSjaQKsjah00vpwEzJEo8bdy8zmrJ1g6s3qK0PVdI",
-  ],
+  ["湯河原町", "yugawara", "https://mirai-gikai-yugawara.vercel.app/"],
+  ["愛川町", "aikawa", "https://mirai-gikai-aikawa.vercel.app/"],
+  ["清川村", "kiyokawa", "https://mirai-gikai-kiyokawa.vercel.app/"],
 ] as const;
 
 describe("神奈川県の市町村への公開リンク", () => {

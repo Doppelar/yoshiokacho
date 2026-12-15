@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-15",
+    title: "神奈川県の湯河原町・愛川町・清川村を地方版に更新しました",
+    href: routes.kanagawaMap(),
+  },
+  {
+    date: "2026-12-15",
     title: "栃木県さくら市を追加しました",
     href: routes.tochigiMap(),
   },
