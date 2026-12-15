@@ -15,11 +15,7 @@ const LIVE_SITES = [
     "yokosuka",
     "https://muse.ai/s/mirai-gikai-yokosuka-shi-mr72xlxjwixs2w/AkjAiZQKJggpda_x_P4OgI6ns5hr6gsN6KiibVxN988",
   ],
-  [
-    "平塚市",
-    "hiratsuka",
-    "https://muse.ai/s/mirai-gikai-hiratsuka-shi-xad6xwgqx0xexw8xk/sFeNTdJhdkuxm0K6XRoufAMRPLt0shaWwDIv6EFm9T8",
-  ],
+  ["平塚市", "hiratsuka", "https://mirai-gikai-hiratsuka.vercel.app/"],
   [
     "小田原市",
     "odawara",
@@ -32,6 +28,11 @@ const LIVE_SITES = [
   ["伊勢原市", "isehara", "https://mirai-gikai-isehara.vercel.app/"],
   ["海老名市", "ebina", "https://mirai-gikai-ebina.vercel.app/"],
   ["座間市", "zama", "https://mirai-gikai-zama.vercel.app/"],
+  [
+    "南足柄市",
+    "minamiashigara",
+    "https://mirai-gikai-minamiashigara.vercel.app/",
+  ],
   ["綾瀬市", "ayase", "https://mirai-gikai-ayase.vercel.app/"],
   ["葉山町", "hayama", "https://hayama-gikai-web.vercel.app/"],
   [

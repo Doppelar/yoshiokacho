@@ -14,6 +14,16 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-15",
+    title: "神奈川県の南足柄市を追加し、平塚市を地方版に更新しました",
+    href: routes.kanagawaMap(),
+  },
+  {
+    date: "2026-12-15",
+    title: "宮城県の南三陸町・利府町を追加しました",
+    href: routes.miyagiMap(),
+  },
+  {
+    date: "2026-12-15",
     title: "神奈川県の大和市・座間市・綾瀬市・秦野市を地方版に更新しました",
     href: routes.kanagawaMap(),
   },
