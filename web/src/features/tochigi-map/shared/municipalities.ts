@@ -104,7 +104,9 @@ export const TOCHIGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 64.618,
     mapY: 45.638,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-sakura-shi-ec7exixtssxhr6/voh3xUKKpGT5zzBf63s8GbKTr53SomD-5SbW10hKCjY",
+    external: true,
   },
   {
     id: "09215",
