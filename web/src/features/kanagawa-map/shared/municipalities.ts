@@ -319,7 +319,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 14.8,
     mapY: 78.4,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-hakone-machi-xhxe6xwzxewixqxbz/CzW657-oaSxmFO3niExqRAMu_p5IVykO0KrHdOYHAuc",
+    // 2026-12-15: 専用サイトができたため差し替え。前の案内先（muse.ai の連載ページ）:
+    // https://muse.ai/s/mirai-gikai-hakone-machi-xhxe6xwzxewixqxbz/CzW657-oaSxmFO3niExqRAMu_p5IVykO0KrHdOYHAuc
+    href: "https://mirai-gikai-hakone.vercel.app/",
     external: true,
   },
   {
@@ -329,7 +331,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 25.2,
     mapY: 89.7,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-manazuru-machi-zi6xwzrxfxz95r/EmVPCsSLIX_qYY_0luK28HXgliQkCguBwCk29akXSvw",
+    // 2026-12-15: 専用サイトができたため差し替え。前の案内先（muse.ai の連載ページ）:
+    // https://muse.ai/s/mirai-gikai-manazuru-machi-zi6xwzrxfxz95r/EmVPCsSLIX_qYY_0luK28HXgliQkCguBwCk29akXSvw
+    href: "https://mirai-gikai-manazuru.vercel.app/",
     external: true,
   },
   {
