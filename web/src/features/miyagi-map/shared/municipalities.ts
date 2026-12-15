@@ -117,7 +117,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 63.6,
     mapY: 47.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-higashimatsushima-shi-ixq75lxeq80xac/Jr6pxribEtAcYOLAOSUoM7dXdVKDFKsL_sT5dqsXGM8",
+    external: true,
   },
   {
     id: "04215",
@@ -135,7 +137,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 45.1,
     mapY: 50.6,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-tomiya-shi-aq75jaxxxoxk1e/8biQ8mONF_fAAV9fgSVaiuA05xiNZjNgYKGe1e7m_mc",
+    external: true,
   },
   {
     id: "04301",

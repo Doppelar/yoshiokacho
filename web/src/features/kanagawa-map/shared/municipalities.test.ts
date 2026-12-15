@@ -26,29 +26,13 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-odawara-shi-lxz78xtxylxg7pxj/Ou9iZoFeRZ-l-j3D023QXdKjqqKxzN0qwjo1vStb6V8",
   ],
   ["逗子市", "zushi", "https://zushi-mirai-gikai.vercel.app/"],
-  [
-    "秦野市",
-    "hadano",
-    "https://muse.ai/s/mirai-gikai-hadano-shi-xuxd6xwgxsxavejs/Bu37K82oRH7KD8vHJWT0mpsdgLHLAKIu07s2Yht6X_g",
-  ],
+  ["秦野市", "hadano", "https://mirai-gikai-hadano.vercel.app/"],
   ["厚木市", "atsugi", "https://mirai-gikai-atsugi.vercel.app/"],
-  [
-    "大和市",
-    "yamato",
-    "https://muse.ai/s/mirai-gikai-yamato-shi-xly6xwioxvgxh1f/DtojTVLBzgN2qpq4XtI_004aIGJjcKDQW9uXPstMbAo",
-  ],
+  ["大和市", "yamato", "https://mirai-gikai-yamato.vercel.app/"],
   ["伊勢原市", "isehara", "https://mirai-gikai-isehara.vercel.app/"],
   ["海老名市", "ebina", "https://mirai-gikai-ebina.vercel.app/"],
-  [
-    "座間市",
-    "zama",
-    "https://muse.ai/s/mirai-gikai-zama-shi-qxg6xwvxlxq1oxhxk/XYlaQU4MVaJBVmya2Mu5_nvmW4Jp9bCJrLV9k92TR-0",
-  ],
-  [
-    "綾瀬市",
-    "ayase",
-    "https://muse.ai/s/mirai-gikai-ayase-shi-hv6xwvxxnm2hxf/Y2aSZFEaF0T04ltbnb8yaYapB7Kcby4TTVLTvYJ4TzI",
-  ],
+  ["座間市", "zama", "https://mirai-gikai-zama.vercel.app/"],
+  ["綾瀬市", "ayase", "https://mirai-gikai-ayase.vercel.app/"],
   ["葉山町", "hayama", "https://hayama-gikai-web.vercel.app/"],
   [
     "箱根町",
@@ -105,6 +89,22 @@ describe("神奈川県の市町村への公開リンク", () => {
     [
       "ebina",
       "https://muse.ai/s/mirai-gikai-ebina-shi-xdv6xwg7jsxtxyd/a9eiyZf4WUDVuFOLqsBBgE1YNvFAEORwLUri4YcP4fg",
+    ],
+    [
+      "yamato",
+      "https://muse.ai/s/mirai-gikai-yamato-shi-xly6xwioxvgxh1f/DtojTVLBzgN2qpq4XtI_004aIGJjcKDQW9uXPstMbAo",
+    ],
+    [
+      "zama",
+      "https://muse.ai/s/mirai-gikai-zama-shi-qxg6xwvxlxq1oxhxk/XYlaQU4MVaJBVmya2Mu5_nvmW4Jp9bCJrLV9k92TR-0",
+    ],
+    [
+      "ayase",
+      "https://muse.ai/s/mirai-gikai-ayase-shi-hv6xwvxxnm2hxf/Y2aSZFEaF0T04ltbnb8yaYapB7Kcby4TTVLTvYJ4TzI",
+    ],
+    [
+      "hadano",
+      "https://muse.ai/s/mirai-gikai-hadano-shi-xuxd6xwgxsxavejs/Bu37K82oRH7KD8vHJWT0mpsdgLHLAKIu07s2Yht6X_g",
     ],
   ])("%sは別の方が作成した版も併記する", (id, href) => {
     expect(
