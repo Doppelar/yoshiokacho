@@ -59,7 +59,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 44.3,
     mapY: 58.4,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-hiratsuka-shi-xad6xwgqx0xexw8xk/sFeNTdJhdkuxm0K6XRoufAMRPLt0shaWwDIv6EFm9T8",
+    // 2026-12-15: 専用サイトができたため差し替え。前の案内先（muse.ai の連載ページ）:
+    // https://muse.ai/s/mirai-gikai-hiratsuka-shi-xad6xwgqx0xexw8xk/sFeNTdJhdkuxm0K6XRoufAMRPLt0shaWwDIv6EFm9T8
+    href: "https://mirai-gikai-hiratsuka.vercel.app/",
     external: true,
   },
   {
@@ -216,7 +218,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "市",
     mapX: 18.8,
     mapY: 65.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-minamiashigara.vercel.app/",
+    external: true,
   },
   {
     id: "ayase",

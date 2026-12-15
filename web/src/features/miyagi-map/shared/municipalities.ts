@@ -237,7 +237,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 50.8,
     mapY: 53.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-rifu-cho-xixu75n5u1hxlxy/nbFRZYIRu2JcDuLN42oXCuK8hihMf9bcMDSGHMmynBs",
+    external: true,
   },
   {
     id: "04421",
@@ -311,6 +313,8 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 81.8,
     mapY: 27.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-minamisanriku-cho-xlf75q9xk8exgxr/FKdaPXmtknYCAcJX7tZVa16tRG_dacqTSvVu5vFsF4g",
+    external: true,
   },
 ];
