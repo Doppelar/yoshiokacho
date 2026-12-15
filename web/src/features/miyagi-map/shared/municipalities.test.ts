@@ -32,9 +32,19 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-tome-shi-oe74xq2xfvixsxk/MU4WKQZyqhpl_G3cBJw19HdgSuxT_iPIh6UMOJI9j5s",
   ],
   [
+    "東松島市",
+    "04214",
+    "https://muse.ai/s/mirai-gikai-higashimatsushima-shi-ixq75lxeq80xac/Jr6pxribEtAcYOLAOSUoM7dXdVKDFKsL_sT5dqsXGM8",
+  ],
+  [
     "大崎市",
     "04215",
     "https://muse.ai/s/mirai-gikai-osaki-shi-xbu713mobhxtx0/NicOKgq9Cfc7zouHxhfyey28wFEHmkcB-DWeHa7DEoU",
+  ],
+  [
+    "富谷市",
+    "04216",
+    "https://muse.ai/s/mirai-gikai-tomiya-shi-aq75jaxxxoxk1e/8biQ8mONF_fAAV9fgSVaiuA05xiNZjNgYKGe1e7m_mc",
   ],
   [
     "川崎町",

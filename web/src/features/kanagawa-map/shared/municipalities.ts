@@ -121,8 +121,14 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 32.3,
     mapY: 50.1,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-hadano-shi-xuxd6xwgxsxavejs/Bu37K82oRH7KD8vHJWT0mpsdgLHLAKIu07s2Yht6X_g",
+    href: "https://mirai-gikai-hadano.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-hadano-shi-xuxd6xwgxsxavejs/Bu37K82oRH7KD8vHJWT0mpsdgLHLAKIu07s2Yht6X_g",
+      },
+    ],
   },
   {
     id: "atsugi",
@@ -147,8 +153,14 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 58.2,
     mapY: 37.7,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-yamato-shi-xly6xwioxvgxh1f/DtojTVLBzgN2qpq4XtI_004aIGJjcKDQW9uXPstMbAo",
+    href: "https://mirai-gikai-yamato.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-yamato-shi-xly6xwioxvgxh1f/DtojTVLBzgN2qpq4XtI_004aIGJjcKDQW9uXPstMbAo",
+      },
+    ],
   },
   {
     id: "isehara",
@@ -189,8 +201,14 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 53.4,
     mapY: 35.3,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-zama-shi-qxg6xwvxlxq1oxhxk/XYlaQU4MVaJBVmya2Mu5_nvmW4Jp9bCJrLV9k92TR-0",
+    href: "https://mirai-gikai-zama.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-zama-shi-qxg6xwvxlxq1oxhxk/XYlaQU4MVaJBVmya2Mu5_nvmW4Jp9bCJrLV9k92TR-0",
+      },
+    ],
   },
   {
     id: "minamiashigara",
@@ -207,8 +225,14 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 55.6,
     mapY: 43.4,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-ayase-shi-hv6xwvxxnm2hxf/Y2aSZFEaF0T04ltbnb8yaYapB7Kcby4TTVLTvYJ4TzI",
+    href: "https://mirai-gikai-ayase.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-ayase-shi-hv6xwvxxnm2hxf/Y2aSZFEaF0T04ltbnb8yaYapB7Kcby4TTVLTvYJ4TzI",
+      },
+    ],
   },
   {
     id: "hayama",
