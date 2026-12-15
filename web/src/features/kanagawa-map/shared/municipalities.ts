@@ -339,7 +339,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 19.7,
     mapY: 89.6,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-yugawara-machi-xng6xwxhnhlxzrp/v8z-Aa3A-RtTYLTTSpoHM6RsPJ3KEEtLKDhkrnynOMk",
+    // 2026-12-15: 専用サイトができたため差し替え。前の案内先（muse.ai の連載ページ）:
+    // https://muse.ai/s/mirai-gikai-yugawara-machi-xng6xwxhnhlxzrp/v8z-Aa3A-RtTYLTTSpoHM6RsPJ3KEEtLKDhkrnynOMk
+    href: "https://mirai-gikai-yugawara.vercel.app/",
     external: true,
   },
   {
@@ -349,7 +351,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 42.2,
     mapY: 28.4,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-aikawa-machi-xlz6xwyxpaxpxoxy1/MPkKP2l7sQ8p51VU0lk8-it_12dpQYtiJ846YVEIamM",
+    // 2026-12-15: 専用サイトができたため差し替え。前の案内先（muse.ai の連載ページ）:
+    // https://muse.ai/s/mirai-gikai-aikawa-machi-xlz6xwyxpaxpxoxy1/MPkKP2l7sQ8p51VU0lk8-it_12dpQYtiJ846YVEIamM
+    href: "https://mirai-gikai-aikawa.vercel.app/",
     external: true,
   },
   {
@@ -359,7 +363,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 35,
     mapY: 35.4,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-kiyokawa-mura-xfxb6xwwbvwxvn5/lraSjaQKsjah00vpwEzJEo8bdy8zmrJ1g6s3qK0PVdI",
+    // 2026-12-15: 専用サイトができたため差し替え。前の案内先（muse.ai の連載ページ）:
+    // https://muse.ai/s/mirai-gikai-kiyokawa-mura-xfxb6xwwbvwxvn5/lraSjaQKsjah00vpwEzJEo8bdy8zmrJ1g6s3qK0PVdI
+    href: "https://mirai-gikai-kiyokawa.vercel.app/",
     external: true,
   },
 ];
