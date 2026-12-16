@@ -1,13 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { TAKASAKI_SESSIONS } from "../sessions";
 import { findTakasakiItem, findTakasakiSession } from "./sessions";
-import { formatResult, tallyRollCall } from "./votes";
+import {
+  formatResult,
+  isUnanimityConfirmed,
+  tallyRollCall,
+  tallySessionResults,
+} from "./votes";
 
 describe("高崎市の令和2年からの会期", () => {
-  it("公式一覧の全35会期と会期中の第6回定例会を公開し、詳細IDの衝突を防ぐ", () => {
+  it("公式一覧の令和2年から令和8年第6回定例会までの全36会期を公開し、詳細IDの衝突を防ぐ", () => {
     expect(TAKASAKI_SESSIONS).toHaveLength(36);
     expect(TAKASAKI_SESSIONS.map((s) => s.items.length)).toEqual([
-      0, 31, 46, 7, 49, 4, 52, 36, 22, 5, 64, 40, 31, 24, 6, 75, 43, 28, 44, 9,
+      22, 31, 46, 7, 49, 4, 52, 36, 22, 5, 64, 40, 31, 24, 6, 75, 43, 28, 44, 9,
       60, 35, 32, 17, 14, 50, 28, 23, 36, 9, 72, 50, 28, 52, 10, 53,
     ]);
     const ids = TAKASAKI_SESSIONS.flatMap((s) => s.items.map((i) => i.id));
@@ -42,5 +47,27 @@ describe("高崎市の令和2年からの会期", () => {
     expect(formatResult(absentResult.session, absentResult.item)).toBe(
       "資料に結果の記載なし"
     );
+  });
+  it("令和8年第6回定例会は公式の審議結果一覧の22件を持ち、全会一致と推測しない", () => {
+    const session = findTakasakiSession("r8-6");
+    expect(session.voteDetails).toBe("unconfirmed");
+    const results = session.items.map((i) => i.result);
+    expect(results.filter((r) => r === "原案可決")).toHaveLength(20);
+    expect(results.filter((r) => r === "同意")).toHaveLength(1);
+    expect(results.filter((r) => r === null)).toHaveLength(1);
+    expect(session.items.every((i) => i.rollCall === undefined)).toBe(true);
+    expect(isUnanimityConfirmed(session)).toBe(false);
+    const tally = tallySessionResults(session.items);
+    expect(tally).toMatchObject({
+      total: 22,
+      passed: 21,
+      rejected: 0,
+      reports: 1,
+      undecided: 0,
+    });
+    const item = findTakasakiItem("r8-6-gian-123")!;
+    expect(item.item.title).toBe("高崎市名誉市民の選定同意について");
+    expect(formatResult(item.session, item.item)).toBe("同意");
+    expect(tallyRollCall(item.session, item.item)).toBeNull();
   });
 });
