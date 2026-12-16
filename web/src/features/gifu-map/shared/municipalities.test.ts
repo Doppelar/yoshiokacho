@@ -35,8 +35,14 @@ describe("岐阜県の市町村への公開リンク", () => {
       GIFU_MUNICIPALITIES.find((item) => item.id === "21203")
     ).toMatchObject({
       status: "live",
-      href: "https://muse.ai/s/mirai-gikai-takayama-shi-xrn78axxxgeexpxn/xculebk0PVucNcjWrsY8cc7iVwrmicahjj8QuvoSGhI",
+      href: "https://mirai-gikai-takayama.vercel.app/",
       external: true,
+      additionalSites: [
+        {
+          label: "別サイト",
+          href: "https://muse.ai/s/mirai-gikai-takayama-shi-xrn78axxxgeexpxn/xculebk0PVucNcjWrsY8cc7iVwrmicahjj8QuvoSGhI",
+        },
+      ],
     });
   });
 
