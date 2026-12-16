@@ -10,6 +10,11 @@ const LIVE_SITES = [
   ],
   ["郡山市", "07203", "https://mirai-gikai-koriyama.vercel.app/"],
   [
+    "喜多方市",
+    "07208",
+    "https://muse.ai/s/mierumirai-kitakata-oo6y4xq9gp3xy/1I2A2S5j9gqoVJxy-q8znCpGAc3YG0FT8tRHHHPIX58",
+  ],
+  [
     "桑折町",
     "07301",
     "https://muse.ai/s/mirai-gikai-koori-machi-if6xyxuxibxo7xvxs/WlBIVRH1KUfZ1YpC-6L63xQGia5DhLjybAStvEhc328",
