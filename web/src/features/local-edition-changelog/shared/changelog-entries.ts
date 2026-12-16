@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-16",
+    title: "福島県喜多方市を追加しました",
+    href: routes.fukushimaMap(),
+  },
+  {
+    date: "2026-12-16",
     title:
       "岐阜県高山市のリンクを新しいサイトに差し替え、MUSE版を別サイトとして併記しました",
     href: routes.gifuMap(),

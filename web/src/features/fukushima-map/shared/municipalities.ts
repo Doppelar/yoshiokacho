@@ -60,7 +60,9 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 37.829,
     mapY: 30.752,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mierumirai-kitakata-oo6y4xq9gp3xy/1I2A2S5j9gqoVJxy-q8znCpGAc3YG0FT8tRHHHPIX58",
+    external: true,
   },
   {
     id: "07209",
