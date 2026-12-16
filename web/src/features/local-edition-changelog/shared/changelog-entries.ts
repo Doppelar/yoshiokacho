@@ -13,6 +13,12 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-16",
+    title:
+      "高崎市の12月定例会（第6回）の議決結果22件（原案可決20件・同意1件・報告1件）を追加しました",
+    href: routes.takasakiHome("r8-6"),
+  },
+  {
     date: "2026-12-15",
     title: "神奈川県の真鶴町・箱根町を地方版に更新しました",
     href: routes.kanagawaMap(),
