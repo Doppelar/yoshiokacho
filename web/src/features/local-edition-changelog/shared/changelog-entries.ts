@@ -15,6 +15,12 @@ export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-16",
     title:
+      "岐阜県高山市のリンクを新しいサイトに差し替え、MUSE版を別サイトとして併記しました",
+    href: routes.gifuMap(),
+  },
+  {
+    date: "2026-12-16",
+    title:
       "高崎市の12月定例会（第6回）の議決結果22件（原案可決20件・同意1件・報告1件）を追加しました",
     href: routes.takasakiHome("r8-6"),
   },

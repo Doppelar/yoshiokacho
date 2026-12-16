@@ -26,8 +26,14 @@ export const GIFU_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 71.7,
     mapY: 26.5,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-takayama-shi-xrn78axxxgeexpxn/xculebk0PVucNcjWrsY8cc7iVwrmicahjj8QuvoSGhI",
+    href: "https://mirai-gikai-takayama.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-takayama-shi-xrn78axxxgeexpxn/xculebk0PVucNcjWrsY8cc7iVwrmicahjj8QuvoSGhI",
+      },
+    ],
   },
   {
     id: "21204",
