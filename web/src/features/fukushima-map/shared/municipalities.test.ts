@@ -3,12 +3,14 @@ import { FUKUSHIMA_MUNICIPALITIES } from "./municipalities";
 
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
+  ["福島市", "07201", "https://mirai-gikai-fukushima.vercel.app/"],
   [
     "会津若松市",
     "07202",
     "https://muse.ai/s/mirai-gikai-aizuwakamatsu-shi-yxb6lxq8xelxygxm/WYg5gDVoP7Xxy08NL-Iz8qUIImSzP_uq3ppDnLmsW3o",
   ],
   ["郡山市", "07203", "https://mirai-gikai-koriyama.vercel.app/"],
+  ["いわき市", "07204", "https://mirai-gikai-iwaki.vercel.app/"],
   [
     "喜多方市",
     "07208",

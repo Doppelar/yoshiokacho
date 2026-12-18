@@ -9,14 +9,24 @@ import { YAMAGATA_MUNICIPALITIES } from "./municipalities";
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
   ["山形市", "06201", "https://mirai-gikai-yamagata.vercel.app/"],
-  [
-    "米沢市",
-    "06202",
-    "https://muse.ai/s/mirai-gikai-yonezawa-shi-wxj74xqpvhtx0xq/9aN6KcS9OfME0aMSJ81_nNWcYTFf90SB1BeMKl9J9Ss",
-  ],
+  ["米沢市", "06202", "https://mirai-gikai-yonezawa.vercel.app/"],
+  ["鶴岡市", "06203", "https://mirai-gikai-tsuruoka.vercel.app/"],
 ] as const;
 
 describe("山形県の市町村への公開リンク", () => {
+  it("米沢市は新しいサイトを開き、MUSE版を別サイトとして併記する", () => {
+    expect(
+      YAMAGATA_MUNICIPALITIES.find((item) => item.id === "06202")
+    ).toMatchObject({
+      href: "https://mirai-gikai-yonezawa.vercel.app/",
+      additionalSites: [
+        {
+          label: "別サイト",
+          href: "https://muse.ai/s/mirai-gikai-yonezawa-shi-wxj74xqpvhtx0xq/9aN6KcS9OfME0aMSJ81_nNWcYTFf90SB1BeMKl9J9Ss",
+        },
+      ],
+    });
+  });
   it("全国地図の山形県は外部サイトではなく県内地図を開く", () => {
     const yamagata = PREFECTURES.find(
       (prefecture) => prefecture.id === "yamagata"

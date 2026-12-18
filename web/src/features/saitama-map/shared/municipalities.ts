@@ -150,8 +150,14 @@ export const SAITAMA_MUNICIPALITIES: readonly SaitamaMunicipality[] = [
     mapX: 89.2,
     mapY: 80.3,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-soka-shi-xixe6xttm46xlxz4/sJjp4w5dDQ5thltMJ1dcTsKxEgS-XjCJSSBNOK692Ys",
+    href: "https://mirai-gikai-saitama.github.io/soka/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-soka-shi-xixe6xttm46xlxz4/sJjp4w5dDQ5thltMJ1dcTsKxEgS-XjCJSSBNOK692Ys",
+      },
+    ],
   },
   {
     id: "koshigaya",

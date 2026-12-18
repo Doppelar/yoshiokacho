@@ -8,7 +8,9 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 63.155,
     mapY: 29.269,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-fukushima.vercel.app/",
+    external: true,
   },
   {
     id: "07202",
@@ -36,7 +38,9 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 82.499,
     mapY: 65.993,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-iwaki.vercel.app/",
+    external: true,
   },
   {
     id: "07205",

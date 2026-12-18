@@ -9,15 +9,24 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-kumagaya-shi-xrxu6xgmxgjewxjh/GBiQ1gPUvXY6aM9bNZ85JfI_nP3Oc4NnK7e8Qrp8h5M",
   ],
   ["所沢市", "tokorozawa", "https://mirai-gikai-tokorozawa.vercel.app/"],
-  [
-    "草加市",
-    "soka",
-    "https://muse.ai/s/mirai-gikai-soka-shi-xixe6xttm46xlxz4/sJjp4w5dDQ5thltMJ1dcTsKxEgS-XjCJSSBNOK692Ys",
-  ],
+  ["草加市", "soka", "https://mirai-gikai-saitama.github.io/soka/"],
   ["八潮市", "yashio", "https://mirai-gikai-yashio-city.vercel.app/"],
 ] as const;
 
 describe("埼玉県の市町村への公開リンク", () => {
+  it("草加市は新しいサイトを開き、MUSE版を別サイトとして併記する", () => {
+    expect(
+      SAITAMA_MUNICIPALITIES.find((item) => item.id === "soka")
+    ).toMatchObject({
+      href: "https://mirai-gikai-saitama.github.io/soka/",
+      additionalSites: [
+        {
+          label: "別サイト",
+          href: "https://muse.ai/s/mirai-gikai-soka-shi-xixe6xttm46xlxz4/sJjp4w5dDQ5thltMJ1dcTsKxEgS-XjCJSSBNOK692Ys",
+        },
+      ],
+    });
+  });
   it.each(LIVE_SITES)("%sを指定されたサイトへ案内する", (name, id, href) => {
     expect(SAITAMA_MUNICIPALITIES.find((item) => item.id === id)).toMatchObject(
       { name, status: "live", href, external: true }
