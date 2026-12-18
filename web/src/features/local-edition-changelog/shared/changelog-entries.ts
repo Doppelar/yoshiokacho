@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-18",
+    title: "兵庫県姫路市を追加しました",
+    href: routes.hyogoMap(),
+  },
+  {
+    date: "2026-12-18",
     title: "福島県福島市・いわき市、山形県鶴岡市を追加しました",
     href: routes.fukushimaMap(),
   },

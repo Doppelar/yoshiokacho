@@ -8,6 +8,7 @@ import { HYOGO_MUNICIPALITIES } from "./municipalities";
 
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
+  ["姫路市", "28201", "https://mirai-gikai-himeji.vercel.app/"],
   ["加古川市", "28210", "https://mirai-gikai-kakogawa.vercel.app/"],
   ["宝塚市", "28214", "https://mirai-gikai-takarazuka.vercel.app/"],
 ] as const;
