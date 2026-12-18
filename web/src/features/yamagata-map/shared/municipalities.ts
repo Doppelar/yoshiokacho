@@ -19,8 +19,14 @@ export const YAMAGATA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 52.6,
     mapY: 89.7,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-yonezawa-shi-wxj74xqpvhtx0xq/9aN6KcS9OfME0aMSJ81_nNWcYTFf90SB1BeMKl9J9Ss",
+    href: "https://mirai-gikai-yonezawa.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-yonezawa-shi-wxj74xqpvhtx0xq/9aN6KcS9OfME0aMSJ81_nNWcYTFf90SB1BeMKl9J9Ss",
+      },
+    ],
   },
   {
     id: "06203",
@@ -28,7 +34,9 @@ export const YAMAGATA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 28,
     mapY: 43,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-tsuruoka.vercel.app/",
+    external: true,
   },
   {
     id: "06204",

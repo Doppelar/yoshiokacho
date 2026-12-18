@@ -13,6 +13,17 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-18",
+    title: "福島県福島市・いわき市、山形県鶴岡市を追加しました",
+    href: routes.fukushimaMap(),
+  },
+  {
+    date: "2026-12-18",
+    title:
+      "埼玉県草加市と山形県米沢市のリンクを新しいサイトに差し替え、MUSE版を別サイトとして併記しました",
+    href: routes.saitamaMap(),
+  },
+  {
     date: "2026-12-16",
     title: "福島県喜多方市を追加しました",
     href: routes.fukushimaMap(),
