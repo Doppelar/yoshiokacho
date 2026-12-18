@@ -16,7 +16,9 @@ export const HYOGO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 35.8,
     mapY: 50.2,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-himeji.vercel.app/",
+    external: true,
   },
   {
     id: "28202",
