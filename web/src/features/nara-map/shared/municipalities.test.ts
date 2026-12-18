@@ -3,11 +3,7 @@ import { NARA_MUNICIPALITIES } from "./municipalities";
 
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
-  [
-    "奈良市",
-    "nara",
-    "https://muse.ai/s/mirai-gikai-nara-shi-xpxk7axsxkxkxgxbxzr/r96HIZXIrW475u6rFMPga2wYJlGUlxNSVY0Z7jbSU4g",
-  ],
+  ["奈良市", "nara", "https://mirai-gikai-nara.vercel.app/"],
   [
     "大和高田市",
     "yamatotakada",
@@ -43,11 +39,7 @@ const LIVE_SITES = [
     "gose",
     "https://muse.ai/s/mirai-gikai-gose-shi-xnxo7bjxw7qwxeb/kH-40kt1TjzqJo1yAKh14W8TDjH1trvMBhTl2LrA5TU",
   ],
-  [
-    "生駒市",
-    "ikoma",
-    "https://muse.ai/s/mirai-gikai-ikoma-shi-pxq7axsk6xwxjexp/xI30iSEIh0VTKMsA3iG6IMydA_vXiqgx-IL8r7k_nUY",
-  ],
+  ["生駒市", "ikoma", "https://mirai-gikai-ikoma.vercel.app/"],
   [
     "香芝市",
     "kashiba",
@@ -201,6 +193,34 @@ const LIVE_SITES = [
 ] as const;
 
 describe("奈良県の市町村への公開リンク", () => {
+  it("生駒市は新しいサイトを開き、MUSE版を別サイトとして併記する", () => {
+    expect(
+      NARA_MUNICIPALITIES.find((item) => item.id === "ikoma")
+    ).toMatchObject({
+      href: "https://mirai-gikai-ikoma.vercel.app/",
+      additionalSites: [
+        {
+          label: "別サイト",
+          href: "https://muse.ai/s/mirai-gikai-ikoma-shi-pxq7axsk6xwxjexp/xI30iSEIh0VTKMsA3iG6IMydA_vXiqgx-IL8r7k_nUY",
+        },
+      ],
+    });
+  });
+
+  it("奈良市は新しいサイトを開き、MUSE版を別サイトとして併記する", () => {
+    expect(
+      NARA_MUNICIPALITIES.find((item) => item.id === "nara")
+    ).toMatchObject({
+      href: "https://mirai-gikai-nara.vercel.app/",
+      additionalSites: [
+        {
+          label: "別サイト",
+          href: "https://muse.ai/s/mirai-gikai-nara-shi-xpxk7axsxkxkxgxbxzr/r96HIZXIrW475u6rFMPga2wYJlGUlxNSVY0Z7jbSU4g",
+        },
+      ],
+    });
+  });
+
   it.each(LIVE_SITES)("%sを指定されたサイトへ案内する", (name, id, href) => {
     expect(NARA_MUNICIPALITIES.find((item) => item.id === id)).toMatchObject({
       name,
