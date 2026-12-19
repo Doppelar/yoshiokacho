@@ -14,6 +14,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-nagaokakyou-shi-qo6xqwxdwixb7m/_x_CP2LKOq4hyPCvSSKkjvqN_TFkeprlv1Urq0U37Bc",
   ],
   ["八幡市", "26210", "https://hiromi-ohno.net/mierumirai/"],
+  [
+    "南丹市",
+    "26213",
+    "https://muse.ai/s/mirai-gikai-nantan-shi-xit6xebxtxexrax0xy/TWMvbVfsMm9KBEgYWzxoGy6ZWGZzSNvOR7S7004aauY",
+  ],
 ] as const;
 
 describe("京都府の市町村への公開リンク", () => {

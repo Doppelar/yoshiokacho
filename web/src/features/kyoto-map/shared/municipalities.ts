@@ -118,7 +118,9 @@ export const KYOTO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 58.2,
     mapY: 51.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-nantan-shi-xit6xebxtxexrax0xy/TWMvbVfsMm9KBEgYWzxoGy6ZWGZzSNvOR7S7004aauY",
+    external: true,
   },
   {
     id: "26214",
