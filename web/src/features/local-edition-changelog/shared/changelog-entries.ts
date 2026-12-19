@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-19",
+    title: "京都府南丹市を追加しました",
+    href: routes.kyotoMap(),
+  },
+  {
+    date: "2026-12-19",
     title:
       "奈良県奈良市・生駒市のリンクを新しいサイトに差し替え、MUSE版を別サイトとして併記しました",
     href: routes.naraMap(),
