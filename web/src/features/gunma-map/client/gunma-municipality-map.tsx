@@ -3,7 +3,7 @@
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   LocalEditionAreaLegend,
@@ -125,15 +125,25 @@ function MunicipalityGroup({
       </h3>
       <div className="flex flex-wrap gap-2">
         {items.map((item) => (
-          <MapChoiceChip
-            key={item.id}
-            name={item.name}
-            selected={selectedId === item.id}
-            href={item.href}
-            external={item.external}
-            provisional={isProvisionalEdition("10", item.href)}
-            onSelect={() => onSelect(item.id)}
-          />
+          <Fragment key={item.id}>
+            <MapChoiceChip
+              name={item.name}
+              selected={selectedId === item.id}
+              href={item.href}
+              external={item.external}
+              provisional={isProvisionalEdition("10", item.href)}
+              onSelect={() => onSelect(item.id)}
+            />
+            {item.museHref && (
+              <MapChoiceChip
+                name={`${item.name}（MUSE版）`}
+                selected={false}
+                href={item.museHref}
+                external
+                onSelect={() => onSelect(item.id)}
+              />
+            )}
+          </Fragment>
         ))}
       </div>
     </div>

@@ -23,7 +23,19 @@ describe("GunmaMunicipalityMap", () => {
     expect(museLink.getAttribute("rel")).toBe("noopener noreferrer");
   });
 
-  it("MUSE 版の併記は選択中の市町村の分だけ出す", () => {
+  it("MUSE 版を持つ市町村は、一覧にも MUSE 版を別に並べる（選択しなくても開ける）", () => {
+    render(<GunmaMunicipalityMap />);
+    const oizumi = screen.getByRole("link", { name: /^大泉町（MUSE版）/ });
+    expect(oizumi.getAttribute("href")).toBe(
+      "https://muse.ai/s/mirai-gikai-oizumi-machi-sr6xgkxrgvnue/5nLAxgMwM_5JJhioxST4zhyP_KOIT_nsSRRcmIkRLBg"
+    );
+    expect(oizumi.getAttribute("target")).toBe("_blank");
+    expect(
+      screen.getAllByRole("link", { name: /^(高崎市|吉岡町|大泉町)（MUSE版）/ })
+    ).toHaveLength(3);
+  });
+
+  it("選択中カードの MUSE 版の併記は選択中の市町村の分だけ出す", () => {
     render(<GunmaMunicipalityMap />);
     expect(
       screen.getAllByRole("link", { name: /（MUSE版）を見る/ })
