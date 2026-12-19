@@ -106,8 +106,14 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapY: 27.2,
     status: "live",
     // 以前の版: https://muse.ai/s/mirai-gikai-tome-shi-xvs6xwxi19xzxgaf/lkmJlUjco8NBQ2Cu_ZSmY5W1_mFptHEg8oNVdqircR8
-    href: "https://muse.ai/s/mirai-gikai-tome-shi-oe74xq2xfvixsxk/MU4WKQZyqhpl_G3cBJw19HdgSuxT_iPIh6UMOJI9j5s",
+    href: "https://mirai-gikai-tome.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-tome-shi-oe74xq2xfvixsxk/MU4WKQZyqhpl_G3cBJw19HdgSuxT_iPIh6UMOJI9j5s",
+      },
+    ],
   },
   {
     id: "04213",

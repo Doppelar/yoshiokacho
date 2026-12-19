@@ -22,11 +22,7 @@ const LIVE_SITES = [
   ],
   ["名取市", "04207", "https://mirai-gikai-natori.vercel.app/"],
   ["多賀城市", "04209", "https://mirai-gikai-tagajo.vercel.app/"],
-  [
-    "登米市",
-    "04212",
-    "https://muse.ai/s/mirai-gikai-tome-shi-oe74xq2xfvixsxk/MU4WKQZyqhpl_G3cBJw19HdgSuxT_iPIh6UMOJI9j5s",
-  ],
+  ["登米市", "04212", "https://mirai-gikai-tome.vercel.app/"],
   [
     "東松島市",
     "04214",
@@ -65,6 +61,20 @@ const LIVE_SITES = [
 ] as const;
 
 describe("宮城県の市町村への公開リンク", () => {
+  it("登米市は新しいサイトを開き、MUSE版を別サイトとして併記する", () => {
+    expect(
+      MIYAGI_MUNICIPALITIES.find((item) => item.id === "04212")
+    ).toMatchObject({
+      href: "https://mirai-gikai-tome.vercel.app/",
+      additionalSites: [
+        {
+          label: "別サイト",
+          href: "https://muse.ai/s/mirai-gikai-tome-shi-oe74xq2xfvixsxk/MU4WKQZyqhpl_G3cBJw19HdgSuxT_iPIh6UMOJI9j5s",
+        },
+      ],
+    });
+  });
+
   it("石巻市は新しいサイトを開き、MUSE版を別サイトとして併記する", () => {
     expect(
       MIYAGI_MUNICIPALITIES.find((item) => item.id === "04202")
