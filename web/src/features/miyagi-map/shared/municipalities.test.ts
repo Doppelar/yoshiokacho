@@ -4,11 +4,7 @@ import { MIYAGI_MUNICIPALITIES } from "./municipalities";
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
   ["仙台市", "04100", "https://mirai-gikai-sendai.vercel.app/"],
-  [
-    "石巻市",
-    "04202",
-    "https://muse.ai/s/mirai-gikai-ishinomaki-shi-hxd70xnm52xgxlh/ne7BJZrnOYL2iVQVk29V1KqGQpT4Ndmgs7eFD4WKMUc",
-  ],
+  ["石巻市", "04202", "https://mirai-gikai-ishinomaki.vercel.app/"],
   [
     "塩竈市",
     "04203",
@@ -69,6 +65,20 @@ const LIVE_SITES = [
 ] as const;
 
 describe("宮城県の市町村への公開リンク", () => {
+  it("石巻市は新しいサイトを開き、MUSE版を別サイトとして併記する", () => {
+    expect(
+      MIYAGI_MUNICIPALITIES.find((item) => item.id === "04202")
+    ).toMatchObject({
+      href: "https://mirai-gikai-ishinomaki.vercel.app/",
+      additionalSites: [
+        {
+          label: "別サイト",
+          href: "https://muse.ai/s/mirai-gikai-ishinomaki-shi-hxd70xnm52xgxlh/ne7BJZrnOYL2iVQVk29V1KqGQpT4Ndmgs7eFD4WKMUc",
+        },
+      ],
+    });
+  });
+
   it.each(LIVE_SITES)("%sを指定されたサイトへ案内する", (name, id, href) => {
     expect(MIYAGI_MUNICIPALITIES.find((item) => item.id === id)).toMatchObject({
       name,
