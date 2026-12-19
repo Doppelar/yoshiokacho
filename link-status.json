@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "latest": {
+    "checkedAt": "2026-12-19T00:09:49.284Z",
+    "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/50415736563",
+    "checked": 567,
+    "broken": [],
+    "skipped": [
+      {
+        "name": "石垣市",
+        "reason": "Vercel のログインが必要（非公開になっている）",
+        "url": "https://ishigaki-gikai-app-web-coral.vercel.app/",
+        "prefectureId": "okinawa"
+      }
+    ]
+  },
+  "history": [
+    {
+      "checkedAt": "2026-12-19T00:09:49.284Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/50415736563",
+      "checked": 567,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-18T00:17:01.099Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/50190673769",
+      "checked": 559,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-17T01:44:40.350Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/49953037598",
+      "checked": 559,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-16T09:28:43.153Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/49763979346",
+      "checked": 558,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-15T15:21:14.552Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/49574228105",
+      "checked": 557,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-14T09:45:50.102Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/49257452338",
+      "checked": 546,
+      "broken": 0,
+      "skipped": 1
+    }
+  ]
+}
