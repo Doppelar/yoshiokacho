@@ -44,11 +44,7 @@ const LIVE_SITES = [
     "04406",
     "https://muse.ai/s/mirai-gikai-rifu-cho-xixu75n5u1hxlxy/nbFRZYIRu2JcDuLN42oXCuK8hihMf9bcMDSGHMmynBs",
   ],
-  [
-    "女川町",
-    "04581",
-    "https://muse.ai/s/mirai-gikai-onagawacho-xwxv73xs13xs8xpxo/prZMwBh7imkCr0YKowM05CDKa-M6z8GwkvlY6jtueEw",
-  ],
+  ["女川町", "04581", "https://mirai-gikai-onagawa.vercel.app/"],
   [
     "南三陸町",
     "04606",
@@ -57,6 +53,20 @@ const LIVE_SITES = [
 ] as const;
 
 describe("宮城県の市町村への公開リンク", () => {
+  it("女川町は新しいサイトを開き、MUSE版を別サイトとして併記する", () => {
+    expect(
+      MIYAGI_MUNICIPALITIES.find((item) => item.id === "04581")
+    ).toMatchObject({
+      href: "https://mirai-gikai-onagawa.vercel.app/",
+      additionalSites: [
+        {
+          label: "別サイト",
+          href: "https://muse.ai/s/mirai-gikai-onagawacho-xwxv73xs13xs8xpxo/prZMwBh7imkCr0YKowM05CDKa-M6z8GwkvlY6jtueEw",
+        },
+      ],
+    });
+  });
+
   it("東松島市は新しいサイトを開き、MUSE版を別サイトとして併記する", () => {
     expect(
       MIYAGI_MUNICIPALITIES.find((item) => item.id === "04214")
