@@ -24,9 +24,24 @@ describe("群馬県の市町村データ", () => {
     );
   });
 
+  it("大泉町は新しいサイトを本体にして MUSE 版を併記する", () => {
+    const oizumi = GUNMA_MUNICIPALITIES.find((item) => item.id === "oizumi");
+    expect(oizumi?.href).toBe(
+      "https://mirai-gikai-oizumi-tamuchi76.vercel.app/"
+    );
+    expect(oizumi?.external).toBe(true);
+    expect(oizumi?.museHref).toBe(
+      "https://muse.ai/s/mirai-gikai-oizumi-machi-sr6xgkxrgvnue/5nLAxgMwM_5JJhioxST4zhyP_KOIT_nsSRRcmIkRLBg"
+    );
+  });
+
   it("museHref は MUSE のページだけを指す", () => {
     const withMuseHref = GUNMA_MUNICIPALITIES.filter((item) => item.museHref);
-    expect(withMuseHref.map((item) => item.name)).toEqual(["高崎市", "吉岡町"]);
+    expect(withMuseHref.map((item) => item.name)).toEqual([
+      "高崎市",
+      "吉岡町",
+      "大泉町",
+    ]);
     for (const item of withMuseHref) {
       expect(isMuseUrl(item.museHref)).toBe(true);
     }
