@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-19",
+    title:
+      "埼玉県熊谷市のリンクを新しいサイトに差し替え、MUSE版を別サイトとして併記しました",
+    href: routes.saitamaMap(),
+  },
+  {
+    date: "2026-12-19",
     title: "群馬県大泉町のリンクを新しいサイトに差し替え、MUSE版を併記しました",
     href: routes.gunmaMap(),
   },

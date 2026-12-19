@@ -26,8 +26,14 @@ export const SAITAMA_MUNICIPALITIES: readonly SaitamaMunicipality[] = [
     mapX: 55.3,
     mapY: 26,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-kumagaya-shi-xrxu6xgmxgjewxjh/GBiQ1gPUvXY6aM9bNZ85JfI_nP3Oc4NnK7e8Qrp8h5M",
+    href: "https://mirai-gikai-kumagaya-tamuchi76.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-kumagaya-shi-xrxu6xgmxgjewxjh/GBiQ1gPUvXY6aM9bNZ85JfI_nP3Oc4NnK7e8Qrp8h5M",
+      },
+    ],
   },
   {
     id: "kawaguchi",
