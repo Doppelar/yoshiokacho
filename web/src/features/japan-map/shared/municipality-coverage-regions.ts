@@ -14,6 +14,7 @@ import { IBARAKI_MUNICIPALITIES } from "@/features/ibaraki-map/shared/municipali
 import { ISHIKAWA_MUNICIPALITIES } from "@/features/ishikawa-map/shared/municipalities";
 import { IWATE_MUNICIPALITIES } from "@/features/iwate-map/shared/municipalities";
 import { KANAGAWA_MUNICIPALITIES } from "@/features/kanagawa-map/shared/municipalities";
+import { KOCHI_MUNICIPALITIES } from "@/features/kochi-map/shared/municipalities";
 import { KUMAMOTO_MUNICIPALITIES } from "@/features/kumamoto-map/shared/municipalities";
 import { KYOTO_MUNICIPALITIES } from "@/features/kyoto-map/shared/municipalities";
 import { MIE_MUNICIPALITIES } from "@/features/mie-map/shared/municipalities";
@@ -42,6 +43,7 @@ import type { CoverageRegion } from "./utils/calculate-municipality-coverage";
 /** 市町村と東京23区が対象。都道府県議会や政令指定都市の行政区は含めない。 */
 export const MUNICIPALITY_COVERAGE_REGIONS: readonly CoverageRegion[] = [
   { prefectureId: "ehime", municipalities: EHIME_MUNICIPALITIES },
+  { prefectureId: "kochi", municipalities: KOCHI_MUNICIPALITIES },
   { prefectureId: "osaka", municipalities: OSAKA_MUNICIPALITIES },
   { prefectureId: "mie", municipalities: MIE_MUNICIPALITIES },
   { prefectureId: "saga", municipalities: SAGA_MUNICIPALITIES },

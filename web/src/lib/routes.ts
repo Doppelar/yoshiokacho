@@ -20,6 +20,7 @@ export const routes = {
   iryoForum: () => "/japan/iryo" as const,
   aomoriMap: () => "/aomori" as const,
   ehimeMap: () => "/ehime" as const,
+  kochiMap: () => "/kochi" as const,
   osakaMap: () => "/osaka" as const,
   mieMap: () => "/mie" as const,
   sagaMap: () => "/saga" as const,
