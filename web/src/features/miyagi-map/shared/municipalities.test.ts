@@ -23,11 +23,7 @@ const LIVE_SITES = [
   ["名取市", "04207", "https://mirai-gikai-natori.vercel.app/"],
   ["多賀城市", "04209", "https://mirai-gikai-tagajo.vercel.app/"],
   ["登米市", "04212", "https://mirai-gikai-tome.vercel.app/"],
-  [
-    "東松島市",
-    "04214",
-    "https://muse.ai/s/mirai-gikai-higashimatsushima-shi-ixq75lxeq80xac/Jr6pxribEtAcYOLAOSUoM7dXdVKDFKsL_sT5dqsXGM8",
-  ],
+  ["東松島市", "04214", "https://mirai-gikai-higashimatsushima.vercel.app/"],
   [
     "大崎市",
     "04215",
@@ -61,6 +57,20 @@ const LIVE_SITES = [
 ] as const;
 
 describe("宮城県の市町村への公開リンク", () => {
+  it("東松島市は新しいサイトを開き、MUSE版を別サイトとして併記する", () => {
+    expect(
+      MIYAGI_MUNICIPALITIES.find((item) => item.id === "04214")
+    ).toMatchObject({
+      href: "https://mirai-gikai-higashimatsushima.vercel.app/",
+      additionalSites: [
+        {
+          label: "別サイト",
+          href: "https://muse.ai/s/mirai-gikai-higashimatsushima-shi-ixq75lxeq80xac/Jr6pxribEtAcYOLAOSUoM7dXdVKDFKsL_sT5dqsXGM8",
+        },
+      ],
+    });
+  });
+
   it("登米市は新しいサイトを開き、MUSE版を別サイトとして併記する", () => {
     expect(
       MIYAGI_MUNICIPALITIES.find((item) => item.id === "04212")
