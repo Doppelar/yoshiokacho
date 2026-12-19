@@ -7,6 +7,7 @@ export const PREFECTURE_MUNICIPALITY_TOTALS: Readonly<Record<string, number>> =
     aomori: 40,
     chiba: 54,
     ehime: 20,
+    kochi: 34,
     fukui: 17,
     hyogo: 41,
     ibaraki: 44,

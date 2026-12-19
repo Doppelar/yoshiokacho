@@ -9,6 +9,7 @@ import { HYOGO_MUNICIPALITIES } from "@/features/hyogo-map/shared/municipalities
 import { IBARAKI_MUNICIPALITIES } from "@/features/ibaraki-map/shared/municipalities";
 import { IWATE_MUNICIPALITIES } from "@/features/iwate-map/shared/municipalities";
 import { KANAGAWA_MUNICIPALITIES } from "@/features/kanagawa-map/shared/municipalities";
+import { KOCHI_MUNICIPALITIES } from "@/features/kochi-map/shared/municipalities";
 import { KUMAMOTO_MUNICIPALITIES } from "@/features/kumamoto-map/shared/municipalities";
 import { KYOTO_MUNICIPALITIES } from "@/features/kyoto-map/shared/municipalities";
 import { MIYAGI_MUNICIPALITIES } from "@/features/miyagi-map/shared/municipalities";
@@ -28,6 +29,7 @@ import { YAMANASHI_MUNICIPALITIES } from "@/features/yamanashi-map/shared/munici
 describe("県別市町村地図データ", () => {
   for (const [name, data, expectedCount] of [
     ["青森県", AOMORI_MUNICIPALITIES, 40],
+    ["高知県", KOCHI_MUNICIPALITIES, 34],
     ["山口県", YAMAGUCHI_MUNICIPALITIES, 19],
     ["鳥取県", TOTTORI_MUNICIPALITIES, 19],
     ["島根県", SHIMANE_MUNICIPALITIES, 19],

@@ -448,7 +448,8 @@ export const PREFECTURES: readonly Prefecture[] = [
     lat: 33.56,
     mapX: 27.9,
     mapY: 79,
-    status: "upcoming",
+    status: "live",
+    href: routes.kochiMap(),
   },
   {
     id: "fukuoka",

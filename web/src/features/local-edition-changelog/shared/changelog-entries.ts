@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-19",
+    title: "高知県の市町村地図を新設し、高知市を追加しました",
+    href: routes.kochiMap(),
+  },
+  {
+    date: "2026-12-19",
     title:
       "宮城県石巻市のリンクを新しいサイトに差し替え、MUSE版を別サイトとして併記しました",
     href: routes.miyagiMap(),
