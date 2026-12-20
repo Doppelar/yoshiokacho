@@ -147,7 +147,9 @@ export const GIFU_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 66.3,
     mapY: 12.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-hida-shi-xzxs73hxcxfehxexd/o7CKvTdFDUbpfSbA42xJXSlTvCFIXCWaeYTJHvxWncE",
+    external: true,
   },
   {
     id: "21218",
@@ -171,7 +173,9 @@ export const GIFU_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 68.4,
     mapY: 47,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-gero-shi-ba73jkgbqnf/MiB4lJq-_DwGQBNIhw0ZgleYGXBW813W-X3v5M8kf6E",
+    external: true,
   },
   {
     id: "21221",
