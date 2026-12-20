@@ -57,8 +57,14 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 23.6,
     mapY: 79.8,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-shiroishi-shi-hu74xusxvuz9d/Oci3Xu6-iCLX6Kuh-LfP88jk-LEaWzuQsOVL23spyrY",
+    href: "https://mirai-gikai-shiroishi.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-shiroishi-shi-hu74xusxvuz9d/Oci3Xu6-iCLX6Kuh-LfP88jk-LEaWzuQsOVL23spyrY",
+      },
+    ],
   },
   {
     id: "04207",
@@ -96,7 +102,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 43.3,
     mapY: 71.2,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-iwanuma.vercel.app/",
+    external: true,
   },
   {
     id: "04212",

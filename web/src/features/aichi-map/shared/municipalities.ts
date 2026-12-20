@@ -44,7 +44,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     type: "市",
     mapX: 12.8,
     mapY: 16.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-ichinomiya-shi-xnb6xgmoxuxvxtxuxx/y3cxODPsQx6alhFfQppcGXqFVlrnCPkBp7Yxb65vyJo",
+    external: true,
   },
   {
     id: "seto",

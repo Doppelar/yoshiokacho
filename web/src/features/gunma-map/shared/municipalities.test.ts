@@ -26,9 +26,7 @@ describe("群馬県の市町村データ", () => {
 
   it("大泉町は新しいサイトを本体にして MUSE 版を併記する", () => {
     const oizumi = GUNMA_MUNICIPALITIES.find((item) => item.id === "oizumi");
-    expect(oizumi?.href).toBe(
-      "https://mirai-gikai-oizumi-tamuchi76.vercel.app/"
-    );
+    expect(oizumi?.href).toBe("https://mirai-gikai-oizumi.vercel.app/");
     expect(oizumi?.external).toBe(true);
     expect(oizumi?.museHref).toBe(
       "https://muse.ai/s/mirai-gikai-oizumi-machi-sr6xgkxrgvnue/5nLAxgMwM_5JJhioxST4zhyP_KOIT_nsSRRcmIkRLBg"

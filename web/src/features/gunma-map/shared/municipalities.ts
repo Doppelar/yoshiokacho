@@ -428,7 +428,8 @@ export const GUNMA_MUNICIPALITIES: readonly Municipality[] = [
     mapY: 73.8,
     status: "live",
     // 以前の版（みらい議会＠大泉町）: https://muse.ai/s/mirai-gikai-oizumi-machi-zp6oxmjot9xpz/J-1FOvVXMtWAeYuU4UQ4kTCCBfkYCl6dCtK8dLMFRE4
-    href: "https://mirai-gikai-oizumi-tamuchi76.vercel.app/",
+    // 2026-12-20: 正式なサイトに差し替え。前の案内先: https://mirai-gikai-oizumi-tamuchi76.vercel.app/
+    href: "https://mirai-gikai-oizumi.vercel.app/",
     external: true,
     museHref:
       "https://muse.ai/s/mirai-gikai-oizumi-machi-sr6xgkxrgvnue/5nLAxgMwM_5JJhioxST4zhyP_KOIT_nsSRRcmIkRLBg",

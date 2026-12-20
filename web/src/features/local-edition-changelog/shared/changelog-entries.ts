@@ -13,6 +13,27 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-20",
+    title: "愛知県一宮市を追加しました",
+    href: routes.aichiMap(),
+  },
+  {
+    date: "2026-12-20",
+    title: "宮城県岩沼市を追加しました",
+    href: routes.miyagiMap(),
+  },
+  {
+    date: "2026-12-20",
+    title:
+      "宮城県白石市のリンクを新しいサイトに差し替え、MUSE版を別サイトとして併記しました",
+    href: routes.miyagiMap(),
+  },
+  {
+    date: "2026-12-20",
+    title: "埼玉県熊谷市・群馬県大泉町のリンクを正式なサイトに差し替えました",
+    href: routes.saitamaMap(),
+  },
+  {
     date: "2026-12-19",
     title:
       "埼玉県熊谷市のリンクを新しいサイトに差し替え、MUSE版を別サイトとして併記しました",
