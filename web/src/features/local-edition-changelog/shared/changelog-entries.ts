@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-20",
+    title: "神奈川県の中井町・大井町・松田町・山北町・開成町を追加しました",
+    href: routes.kanagawaMap(),
+  },
+  {
+    date: "2026-12-20",
     title:
       "高知県の南国市・香南市・四万十市など33市町村を追加し、高知県の全34市町村がそろいました",
     href: routes.kochiMap(),
