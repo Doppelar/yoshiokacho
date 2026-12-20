@@ -14,6 +14,17 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-20",
+    title:
+      "高知県の南国市・香南市・四万十市など33市町村を追加し、高知県の全34市町村がそろいました",
+    href: routes.kochiMap(),
+  },
+  {
+    date: "2026-12-20",
+    title: "岐阜県飛騨市・下呂市を追加しました",
+    href: routes.gifuMap(),
+  },
+  {
+    date: "2026-12-20",
     title: "愛知県一宮市を追加しました",
     href: routes.aichiMap(),
   },

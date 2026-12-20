@@ -46,6 +46,26 @@ describe("岐阜県の市町村への公開リンク", () => {
     });
   });
 
+  it.each([
+    [
+      "21217",
+      "飛騨市",
+      "https://muse.ai/s/mirai-gikai-hida-shi-xzxs73hxcxfehxexd/o7CKvTdFDUbpfSbA42xJXSlTvCFIXCWaeYTJHvxWncE",
+    ],
+    [
+      "21220",
+      "下呂市",
+      "https://muse.ai/s/mirai-gikai-gero-shi-ba73jkgbqnf/MiB4lJq-_DwGQBNIhw0ZgleYGXBW813W-X3v5M8kf6E",
+    ],
+  ])("%s %sを MUSE のページへ案内する", (id, name, href) => {
+    expect(GIFU_MUNICIPALITIES.find((item) => item.id === id)).toMatchObject({
+      name,
+      status: "live",
+      href,
+      external: true,
+    });
+  });
+
   it("地図SVGのラベルと市町村データの名前が一致する", () => {
     const svg = readFileSync(
       new URL(
