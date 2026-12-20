@@ -26,7 +26,8 @@ export const SAITAMA_MUNICIPALITIES: readonly SaitamaMunicipality[] = [
     mapX: 55.3,
     mapY: 26,
     status: "live",
-    href: "https://mirai-gikai-kumagaya-tamuchi76.vercel.app/",
+    // 2026-12-20: 正式なサイトに差し替え。前の案内先: https://mirai-gikai-kumagaya-tamuchi76.vercel.app/
+    href: "https://mirai-gikai-kumagaya.vercel.app/",
     external: true,
     additionalSites: [
       {

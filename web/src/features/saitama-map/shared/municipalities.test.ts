@@ -3,7 +3,7 @@ import { SAITAMA_MUNICIPALITIES } from "./municipalities";
 
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
-  ["熊谷市", "kumagaya", "https://mirai-gikai-kumagaya-tamuchi76.vercel.app/"],
+  ["熊谷市", "kumagaya", "https://mirai-gikai-kumagaya.vercel.app/"],
   ["所沢市", "tokorozawa", "https://mirai-gikai-tokorozawa.vercel.app/"],
   ["草加市", "soka", "https://mirai-gikai-saitama.github.io/soka/"],
   ["八潮市", "yashio", "https://mirai-gikai-yashio-city.vercel.app/"],
@@ -14,7 +14,7 @@ describe("埼玉県の市町村への公開リンク", () => {
     expect(
       SAITAMA_MUNICIPALITIES.find((item) => item.id === "kumagaya")
     ).toMatchObject({
-      href: "https://mirai-gikai-kumagaya-tamuchi76.vercel.app/",
+      href: "https://mirai-gikai-kumagaya.vercel.app/",
       additionalSites: [
         {
           label: "別サイト",
