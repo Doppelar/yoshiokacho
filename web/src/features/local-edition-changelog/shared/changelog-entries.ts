@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-20",
+    title: "群馬県大泉町のMUSE版の併記を取りやめました",
+    href: routes.gunmaMap(),
+  },
+  {
+    date: "2026-12-20",
     title: "神奈川県の中井町・大井町・松田町・山北町・開成町を追加しました",
     href: routes.kanagawaMap(),
   },

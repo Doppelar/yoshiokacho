@@ -25,14 +25,14 @@ describe("GunmaMunicipalityMap", () => {
 
   it("MUSE 版を持つ市町村は、一覧にも MUSE 版を別に並べる（選択しなくても開ける）", () => {
     render(<GunmaMunicipalityMap />);
-    const oizumi = screen.getByRole("link", { name: /^大泉町（MUSE版）/ });
-    expect(oizumi.getAttribute("href")).toBe(
-      "https://muse.ai/s/mirai-gikai-oizumi-machi-sr6xgkxrgvnue/5nLAxgMwM_5JJhioxST4zhyP_KOIT_nsSRRcmIkRLBg"
-    );
-    expect(oizumi.getAttribute("target")).toBe("_blank");
+    const takasaki = screen.getByRole("link", { name: /^高崎市（MUSE版）/ });
+    expect(takasaki.getAttribute("target")).toBe("_blank");
     expect(
-      screen.getAllByRole("link", { name: /^(高崎市|吉岡町|大泉町)（MUSE版）/ })
-    ).toHaveLength(3);
+      screen.getAllByRole("link", { name: /^(高崎市|吉岡町)（MUSE版）/ })
+    ).toHaveLength(2);
+    expect(
+      screen.queryByRole("link", { name: /^大泉町（MUSE版）/ })
+    ).toBeNull();
   });
 
   it("選択中カードの MUSE 版の併記は選択中の市町村の分だけ出す", () => {
