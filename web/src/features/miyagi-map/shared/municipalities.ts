@@ -352,7 +352,13 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 81.8,
     mapY: 27.3,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-minamisanriku-cho-xlf75q9xk8exgxr/FKdaPXmtknYCAcJX7tZVa16tRG_dacqTSvVu5vFsF4g",
+    href: "https://mirai-gikai-minamisanriku.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-minamisanriku-cho-xlf75q9xk8exgxr/FKdaPXmtknYCAcJX7tZVa16tRG_dacqTSvVu5vFsF4g",
+      },
+    ],
   },
 ];

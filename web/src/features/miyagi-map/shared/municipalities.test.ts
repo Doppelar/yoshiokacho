@@ -38,11 +38,7 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-rifu-cho-xixu75n5u1hxlxy/nbFRZYIRu2JcDuLN42oXCuK8hihMf9bcMDSGHMmynBs",
   ],
   ["女川町", "04581", "https://mirai-gikai-onagawa.vercel.app/"],
-  [
-    "南三陸町",
-    "04606",
-    "https://muse.ai/s/mirai-gikai-minamisanriku-cho-xlf75q9xk8exgxr/FKdaPXmtknYCAcJX7tZVa16tRG_dacqTSvVu5vFsF4g",
-  ],
+  ["南三陸町", "04606", "https://mirai-gikai-minamisanriku.vercel.app/"],
 ] as const;
 
 describe("宮城県の市町村への公開リンク", () => {

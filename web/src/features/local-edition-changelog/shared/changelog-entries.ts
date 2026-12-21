@@ -15,6 +15,12 @@ export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-21",
     title:
+      "宮城県南三陸町のリンクを新しいサイトに差し替え、MUSE版を別サイトとして併記しました",
+    href: routes.miyagiMap(),
+  },
+  {
+    date: "2026-12-21",
+    title:
       "宮城県気仙沼市のリンクを新しいサイトに差し替え、MUSE版を別サイトとして併記しました",
     href: routes.miyagiMap(),
   },
