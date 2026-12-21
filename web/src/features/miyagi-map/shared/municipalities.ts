@@ -270,8 +270,14 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 50.8,
     mapY: 53.4,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-rifu-cho-xixu75n5u1hxlxy/nbFRZYIRu2JcDuLN42oXCuK8hihMf9bcMDSGHMmynBs",
+    href: "https://mirai-gikai-rifu.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-rifu-cho-xixu75n5u1hxlxy/nbFRZYIRu2JcDuLN42oXCuK8hihMf9bcMDSGHMmynBs",
+      },
+    ],
   },
   {
     id: "04421",
