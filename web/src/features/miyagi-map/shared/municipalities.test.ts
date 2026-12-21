@@ -13,6 +13,7 @@ const LIVE_SITES = [
   ["気仙沼市", "04205", "https://mirai-gikai-kesennuma.vercel.app/"],
   ["白石市", "04206", "https://mirai-gikai-shiroishi.vercel.app/"],
   ["名取市", "04207", "https://mirai-gikai-natori.vercel.app/"],
+  ["角田市", "04208", "https://mirai-gikai-kakuda.vercel.app/"],
   ["多賀城市", "04209", "https://mirai-gikai-tagajo.vercel.app/"],
   ["岩沼市", "04211", "https://mirai-gikai-iwanuma.vercel.app/"],
   ["登米市", "04212", "https://mirai-gikai-tome.vercel.app/"],

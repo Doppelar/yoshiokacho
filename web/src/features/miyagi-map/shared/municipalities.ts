@@ -88,7 +88,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 36.9,
     mapY: 80.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-kakuda.vercel.app/",
+    external: true,
   },
   {
     id: "04209",

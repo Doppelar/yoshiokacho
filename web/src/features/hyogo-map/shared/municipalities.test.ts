@@ -11,6 +11,11 @@ const LIVE_SITES = [
   ["姫路市", "28201", "https://mirai-gikai-himeji.vercel.app/"],
   ["加古川市", "28210", "https://mirai-gikai-kakogawa.vercel.app/"],
   ["宝塚市", "28214", "https://mirai-gikai-takarazuka.vercel.app/"],
+  [
+    "高砂市",
+    "28216",
+    "https://muse.ai/s/mirai-gikai-takasago-shi-dxu70xsrbspxs3/1bKQw4l96AM4opyKcAw8HraiYcWwC_S6ko6IeXWpDfw",
+  ],
 ] as const;
 
 describe("兵庫県の市町村への公開リンク", () => {

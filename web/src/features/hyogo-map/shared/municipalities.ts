@@ -140,7 +140,9 @@ export const HYOGO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 44.4,
     mapY: 58.6,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-takasago-shi-dxu70xsrbspxs3/1bKQw4l96AM4opyKcAw8HraiYcWwC_S6ko6IeXWpDfw",
+    external: true,
   },
   {
     id: "28217",
