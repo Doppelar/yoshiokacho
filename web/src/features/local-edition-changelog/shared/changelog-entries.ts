@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-21",
+    title: "宮城県栗原市・蔵王町・七ヶ宿町を追加しました",
+    href: routes.miyagiMap(),
+  },
+  {
+    date: "2026-12-21",
     title: "長崎県の市町村地図を新設し、平戸市を追加しました",
     href: routes.nagasakiMap(),
   },
