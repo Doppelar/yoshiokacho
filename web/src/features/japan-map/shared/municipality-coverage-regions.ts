@@ -20,6 +20,7 @@ import { KYOTO_MUNICIPALITIES } from "@/features/kyoto-map/shared/municipalities
 import { MIE_MUNICIPALITIES } from "@/features/mie-map/shared/municipalities";
 import { MIYAGI_MUNICIPALITIES } from "@/features/miyagi-map/shared/municipalities";
 import { NAGANO_MUNICIPALITIES } from "@/features/nagano-map/shared/municipalities";
+import { NAGASAKI_MUNICIPALITIES } from "@/features/nagasaki-map/shared/municipalities";
 import { NARA_MUNICIPALITIES } from "@/features/nara-map/shared/municipalities";
 import { OITA_MUNICIPALITIES } from "@/features/oita-map/shared/municipalities";
 import { OKAYAMA_MUNICIPALITIES } from "@/features/okayama-map/shared/municipalities";
@@ -44,6 +45,7 @@ import type { CoverageRegion } from "./utils/calculate-municipality-coverage";
 export const MUNICIPALITY_COVERAGE_REGIONS: readonly CoverageRegion[] = [
   { prefectureId: "ehime", municipalities: EHIME_MUNICIPALITIES },
   { prefectureId: "kochi", municipalities: KOCHI_MUNICIPALITIES },
+  { prefectureId: "nagasaki", municipalities: NAGASAKI_MUNICIPALITIES },
   { prefectureId: "osaka", municipalities: OSAKA_MUNICIPALITIES },
   { prefectureId: "mie", municipalities: MIE_MUNICIPALITIES },
   { prefectureId: "saga", municipalities: SAGA_MUNICIPALITIES },

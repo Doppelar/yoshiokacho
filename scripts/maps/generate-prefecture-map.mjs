@@ -62,6 +62,7 @@ const PREFECTURES = {
   shiga: { code: "25", name: "滋賀県", labelSize: 13 },
   shizuoka: { code: "22", name: "静岡県", labelSize: 12 },
   kochi: { code: "39", name: "高知県", labelSize: 12 },
+  nagasaki: { code: "42", name: "長崎県", labelSize: 12 },
   toyama: { code: "16", name: "富山県", labelSize: 13 },
   wakayama: { code: "30", name: "和歌山県", labelSize: 12 },
   yamagata: { code: "06", name: "山形県", labelSize: 12 },

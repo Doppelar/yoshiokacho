@@ -21,6 +21,7 @@ export const routes = {
   aomoriMap: () => "/aomori" as const,
   ehimeMap: () => "/ehime" as const,
   kochiMap: () => "/kochi" as const,
+  nagasakiMap: () => "/nagasaki" as const,
   osakaMap: () => "/osaka" as const,
   mieMap: () => "/mie" as const,
   sagaMap: () => "/saga" as const,
