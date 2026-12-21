@@ -170,8 +170,14 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 45.1,
     mapY: 50.6,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-tomiya-shi-aq75jaxxxoxk1e/8biQ8mONF_fAAV9fgSVaiuA05xiNZjNgYKGe1e7m_mc",
+    href: "https://mirai-gikai-tomiya.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-tomiya-shi-aq75jaxxxoxk1e/8biQ8mONF_fAAV9fgSVaiuA05xiNZjNgYKGe1e7m_mc",
+      },
+    ],
   },
   {
     id: "04301",
