@@ -47,8 +47,14 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 87.1,
     mapY: 12.6,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-kesennuma-shi-xjc6x0cxfhxixoxhxf/zKv3m17B3jEFAZOM9EaLdiLw_O7ZTG-st9aK9BxYCnc",
+    href: "https://mirai-gikai-kesennuma.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-kesennuma-shi-xjc6x0cxfhxixoxhxf/zKv3m17B3jEFAZOM9EaLdiLw_O7ZTG-st9aK9BxYCnc",
+      },
+    ],
   },
   {
     id: "04206",

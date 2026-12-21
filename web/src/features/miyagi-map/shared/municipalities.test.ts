@@ -10,11 +10,7 @@ const LIVE_SITES = [
     "04203",
     "https://muse.ai/s/mirai-gikai-shiogama-shi-txl6xd5xuxy37xxx0/xHK8iFj4JSlPyoxdwTKlIz0YmsB2VEE0vIyzJGrSb3U",
   ],
-  [
-    "気仙沼市",
-    "04205",
-    "https://muse.ai/s/mirai-gikai-kesennuma-shi-xjc6x0cxfhxixoxhxf/zKv3m17B3jEFAZOM9EaLdiLw_O7ZTG-st9aK9BxYCnc",
-  ],
+  ["気仙沼市", "04205", "https://mirai-gikai-kesennuma.vercel.app/"],
   ["白石市", "04206", "https://mirai-gikai-shiroishi.vercel.app/"],
   ["名取市", "04207", "https://mirai-gikai-natori.vercel.app/"],
   ["多賀城市", "04209", "https://mirai-gikai-tagajo.vercel.app/"],
