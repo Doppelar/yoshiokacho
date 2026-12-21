@@ -137,7 +137,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 47.7,
     mapY: 17.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-kurihara.vercel.app/",
+    external: true,
   },
   {
     id: "04214",
@@ -187,7 +189,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 24.4,
     mapY: 71.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-zao.vercel.app/",
+    external: true,
   },
   {
     id: "04302",
@@ -195,7 +199,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 12.1,
     mapY: 78.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-shichikashuku.vercel.app/",
+    external: true,
   },
   {
     id: "04321",

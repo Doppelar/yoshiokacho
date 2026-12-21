@@ -17,6 +17,7 @@ const LIVE_SITES = [
   ["多賀城市", "04209", "https://mirai-gikai-tagajo.vercel.app/"],
   ["岩沼市", "04211", "https://mirai-gikai-iwanuma.vercel.app/"],
   ["登米市", "04212", "https://mirai-gikai-tome.vercel.app/"],
+  ["栗原市", "04213", "https://mirai-gikai-kurihara.vercel.app/"],
   ["東松島市", "04214", "https://mirai-gikai-higashimatsushima.vercel.app/"],
   [
     "大崎市",
@@ -24,6 +25,8 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-osaki-shi-xbu713mobhxtx0/NicOKgq9Cfc7zouHxhfyey28wFEHmkcB-DWeHa7DEoU",
   ],
   ["富谷市", "04216", "https://mirai-gikai-tomiya.vercel.app/"],
+  ["蔵王町", "04301", "https://mirai-gikai-zao.vercel.app/"],
+  ["七ヶ宿町", "04302", "https://mirai-gikai-shichikashuku.vercel.app/"],
   [
     "川崎町",
     "04324",
