@@ -291,7 +291,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 39.5,
     mapY: 46.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-taiwa.vercel.app/",
+    external: true,
   },
   {
     id: "04422",
