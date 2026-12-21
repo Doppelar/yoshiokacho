@@ -22,11 +22,7 @@ const LIVE_SITES = [
     "04215",
     "https://muse.ai/s/mirai-gikai-osaki-shi-xbu713mobhxtx0/NicOKgq9Cfc7zouHxhfyey28wFEHmkcB-DWeHa7DEoU",
   ],
-  [
-    "富谷市",
-    "04216",
-    "https://muse.ai/s/mirai-gikai-tomiya-shi-aq75jaxxxoxk1e/8biQ8mONF_fAAV9fgSVaiuA05xiNZjNgYKGe1e7m_mc",
-  ],
+  ["富谷市", "04216", "https://mirai-gikai-tomiya.vercel.app/"],
   [
     "川崎町",
     "04324",

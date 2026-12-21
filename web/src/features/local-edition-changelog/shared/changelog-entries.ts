@@ -15,6 +15,12 @@ export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-21",
     title:
+      "宮城県富谷市のリンクを新しいサイトに差し替え、MUSE版を別サイトとして併記しました",
+    href: routes.miyagiMap(),
+  },
+  {
+    date: "2026-12-21",
+    title:
       "宮城県利府町のリンクを新しいサイトに差し替え、MUSE版を別サイトとして併記しました",
     href: routes.miyagiMap(),
   },
