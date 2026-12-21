@@ -13,6 +13,7 @@ import { KOCHI_MUNICIPALITIES } from "@/features/kochi-map/shared/municipalities
 import { KUMAMOTO_MUNICIPALITIES } from "@/features/kumamoto-map/shared/municipalities";
 import { KYOTO_MUNICIPALITIES } from "@/features/kyoto-map/shared/municipalities";
 import { MIYAGI_MUNICIPALITIES } from "@/features/miyagi-map/shared/municipalities";
+import { NAGASAKI_MUNICIPALITIES } from "@/features/nagasaki-map/shared/municipalities";
 import { NARA_MUNICIPALITIES } from "@/features/nara-map/shared/municipalities";
 import { OSAKA_MUNICIPALITIES } from "@/features/osaka-map/shared/municipalities";
 import { SAITAMA_MUNICIPALITIES } from "@/features/saitama-map/shared/municipalities";
@@ -30,6 +31,7 @@ describe("県別市町村地図データ", () => {
   for (const [name, data, expectedCount] of [
     ["青森県", AOMORI_MUNICIPALITIES, 40],
     ["高知県", KOCHI_MUNICIPALITIES, 34],
+    ["長崎県", NAGASAKI_MUNICIPALITIES, 21],
     ["山口県", YAMAGUCHI_MUNICIPALITIES, 19],
     ["鳥取県", TOTTORI_MUNICIPALITIES, 19],
     ["島根県", SHIMANE_MUNICIPALITIES, 19],
