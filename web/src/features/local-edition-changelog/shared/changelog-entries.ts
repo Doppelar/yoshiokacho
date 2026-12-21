@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-21",
+    title: "宮城県大郷町を追加しました",
+    href: routes.miyagiMap(),
+  },
+  {
+    date: "2026-12-21",
     title: "兵庫県加古川市にMUSE版を別サイトとして併記しました",
     href: routes.hyogoMap(),
   },

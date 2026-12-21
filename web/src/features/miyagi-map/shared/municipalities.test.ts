@@ -29,6 +29,7 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-kawasaki-machi-xvxt74xpxeuxw8xuxp/GBGZNeoGoVT5-oJX07iDIniWcppm96c83KWor87SkVU",
   ],
   ["利府町", "04406", "https://mirai-gikai-rifu.vercel.app/"],
+  ["大郷町", "04422", "https://mirai-gikai-osato.vercel.app/"],
   ["女川町", "04581", "https://mirai-gikai-onagawa.vercel.app/"],
   ["南三陸町", "04606", "https://mirai-gikai-minamisanriku.vercel.app/"],
 ] as const;

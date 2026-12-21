@@ -299,7 +299,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 51.7,
     mapY: 46.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-osato.vercel.app/",
+    external: true,
   },
   {
     id: "04424",
