@@ -93,6 +93,12 @@ export const HYOGO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     status: "live",
     href: "https://mirai-gikai-kakogawa.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-kakogawa-shi-xye70xsfxkxtmxrc/nJ4WaWHvWakujWr9dPSWnDROjyM-upZWLcGmO7K0sq0",
+      },
+    ],
   },
   {
     id: "28212",

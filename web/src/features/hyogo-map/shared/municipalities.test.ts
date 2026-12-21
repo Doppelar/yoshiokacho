@@ -37,6 +37,17 @@ describe("兵庫県の市町村への公開リンク", () => {
     }
   });
 
+  it("加古川市は MUSE 版を別サイトとして併記する", () => {
+    expect(
+      HYOGO_MUNICIPALITIES.find((item) => item.id === "28210")?.additionalSites
+    ).toEqual([
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-kakogawa-shi-xye70xsfxkxtmxrc/nJ4WaWHvWakujWr9dPSWnDROjyM-upZWLcGmO7K0sq0",
+      },
+    ]);
+  });
+
   it.each(LIVE_SITES)("%sを指定されたサイトへ案内する", (name, id, href) => {
     expect(HYOGO_MUNICIPALITIES.find((item) => item.id === id)).toMatchObject({
       name,
