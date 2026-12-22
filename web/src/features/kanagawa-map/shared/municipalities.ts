@@ -49,8 +49,14 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 79.1,
     mapY: 75.5,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-yokosuka-shi-mr72xlxjwixs2w/AkjAiZQKJggpda_x_P4OgI6ns5hr6gsN6KiibVxN988",
+    href: "https://mirai-gikai-yokosuka.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-yokosuka-shi-mr72xlxjwixs2w/AkjAiZQKJggpda_x_P4OgI6ns5hr6gsN6KiibVxN988",
+      },
+    ],
   },
   {
     id: "hiratsuka",
@@ -70,7 +76,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "市",
     mapX: 66.6,
     mapY: 61.9,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-kamakura.vercel.app/",
+    external: true,
   },
   {
     id: "fujisawa",
@@ -87,8 +95,14 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     mapX: 26.3,
     mapY: 73.2,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-odawara-shi-lxz78xtxylxg7pxj/Ou9iZoFeRZ-l-j3D023QXdKjqqKxzN0qwjo1vStb6V8",
+    href: "https://mirai-gikai-odawara.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-odawara-shi-lxz78xtxylxg7pxj/Ou9iZoFeRZ-l-j3D023QXdKjqqKxzN0qwjo1vStb6V8",
+      },
+    ],
   },
   {
     id: "chigasaki",
@@ -96,7 +110,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "市",
     mapX: 53.5,
     mapY: 59.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-chigasaki.vercel.app/",
+    external: true,
   },
   {
     id: "zushi",
@@ -114,7 +130,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "市",
     mapX: 77.2,
     mapY: 89.2,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-miura.vercel.app/",
+    external: true,
   },
   {
     id: "hadano",

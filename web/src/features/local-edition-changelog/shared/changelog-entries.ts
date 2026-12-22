@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-22",
+    title:
+      "神奈川県の鎌倉市・茅ヶ崎市・三浦市を追加し、横須賀市・小田原市のリンクを新しいサイトに差し替えました（MUSE版は別サイトとして併記）",
+    href: routes.kanagawaMap(),
+  },
+  {
+    date: "2026-12-22",
     title: "愛知県刈谷市を追加しました",
     href: routes.aichiMap(),
   },
