@@ -7,6 +7,7 @@ describe("愛知県の市町村への公開リンク", () => {
     ["岡崎市", "https://mirai-gikai-okazaki.vercel.app/"],
     ["一宮市", "https://mirai-gikai-ichinomiya.vercel.app/"],
     ["瀬戸市", "https://mirai-gikai-seto.vercel.app/"],
+    ["半田市", "https://mirai-gikai-handa.vercel.app/"],
   ])("%sを指定されたサイトへ案内する", (name, href) => {
     expect(
       AICHI_MUNICIPALITIES.find((item) => item.name === name)

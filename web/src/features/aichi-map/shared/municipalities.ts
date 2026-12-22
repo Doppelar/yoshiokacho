@@ -76,7 +76,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     type: "市",
     mapX: 23.6,
     mapY: 61.2,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-handa.vercel.app/",
+    external: true,
   },
   {
     id: "kasugai",

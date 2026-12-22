@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-22",
+    title: "愛知県半田市を追加しました",
+    href: routes.aichiMap(),
+  },
+  {
+    date: "2026-12-22",
     title:
       "宮城県の丸森町・山元町・亘理町・大衡村・大河原町・村田町・柴田町・松島町・美里町・涌谷町・加美町・色麻町・七ヶ浜町を追加し、川崎町・大崎市・白石市・岩沼市のリンクを新しいサイトに差し替えました",
     href: routes.miyagiMap(),
