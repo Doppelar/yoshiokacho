@@ -126,7 +126,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     type: "市",
     mapX: 30.9,
     mapY: 49.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-kariya.vercel.app/",
+    external: true,
   },
   {
     id: "toyota",
