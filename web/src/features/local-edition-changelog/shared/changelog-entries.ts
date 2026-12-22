@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-22",
+    title: "愛知県刈谷市を追加しました",
+    href: routes.aichiMap(),
+  },
+  {
+    date: "2026-12-22",
     title: "愛知県碧南市を追加しました",
     href: routes.aichiMap(),
   },
