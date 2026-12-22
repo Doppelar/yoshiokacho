@@ -11,6 +11,7 @@ describe("愛知県の市町村への公開リンク", () => {
     ["春日井市", "https://mirai-gikai-kasugai.vercel.app/"],
     ["豊川市", "https://mirai-gikai-toyokawa.vercel.app/"],
     ["津島市", "https://mirai-gikai-tsushima.vercel.app/"],
+    ["碧南市", "https://mirai-gikai-hekinan.vercel.app/"],
   ])("%sを指定されたサイトへ案内する", (name, href) => {
     expect(
       AICHI_MUNICIPALITIES.find((item) => item.name === name)
