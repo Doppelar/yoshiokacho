@@ -96,7 +96,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     type: "市",
     mapX: 58.6,
     mapY: 67,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-toyokawa.vercel.app/",
+    external: true,
   },
   {
     id: "tsushima",
@@ -104,7 +106,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     type: "市",
     mapX: 9.6,
     mapY: 31.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-tsushima.vercel.app/",
+    external: true,
   },
   {
     id: "hekinan",
