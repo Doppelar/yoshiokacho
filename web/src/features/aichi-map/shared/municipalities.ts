@@ -86,7 +86,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     type: "市",
     mapX: 30,
     mapY: 20.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-kasugai.vercel.app/",
+    external: true,
   },
   {
     id: "toyokawa",
