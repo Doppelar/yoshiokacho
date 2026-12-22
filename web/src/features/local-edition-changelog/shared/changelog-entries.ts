@@ -14,7 +14,7 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-22",
-    title: "愛知県豊川市を追加しました",
+    title: "愛知県豊川市・津島市を追加しました",
     href: routes.aichiMap(),
   },
   {
