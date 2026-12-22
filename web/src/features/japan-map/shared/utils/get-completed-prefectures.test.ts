@@ -74,7 +74,7 @@ describe("全市町村掲載達成", () => {
     ).toEqual([]);
   });
 
-  it("実データでは青森・群馬・長野・富山・奈良・愛媛・高知と中国地方の5県が達成している", () => {
+  it("実データでは青森・群馬・長野・富山・奈良・愛媛・高知・宮城と中国地方の5県が達成している", () => {
     expect(
       getCompletedPrefectures(MUNICIPALITY_COVERAGE_REGIONS)
         .map((item) => item.prefectureId)
@@ -85,6 +85,7 @@ describe("全市町村掲載達成", () => {
       "gunma",
       "hiroshima",
       "kochi",
+      "miyagi",
       "nagano",
       "nara",
       "okayama",

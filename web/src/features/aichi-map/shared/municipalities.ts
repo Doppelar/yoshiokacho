@@ -9,6 +9,8 @@ export type AichiMunicipality = {
   status: AichiMunicipalityStatus;
   href?: string;
   external?: boolean;
+  /** 本体とは別に案内するサイト（例: 以前の MUSE 版） */
+  additionalSites?: readonly { label: string; href: string }[];
 };
 
 export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
@@ -28,7 +30,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     type: "市",
     mapX: 62.3,
     mapY: 78.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-toyohashi.vercel.app/",
+    external: true,
   },
   {
     id: "okazaki",
@@ -36,7 +40,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     type: "市",
     mapX: 50.3,
     mapY: 55.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-okazaki.vercel.app/",
+    external: true,
   },
   {
     id: "ichinomiya",
@@ -45,8 +51,14 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     mapX: 12.8,
     mapY: 16.1,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-ichinomiya-shi-xnb6xgmoxuxvxtxuxx/y3cxODPsQx6alhFfQppcGXqFVlrnCPkBp7Yxb65vyJo",
+    href: "https://mirai-gikai-ichinomiya.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-ichinomiya-shi-xnb6xgmoxuxvxtxuxx/y3cxODPsQx6alhFfQppcGXqFVlrnCPkBp7Yxb65vyJo",
+      },
+    ],
   },
   {
     id: "seto",
@@ -54,7 +66,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     type: "市",
     mapX: 38.9,
     mapY: 23.9,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-seto.vercel.app/",
+    external: true,
   },
   {
     id: "handa",

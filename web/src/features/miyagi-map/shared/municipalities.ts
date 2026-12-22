@@ -63,7 +63,8 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 23.6,
     mapY: 79.8,
     status: "live",
-    href: "https://mirai-gikai-shiroishi.vercel.app/",
+    // 2026-12-22: 新しいサイトに差し替え。前の案内先（非公式版）: https://mirai-gikai-shiroishi.vercel.app/
+    href: "https://mirai-gikai-shiroishi-miyagi.vercel.app/",
     external: true,
     additionalSites: [
       {
@@ -111,7 +112,8 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 43.3,
     mapY: 71.2,
     status: "live",
-    href: "https://mirai-gikai-iwanuma.vercel.app/",
+    // 2026-12-22: 新しいサイトに差し替え。前の案内先（非公式版）: https://mirai-gikai-iwanuma.vercel.app/
+    href: "https://mirai-gikai-iwanuma-miyagi.vercel.app/",
     external: true,
   },
   {
@@ -164,8 +166,14 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 41.4,
     mapY: 27.7,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-osaki-shi-xbu713mobhxtx0/NicOKgq9Cfc7zouHxhfyey28wFEHmkcB-DWeHa7DEoU",
+    href: "https://mirai-gikai-osaki.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-osaki-shi-xbu713mobhxtx0/NicOKgq9Cfc7zouHxhfyey28wFEHmkcB-DWeHa7DEoU",
+      },
+    ],
   },
   {
     id: "04216",
@@ -209,7 +217,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 32.7,
     mapY: 75.6,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-ogawara.vercel.app/",
+    external: true,
   },
   {
     id: "04322",
@@ -217,7 +227,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 33.7,
     mapY: 69.9,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-murata.vercel.app/",
+    external: true,
   },
   {
     id: "04323",
@@ -225,7 +237,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 37.5,
     mapY: 73.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-shibata.vercel.app/",
+    external: true,
   },
   {
     id: "04324",
@@ -234,8 +248,14 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     mapX: 24.4,
     mapY: 64.4,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-kawasaki-machi-xvxt74xpxeuxw8xuxp/GBGZNeoGoVT5-oJX07iDIniWcppm96c83KWor87SkVU",
+    href: "https://mirai-gikai-kawasaki.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-kawasaki-machi-xvxt74xpxeuxw8xuxp/GBGZNeoGoVT5-oJX07iDIniWcppm96c83KWor87SkVU",
+      },
+    ],
   },
   {
     id: "04341",
@@ -243,7 +263,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 35.3,
     mapY: 89.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-marumori.vercel.app/",
+    external: true,
   },
   {
     id: "04361",
@@ -251,7 +273,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 43.3,
     mapY: 76.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-watari.vercel.app/",
+    external: true,
   },
   {
     id: "04362",
@@ -259,7 +283,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 44,
     mapY: 83.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-yamamoto.vercel.app/",
+    external: true,
   },
   {
     id: "04401",
@@ -267,7 +293,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 56.7,
     mapY: 48.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-matsushima.vercel.app/",
+    external: true,
   },
   {
     id: "04404",
@@ -275,7 +303,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 55.6,
     mapY: 56.7,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-shichigahama.vercel.app/",
+    external: true,
   },
   {
     id: "04406",
@@ -319,7 +349,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 43.1,
     mapY: 43,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-ohira.vercel.app/",
+    external: true,
   },
   {
     id: "04444",
@@ -327,7 +359,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 37,
     mapY: 39.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-shikama.vercel.app/",
+    external: true,
   },
   {
     id: "04445",
@@ -335,7 +369,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 31.5,
     mapY: 34.2,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-kami.vercel.app/",
+    external: true,
   },
   {
     id: "04501",
@@ -343,7 +379,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 61.9,
     mapY: 36.9,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-wakuya.vercel.app/",
+    external: true,
   },
   {
     id: "04505",
@@ -351,7 +389,9 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 59.5,
     mapY: 39.9,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-misato.vercel.app/",
+    external: true,
   },
   {
     id: "04581",
