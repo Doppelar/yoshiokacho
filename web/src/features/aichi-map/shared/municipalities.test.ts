@@ -13,6 +13,18 @@ describe("愛知県の市町村への公開リンク", () => {
     ["津島市", "https://mirai-gikai-tsushima.vercel.app/"],
     ["碧南市", "https://mirai-gikai-hekinan.vercel.app/"],
     ["刈谷市", "https://mirai-gikai-kariya.vercel.app/"],
+    ["安城市", "https://mirai-gikai-anjo-aichi.vercel.app/"],
+    ["西尾市", "https://mirai-gikai-nishio.vercel.app/"],
+    ["蒲郡市", "https://mirai-gikai-gamagori.vercel.app/"],
+    ["犬山市", "https://mirai-gikai-inuyama.vercel.app/"],
+    ["常滑市", "https://mirai-gikai-tokoname.vercel.app/"],
+    ["江南市", "https://mirai-gikai-konan.vercel.app/"],
+    ["小牧市", "https://mirai-gikai-komaki.vercel.app/"],
+    ["稲沢市", "https://mirai-gikai-inazawa.vercel.app/"],
+    ["新城市", "https://mirai-gikai-shinshiro.vercel.app/"],
+    ["東海市", "https://mirai-gikai-tokai.vercel.app/"],
+    ["大府市", "https://mirai-gikai-obu.vercel.app/"],
+    ["知多市", "https://mirai-gikai-chita.vercel.app/"],
   ])("%sを指定されたサイトへ案内する", (name, href) => {
     expect(
       AICHI_MUNICIPALITIES.find((item) => item.name === name)
