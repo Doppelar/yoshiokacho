@@ -15,6 +15,12 @@ export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-23",
     title:
+      "愛知県の知立市・尾張旭市・高浜市・岩倉市・豊明市・日進市・田原市・愛西市・清須市・北名古屋市・弥富市・みよし市を追加しました",
+    href: routes.aichiMap(),
+  },
+  {
+    date: "2026-12-23",
+    title:
       "愛知県の安城市・西尾市・蒲郡市・犬山市・常滑市・江南市・小牧市・稲沢市・新城市・東海市・大府市・知多市を追加しました",
     href: routes.aichiMap(),
   },
