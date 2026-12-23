@@ -13,6 +13,12 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-23",
+    title:
+      "愛知県の安城市・西尾市・蒲郡市・犬山市・常滑市・江南市・小牧市・稲沢市・新城市・東海市・大府市・知多市を追加しました",
+    href: routes.aichiMap(),
+  },
+  {
     date: "2026-12-22",
     title:
       "神奈川県の鎌倉市・茅ヶ崎市・三浦市を追加し、横須賀市・小田原市のリンクを新しいサイトに差し替えました（MUSE版は別サイトとして併記）",
