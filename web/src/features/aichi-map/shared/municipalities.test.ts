@@ -45,6 +45,10 @@ describe("愛知県の市町村への公開リンク", () => {
     ["大口町", "https://mirai-gikai-oguchi.vercel.app/"],
     ["扶桑町", "https://mirai-gikai-fuso.vercel.app/"],
     ["大治町", "https://mirai-gikai-oharu.vercel.app/"],
+    ["蟹江町", "https://mirai-gikai-kanie.vercel.app/"],
+    ["阿久比町", "https://mirai-gikai-agui.vercel.app/"],
+    ["東浦町", "https://mirai-gikai-higashiura.vercel.app/"],
+    ["南知多町", "https://mirai-gikai-minamichita.vercel.app/"],
   ])("%sを指定されたサイトへ案内する", (name, href) => {
     expect(
       AICHI_MUNICIPALITIES.find((item) => item.name === name)

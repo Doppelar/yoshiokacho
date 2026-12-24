@@ -15,7 +15,7 @@ export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-24",
     title:
-      "愛知県のあま市・長久手市・東郷町・豊山町・大口町・扶桑町・大治町を追加しました",
+      "愛知県のあま市・長久手市・東郷町・豊山町・大口町・扶桑町・大治町・蟹江町・阿久比町・東浦町・南知多町を追加しました",
     href: routes.aichiMap(),
   },
   {

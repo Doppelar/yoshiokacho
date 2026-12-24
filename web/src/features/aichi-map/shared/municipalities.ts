@@ -456,7 +456,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     type: "町",
     mapX: 12.2,
     mapY: 35.8,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-kanie.vercel.app/",
+    external: true,
   },
   {
     id: "agui",
@@ -464,7 +466,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     type: "町",
     mapX: 22.3,
     mapY: 57.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-agui.vercel.app/",
+    external: true,
   },
   {
     id: "higashiura",
@@ -472,7 +476,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     type: "町",
     mapX: 25.9,
     mapY: 53.6,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-higashiura.vercel.app/",
+    external: true,
   },
   {
     id: "minamichita",
@@ -481,7 +487,9 @@ export const AICHI_MUNICIPALITIES: readonly AichiMunicipality[] = [
     mapX: 22.9,
     // 美浜町との境界のすぐ上にあったため、南知多町の形の内側へ少し下げた。
     mapY: 81.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-minamichita.vercel.app/",
+    external: true,
   },
   {
     id: "mihama",
