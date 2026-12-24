@@ -9,6 +9,8 @@ export type ShizuokaMunicipality = {
   status: ShizuokaMunicipalityStatus;
   href?: string;
   external?: boolean;
+  /** 同じ市町村について別の版があるときの、2つ目以降のリンク */
+  additionalSites?: readonly { label: string; href: string }[];
 };
 
 export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
@@ -18,7 +20,9 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     type: "市",
     mapX: 49.3,
     mapY: 42.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-shizuoka.vercel.app/",
+    external: true,
   },
   {
     id: "hamamatsu",
@@ -27,8 +31,14 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     mapX: 21.2,
     mapY: 63.4,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-hamamatsu-shi-ac79q4xwmxvxyc/EdEKFo3f6SXL-Bz3ONSTd2he2WJdVMCrOAjVwQHSsDc",
+    href: "https://mirai-gikai-hamamatsu.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-hamamatsu-shi-ac79q4xwmxvxyc/EdEKFo3f6SXL-Bz3ONSTd2he2WJdVMCrOAjVwQHSsDc",
+      },
+    ],
   },
   {
     id: "numazu",
@@ -46,7 +56,9 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     type: "市",
     mapX: 90.7,
     mapY: 51.5,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-atami.vercel.app/",
+    external: true,
   },
   {
     id: "mishima",
@@ -62,7 +74,9 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     type: "市",
     mapX: 65.7,
     mapY: 33.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-fujinomiya.vercel.app/",
+    external: true,
   },
   {
     id: "ito",
@@ -70,7 +84,9 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     type: "市",
     mapX: 92.1,
     mapY: 64.9,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-ito.vercel.app/",
+    external: true,
   },
   {
     id: "shimada",
@@ -78,7 +94,9 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     type: "市",
     mapX: 39,
     mapY: 66.9,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-shimada.vercel.app/",
+    external: true,
   },
   {
     id: "fuji",
@@ -86,7 +104,9 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     type: "市",
     mapX: 70.6,
     mapY: 42.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-fuji.vercel.app/",
+    external: true,
   },
   {
     id: "iwata",
@@ -94,7 +114,9 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     type: "市",
     mapX: 23.8,
     mapY: 81.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-iwata.vercel.app/",
+    external: true,
   },
   {
     id: "yaizu",
@@ -102,7 +124,9 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     type: "市",
     mapX: 48.7,
     mapY: 73.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-yaizu.vercel.app/",
+    external: true,
   },
   {
     id: "kakegawa",
@@ -110,7 +134,9 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     type: "市",
     mapX: 33.1,
     mapY: 78.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-kakegawa.vercel.app/",
+    external: true,
   },
   {
     id: "fujieda",
@@ -118,7 +144,9 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     type: "市",
     mapX: 44.9,
     mapY: 66.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-fujieda.vercel.app/",
+    external: true,
   },
   {
     id: "gotenba",

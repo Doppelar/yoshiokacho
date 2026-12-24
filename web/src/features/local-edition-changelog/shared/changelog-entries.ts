@@ -15,6 +15,12 @@ export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-24",
     title:
+      "静岡県の静岡市・浜松市・熱海市・富士宮市・伊東市・島田市・富士市・磐田市・焼津市・掛川市・藤枝市を追加しました（浜松市はこれまでのMUSE版も別サイトとして掲載）",
+    href: routes.shizuokaMap(),
+  },
+  {
+    date: "2026-12-24",
+    title:
       "愛知県の美浜町・武豊町・幸田町・設楽町・東栄町・飛島村・豊根村を追加し、愛知県の全54市町村がそろいました",
     href: routes.aichiMap(),
   },
