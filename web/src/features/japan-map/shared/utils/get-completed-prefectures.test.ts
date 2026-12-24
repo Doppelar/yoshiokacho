@@ -80,6 +80,7 @@ describe("全市町村掲載達成", () => {
         .map((item) => item.prefectureId)
         .sort()
     ).toEqual([
+      "aichi",
       "aomori",
       "ehime",
       "gunma",
