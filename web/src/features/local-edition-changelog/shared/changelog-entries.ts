@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-24",
+    title:
+      "愛知県のあま市・長久手市・東郷町・豊山町・大口町・扶桑町・大治町を追加しました",
+    href: routes.aichiMap(),
+  },
+  {
+    date: "2026-12-24",
     title: "愛知県豊田市を追加しました",
     href: routes.aichiMap(),
   },
