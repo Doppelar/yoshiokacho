@@ -13,6 +13,11 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-25",
+    title: "山形県中山町を追加しました",
+    href: routes.yamagataMap(),
+  },
+  {
     date: "2026-12-24",
     title:
       "静岡県の静岡市・浜松市・熱海市・富士宮市・伊東市・島田市・富士市・磐田市・焼津市・掛川市・藤枝市を追加しました（浜松市はこれまでのMUSE版も別サイトとして掲載）",

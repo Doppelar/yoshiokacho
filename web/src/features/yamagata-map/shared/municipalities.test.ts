@@ -11,6 +11,7 @@ const LIVE_SITES = [
   ["山形市", "06201", "https://mirai-gikai-yamagata.vercel.app/"],
   ["米沢市", "06202", "https://mirai-gikai-yonezawa.vercel.app/"],
   ["鶴岡市", "06203", "https://mirai-gikai-tsuruoka.vercel.app/"],
+  ["中山町", "06302", "https://mirai-nakayama.vercel.app/"],
 ] as const;
 
 describe("山形県の市町村への公開リンク", () => {
