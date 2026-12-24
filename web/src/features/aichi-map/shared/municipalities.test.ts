@@ -37,6 +37,7 @@ describe("愛知県の市町村への公開リンク", () => {
     ["北名古屋市", "https://mirai-gikai-kitanagoya.vercel.app/"],
     ["弥富市", "https://mirai-gikai-yatomi.vercel.app/"],
     ["みよし市", "https://mirai-gikai-miyoshi.vercel.app/"],
+    ["豊田市", "https://mirai-gikai-toyota.vercel.app/"],
   ])("%sを指定されたサイトへ案内する", (name, href) => {
     expect(
       AICHI_MUNICIPALITIES.find((item) => item.name === name)
