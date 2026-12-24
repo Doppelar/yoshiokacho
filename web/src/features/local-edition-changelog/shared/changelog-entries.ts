@@ -13,6 +13,11 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-24",
+    title: "愛知県豊田市を追加しました",
+    href: routes.aichiMap(),
+  },
+  {
     date: "2026-12-23",
     title:
       "愛知県の知立市・尾張旭市・高浜市・岩倉市・豊明市・日進市・田原市・愛西市・清須市・北名古屋市・弥富市・みよし市を追加しました",
