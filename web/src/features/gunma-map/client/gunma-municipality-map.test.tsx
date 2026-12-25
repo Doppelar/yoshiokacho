@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { GunmaMunicipalityMap } from "./gunma-municipality-map";
 
@@ -23,16 +23,26 @@ describe("GunmaMunicipalityMap", () => {
     expect(museLink.getAttribute("rel")).toBe("noopener noreferrer");
   });
 
-  it("MUSE 版を持つ市町村は、一覧にも MUSE 版を別に並べる（選択しなくても開ける）", () => {
+  it("一覧は地方版と MUSE 版を分け、MUSE 版の一覧には MUSE 版がある市町村だけを並べる", () => {
     render(<GunmaMunicipalityMap />);
-    const takasaki = screen.getByRole("link", { name: /^高崎市（MUSE版）/ });
-    expect(takasaki.getAttribute("target")).toBe("_blank");
-    expect(
-      screen.getAllByRole("link", { name: /^(高崎市|吉岡町)（MUSE版）/ })
-    ).toHaveLength(2);
-    expect(
-      screen.queryByRole("link", { name: /^大泉町（MUSE版）/ })
-    ).toBeNull();
+    const local = screen
+      .getByRole("heading", { name: "みらい議会地方版" })
+      .closest("section");
+    const muse = screen
+      .getByRole("heading", { name: "MUSE版" })
+      .closest("section");
+    if (!local || !muse) throw new Error("一覧がありません");
+    for (const link of within(local).queryAllByRole("link")) {
+      expect(link.getAttribute("href")).not.toMatch(/^https:\/\/muse\.ai\//);
+    }
+    const yoshioka = within(muse).getByRole("link", { name: /^吉岡町/ });
+    expect(yoshioka.getAttribute("href")).toBe(YOSHIOKA_MUSE_HREF);
+    expect(yoshioka.getAttribute("target")).toBe("_blank");
+    expect(within(muse).getByRole("link", { name: /^高崎市/ })).toBeTruthy();
+    expect(within(muse).queryByRole("link", { name: /^大泉町/ })).toBeNull();
+    for (const link of within(muse).getAllByRole("link")) {
+      expect(link.getAttribute("href")).toMatch(/^https:\/\/muse\.ai\//);
+    }
   });
 
   it("選択中カードの MUSE 版の併記は選択中の市町村の分だけ出す", () => {

@@ -12,8 +12,10 @@ import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
 import { formatLiveMunicipalityNames } from "@/features/region-map/shared/utils/live-municipality-names";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
+import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
 import {
   SAITAMA_MUNICIPALITIES,
   type SaitamaMunicipality,
@@ -25,9 +27,15 @@ export function SaitamaMunicipalityMap() {
     SAITAMA_MUNICIPALITIES.find((item) => item.id === selectedId) ??
     SAITAMA_MUNICIPALITIES.find((item) => item.id === "tokorozawa");
 
-  const cities = SAITAMA_MUNICIPALITIES.filter((item) => item.type === "市");
-  const towns = SAITAMA_MUNICIPALITIES.filter((item) => item.type === "町");
-  const villages = SAITAMA_MUNICIPALITIES.filter((item) => item.type === "村");
+  const cities = SAITAMA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "市"
+  );
+  const towns = SAITAMA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "町"
+  );
+  const villages = SAITAMA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "村"
+  );
 
   return (
     <div className="space-y-6">
@@ -73,7 +81,7 @@ export function SaitamaMunicipalityMap() {
       {selected && <SelectedMunicipalityCard municipality={selected} />}
 
       <section>
-        <h2 className="mb-3 text-lg font-bold">市町村を選ぶ</h2>
+        <h2 className="mb-3 text-lg font-bold">みらい議会地方版</h2>
         <MunicipalityGroup
           title="市"
           items={cities}
@@ -93,6 +101,10 @@ export function SaitamaMunicipalityMap() {
           onSelect={setSelectedId}
         />
       </section>
+      <MuseEditionList
+        prefectureCode="11"
+        municipalities={SAITAMA_MUNICIPALITIES}
+      />
     </div>
   );
 }

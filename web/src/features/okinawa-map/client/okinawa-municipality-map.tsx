@@ -12,8 +12,10 @@ import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
 import { UnderConstructionLegend } from "@/features/region-map/shared/components/under-construction-mark";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
+import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
 import {
   OKINAWA_MUNICIPALITIES,
   type OkinawaMunicipality,
@@ -25,9 +27,15 @@ export function OkinawaMunicipalityMap() {
     OKINAWA_MUNICIPALITIES.find((item) => item.id === selectedId) ??
     OKINAWA_MUNICIPALITIES.find((item) => item.id === "ishigaki");
 
-  const cities = OKINAWA_MUNICIPALITIES.filter((item) => item.type === "市");
-  const towns = OKINAWA_MUNICIPALITIES.filter((item) => item.type === "町");
-  const villages = OKINAWA_MUNICIPALITIES.filter((item) => item.type === "村");
+  const cities = OKINAWA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "市"
+  );
+  const towns = OKINAWA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "町"
+  );
+  const villages = OKINAWA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "村"
+  );
 
   return (
     <div className="space-y-6">
@@ -78,7 +86,7 @@ export function OkinawaMunicipalityMap() {
       )}
 
       <section>
-        <h2 className="mb-3 text-lg font-bold">市町村を選ぶ</h2>
+        <h2 className="mb-3 text-lg font-bold">みらい議会地方版</h2>
         <MunicipalityGroup
           title="市"
           items={cities}
@@ -98,6 +106,10 @@ export function OkinawaMunicipalityMap() {
           onSelect={setSelectedId}
         />
       </section>
+      <MuseEditionList
+        prefectureCode="47"
+        municipalities={OKINAWA_MUNICIPALITIES}
+      />
     </div>
   );
 }

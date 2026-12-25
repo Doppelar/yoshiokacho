@@ -12,8 +12,10 @@ import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
 import { UnderConstructionLegend } from "@/features/region-map/shared/components/under-construction-mark";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
+import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
 import {
   HIROSHIMA_MUNICIPALITIES,
   type HiroshimaMunicipality,
@@ -25,9 +27,13 @@ export function HiroshimaMunicipalityMap() {
     HIROSHIMA_MUNICIPALITIES.find((item) => item.id === selectedId) ??
     HIROSHIMA_MUNICIPALITIES.find((item) => item.id === "akitakata");
 
-  const cities = HIROSHIMA_MUNICIPALITIES.filter((item) => item.type === "市");
-  const towns = HIROSHIMA_MUNICIPALITIES.filter((item) => item.type === "町");
-  const villages = HIROSHIMA_MUNICIPALITIES.filter(
+  const cities = HIROSHIMA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "市"
+  );
+  const towns = HIROSHIMA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "町"
+  );
+  const villages = HIROSHIMA_MUNICIPALITIES.map(toLocalEditionItem).filter(
     (item) => item.type === "村"
   );
 
@@ -80,7 +86,7 @@ export function HiroshimaMunicipalityMap() {
       {selected && <SelectedMunicipalityCard municipality={selected} />}
 
       <section>
-        <h2 className="mb-3 text-lg font-bold">市町村を選ぶ</h2>
+        <h2 className="mb-3 text-lg font-bold">みらい議会地方版</h2>
         <MunicipalityGroup
           title="市"
           items={cities}
@@ -102,6 +108,10 @@ export function HiroshimaMunicipalityMap() {
           />
         )}
       </section>
+      <MuseEditionList
+        prefectureCode="34"
+        municipalities={HIROSHIMA_MUNICIPALITIES}
+      />
     </div>
   );
 }

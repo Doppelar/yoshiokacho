@@ -5,6 +5,7 @@ import { Fragment, useState } from "react";
 import { UnderConstructionLegend } from "../shared/components/under-construction-mark";
 import type { RegionMapConfig } from "../shared/types";
 import { hasLocalEditionArea } from "../shared/utils/local-edition-areas";
+import { toLocalEditionItem } from "../shared/utils/muse-editions";
 import {
   countProvisionalEditions,
   isProvisionalEdition,
@@ -15,6 +16,7 @@ import {
 } from "./local-edition-areas";
 import { CodhMapAttribution } from "./map-attribution";
 import { MapChoiceChip, MapHotspot } from "./map-hotspot";
+import { MuseEditionList } from "./muse-edition-list";
 import { ProvisionalLegend } from "./provisional-mark";
 
 export function RegionMunicipalityMap({
@@ -81,10 +83,12 @@ export function RegionMunicipalityMap({
       {hasUnderConstruction && <UnderConstructionLegend />}
       <section aria-labelledby={listId}>
         <h2 id={listId} className="mb-3 text-lg font-bold">
-          市町村を選ぶ
+          みらい議会地方版
         </h2>
         {(["市", "町", "村"] as const).map((type) => {
-          const items = municipalities.filter((item) => item.type === type);
+          const items = municipalities
+            .map(toLocalEditionItem)
+            .filter((item) => item.type === type);
           if (items.length === 0) return null;
           return (
             <section key={type} className="mb-4">
@@ -127,6 +131,10 @@ export function RegionMunicipalityMap({
           );
         })}
       </section>
+      <MuseEditionList
+        prefectureCode={prefectureCode}
+        municipalities={municipalities}
+      />
     </div>
   );
 }

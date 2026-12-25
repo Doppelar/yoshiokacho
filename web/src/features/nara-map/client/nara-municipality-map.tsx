@@ -12,7 +12,9 @@ import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
+import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
 import {
   NARA_MUNICIPALITIES,
   type NaraMunicipality,
@@ -24,9 +26,15 @@ export function NaraMunicipalityMap() {
     NARA_MUNICIPALITIES.find((item) => item.id === selectedId) ??
     NARA_MUNICIPALITIES.find((item) => item.id === "nara");
 
-  const cities = NARA_MUNICIPALITIES.filter((item) => item.type === "市");
-  const towns = NARA_MUNICIPALITIES.filter((item) => item.type === "町");
-  const villages = NARA_MUNICIPALITIES.filter((item) => item.type === "村");
+  const cities = NARA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "市"
+  );
+  const towns = NARA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "町"
+  );
+  const villages = NARA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "村"
+  );
 
   return (
     <div className="space-y-6">
@@ -72,7 +80,7 @@ export function NaraMunicipalityMap() {
       {selected && <SelectedMunicipalityCard municipality={selected} />}
 
       <section>
-        <h2 className="mb-3 text-lg font-bold">市町村を選ぶ</h2>
+        <h2 className="mb-3 text-lg font-bold">みらい議会地方版</h2>
         <MunicipalityGroup
           title="市"
           items={cities}
@@ -92,6 +100,10 @@ export function NaraMunicipalityMap() {
           onSelect={setSelectedId}
         />
       </section>
+      <MuseEditionList
+        prefectureCode="29"
+        municipalities={NARA_MUNICIPALITIES}
+      />
     </div>
   );
 }
