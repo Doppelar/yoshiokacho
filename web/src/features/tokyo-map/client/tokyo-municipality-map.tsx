@@ -11,7 +11,9 @@ import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
+import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
 import {
   TOKYO_GROUPS,
   TOKYO_MUNICIPALITIES,
@@ -103,17 +105,23 @@ export function TokyoMunicipalityMap() {
       {selected && <SelectedMunicipalityCard municipality={selected} />}
 
       <section>
-        <h2 className="mb-3 text-lg font-bold">区市町村を選ぶ</h2>
+        <h2 className="mb-3 text-lg font-bold">みらい議会地方版</h2>
         {TOKYO_GROUPS.map((group) => (
           <MunicipalityGroup
             key={group}
             title={group}
-            items={TOKYO_MUNICIPALITIES.filter((item) => item.group === group)}
+            items={TOKYO_MUNICIPALITIES.map(toLocalEditionItem).filter(
+              (item) => item.group === group
+            )}
             selectedId={selectedId}
             onSelect={setSelectedId}
           />
         ))}
       </section>
+      <MuseEditionList
+        prefectureCode="13"
+        municipalities={TOKYO_MUNICIPALITIES}
+      />
     </div>
   );
 }

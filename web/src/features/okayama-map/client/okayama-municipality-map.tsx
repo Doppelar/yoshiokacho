@@ -10,8 +10,10 @@ import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
 import { ProvisionalLegend } from "@/features/region-map/client/provisional-mark";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
+import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
 import {
   countProvisionalEditions,
   isProvisionalEdition,
@@ -87,7 +89,7 @@ export function OkayamaMunicipalityMap() {
 
       <section aria-labelledby="okayama-municipality-list">
         <h2 id="okayama-municipality-list" className="mb-3 text-lg font-bold">
-          市町村を選ぶ
+          みらい議会地方版
         </h2>
         {(["市", "町", "村"] as const).map((type) => (
           <section key={type} className="mb-4">
@@ -95,8 +97,9 @@ export function OkayamaMunicipalityMap() {
               {type}
             </h3>
             <div className="flex flex-wrap gap-2">
-              {OKAYAMA_MUNICIPALITIES.filter((item) => item.type === type).map(
-                (item) => (
+              {OKAYAMA_MUNICIPALITIES.map(toLocalEditionItem)
+                .filter((item) => item.type === type)
+                .map((item) => (
                   <MapChoiceChip
                     key={item.id}
                     name={item.name}
@@ -106,12 +109,15 @@ export function OkayamaMunicipalityMap() {
                     provisional={isProvisionalEdition("33", item.href)}
                     onSelect={() => setSelectedId(item.id)}
                   />
-                )
-              )}
+                ))}
             </div>
           </section>
         ))}
       </section>
+      <MuseEditionList
+        prefectureCode="33"
+        municipalities={OKAYAMA_MUNICIPALITIES}
+      />
     </div>
   );
 }

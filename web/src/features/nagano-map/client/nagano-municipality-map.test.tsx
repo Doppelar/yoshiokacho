@@ -44,7 +44,7 @@ describe("NaganoMunicipalityMap", () => {
       "野沢温泉村",
       "https://muse.ai/s/mirai-gikai-nozawaonsen-mura-wr6pxnxuxouxgxzxu/ANKhHJoFBOJn9iUL71JZtYvvERXX4Rl9_oPpdvnP_3c",
     ],
-  ])("%sを地図と一覧の両方から別タブで開ける", (name, href) => {
+  ])("%sを地図と MUSE 版の一覧の両方から別タブで開ける", (name, href) => {
     render(<NaganoMunicipalityMap />);
     const links = screen.getAllByRole("link", { name: new RegExp(name) });
     expect(links).toHaveLength(2);
@@ -53,6 +53,12 @@ describe("NaganoMunicipalityMap", () => {
       expect(link.getAttribute("target")).toBe("_blank");
       expect(link.getAttribute("rel")).toBe("noopener noreferrer");
     }
-    expect(screen.queryByRole("button", { name: /準備中/ })).toBeNull();
+    const muse = screen
+      .getByRole("heading", { name: "MUSE版" })
+      .closest("section");
+    if (!muse) throw new Error("MUSE版の一覧がありません");
+    expect(
+      within(muse).getByRole("link", { name: new RegExp(name) })
+    ).toBeTruthy();
   });
 });

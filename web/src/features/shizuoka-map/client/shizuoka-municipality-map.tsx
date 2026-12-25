@@ -12,7 +12,9 @@ import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
+import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
 import {
   SHIZUOKA_MUNICIPALITIES,
   type ShizuokaMunicipality,
@@ -24,8 +26,12 @@ export function ShizuokaMunicipalityMap() {
     SHIZUOKA_MUNICIPALITIES.find((item) => item.id === selectedId) ??
     SHIZUOKA_MUNICIPALITIES.find((item) => item.id === "numazu");
 
-  const cities = SHIZUOKA_MUNICIPALITIES.filter((item) => item.type === "市");
-  const towns = SHIZUOKA_MUNICIPALITIES.filter((item) => item.type === "町");
+  const cities = SHIZUOKA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "市"
+  );
+  const towns = SHIZUOKA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "町"
+  );
 
   return (
     <div className="space-y-6">
@@ -71,7 +77,7 @@ export function ShizuokaMunicipalityMap() {
       {selected && <SelectedMunicipalityCard municipality={selected} />}
 
       <section>
-        <h2 className="mb-3 text-lg font-bold">市町村を選ぶ</h2>
+        <h2 className="mb-3 text-lg font-bold">みらい議会地方版</h2>
         <MunicipalityGroup
           title="市"
           items={cities}
@@ -85,6 +91,10 @@ export function ShizuokaMunicipalityMap() {
           onSelect={setSelectedId}
         />
       </section>
+      <MuseEditionList
+        prefectureCode="22"
+        municipalities={SHIZUOKA_MUNICIPALITIES}
+      />
     </div>
   );
 }

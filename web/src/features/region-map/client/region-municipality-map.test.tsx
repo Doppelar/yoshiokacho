@@ -1,5 +1,11 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import type { RegionMapConfig } from "../shared/types";
 import { RegionMunicipalityMap } from "./region-municipality-map";
@@ -120,5 +126,67 @@ describe("RegionMunicipalityMap", () => {
   it("工事中の自治体がなければ凡例を出さない", () => {
     render(<RegionMunicipalityMap {...config} />);
     expect(screen.queryByText(/今は表示できない/)).toBeNull();
+  });
+
+  it("一覧は上に地方版、下に MUSE 版がある市町村だけを分けて並べる", () => {
+    const MUSE = "https://muse.ai/s/mirai-gikai-x/abc";
+    render(
+      <RegionMunicipalityMap
+        {...config}
+        prefectureCode="99"
+        municipalities={[
+          {
+            id: "a",
+            name: "両方市",
+            type: "市",
+            mapX: 10,
+            mapY: 10,
+            status: "live",
+            href: "https://example.com/both",
+            external: true,
+            additionalSites: [{ label: "別サイト", href: MUSE }],
+          },
+          {
+            id: "b",
+            name: "MUSE町",
+            type: "町",
+            mapX: 20,
+            mapY: 20,
+            status: "live",
+            href: MUSE,
+            external: true,
+          },
+          {
+            id: "c",
+            name: "準備村",
+            type: "村",
+            mapX: 30,
+            mapY: 30,
+            status: "upcoming",
+          },
+        ]}
+      />
+    );
+    const local = screen
+      .getByRole("heading", { name: "みらい議会地方版" })
+      .closest("section");
+    const muse = screen
+      .getByRole("heading", { name: "MUSE版" })
+      .closest("section");
+    if (!local || !muse) throw new Error("一覧がありません");
+    expect(
+      within(local)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href"))
+    ).toEqual(["https://example.com/both"]);
+    expect(
+      within(muse)
+        .getAllByRole("link")
+        .map((link) => link.textContent)
+    ).toEqual([
+      expect.stringMatching(/^両方市/),
+      expect.stringMatching(/^MUSE町/),
+    ]);
+    expect(within(muse).queryByText(/準備村/)).toBeNull();
   });
 });

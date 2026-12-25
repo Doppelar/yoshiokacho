@@ -12,7 +12,9 @@ import {
   MapChoiceChip,
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
+import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
+import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
 import {
   CHIBA_MUNICIPALITIES,
   type ChibaMunicipality,
@@ -24,9 +26,15 @@ export function ChibaMunicipalityMap() {
     CHIBA_MUNICIPALITIES.find((item) => item.id === selectedId) ??
     CHIBA_MUNICIPALITIES.find((item) => item.id === "kimitsu");
 
-  const cities = CHIBA_MUNICIPALITIES.filter((item) => item.type === "市");
-  const towns = CHIBA_MUNICIPALITIES.filter((item) => item.type === "町");
-  const villages = CHIBA_MUNICIPALITIES.filter((item) => item.type === "村");
+  const cities = CHIBA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "市"
+  );
+  const towns = CHIBA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "町"
+  );
+  const villages = CHIBA_MUNICIPALITIES.map(toLocalEditionItem).filter(
+    (item) => item.type === "村"
+  );
 
   return (
     <div className="space-y-6">
@@ -72,7 +80,7 @@ export function ChibaMunicipalityMap() {
       {selected && <SelectedMunicipalityCard municipality={selected} />}
 
       <section>
-        <h2 className="mb-3 text-lg font-bold">市町村を選ぶ</h2>
+        <h2 className="mb-3 text-lg font-bold">みらい議会地方版</h2>
         <MunicipalityGroup
           title="市"
           items={cities}
@@ -92,6 +100,10 @@ export function ChibaMunicipalityMap() {
           onSelect={setSelectedId}
         />
       </section>
+      <MuseEditionList
+        prefectureCode="12"
+        municipalities={CHIBA_MUNICIPALITIES}
+      />
     </div>
   );
 }
