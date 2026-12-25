@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-25",
+    title:
+      "奈良県の大和高田市・大和郡山市・天理市・橿原市・桜井市・五條市・御所市・香芝市・葛城市・宇陀市・平群町を新しいサイトに切り替えました（これまでのMUSE版も別サイトとして掲載）",
+    href: routes.naraMap(),
+  },
+  {
+    date: "2026-12-25",
     title: "福岡県北九州市を追加しました",
     href: routes.fukuokaMap(),
   },
