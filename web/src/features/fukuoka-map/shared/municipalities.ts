@@ -23,7 +23,9 @@ export const FUKUOKA_MUNICIPALITIES: readonly FukuokaMunicipality[] = [
     type: "市",
     mapX: 69.9,
     mapY: 33.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://miraigikai-kitakyushu-three.vercel.app/",
+    external: true,
   },
   {
     id: "fukuoka",
