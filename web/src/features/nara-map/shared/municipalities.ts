@@ -221,8 +221,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 23.7,
     mapY: 21.1,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-sango-cho-xmy7bj2xpckxt8/t6IKsBBKAxGmZeCncBPGf5vLbdNd72YHF_cktKBzXnk",
+    href: "https://mirai-gikai-sango.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-sango-cho-xmy7bj2xpckxt8/t6IKsBBKAxGmZeCncBPGf5vLbdNd72YHF_cktKBzXnk",
+      },
+    ],
   },
   {
     id: "ikaruga",
@@ -231,8 +237,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 29.8,
     mapY: 20.1,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-ikaruga-cho-zj7bgxymxt6x0n/ahSYi7K20tqRSqzamGVAGJ4JglVLhFGx2J9Q2mgnC1I",
+    href: "https://mirai-gikai-ikaruga.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-ikaruga-cho-zj7bgxymxt6x0n/ahSYi7K20tqRSqzamGVAGJ4JglVLhFGx2J9Q2mgnC1I",
+      },
+    ],
   },
   {
     id: "ando",
@@ -241,8 +253,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 33,
     mapY: 21.3,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-ando-cho-mr7bmr36fxqw/a7fR_RvW4CS_8a0_N_Y76sXNCu5txgoYJ-6m1g-cHE8",
+    href: "https://mirai-gikai-ando.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-ando-cho-mr7bmr36fxqw/a7fR_RvW4CS_8a0_N_Y76sXNCu5txgoYJ-6m1g-cHE8",
+      },
+    ],
   },
   {
     id: "kawanishi",
@@ -251,8 +269,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 35.3,
     mapY: 22.7,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-kawanishi-cho-xnxy7bmr7nx0xjxn/vTdbtSsnuWVhN_-Mxf6ZUeztS-eotdMUCVTKvzxWT4o",
+    href: "https://mirai-gikai-kawanishi.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-kawanishi-cho-xnxy7bmr7nx0xjxn/vTdbtSsnuWVhN_-Mxf6ZUeztS-eotdMUCVTKvzxWT4o",
+      },
+    ],
   },
   {
     id: "miyake",
@@ -261,8 +285,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 35.5,
     mapY: 24.2,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-miyake-cho-yr7bmqxuxyxkmxq/KJaReiSQ8m4ZWnsCUh_j33am7PhjJRNlz4NA_l8CpmA",
+    href: "https://mirai-gikai-miyake.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-miyake-cho-yr7bmqxuxyxkmxq/KJaReiSQ8m4ZWnsCUh_j33am7PhjJRNlz4NA_l8CpmA",
+      },
+    ],
   },
   {
     id: "tawaramoto",
@@ -271,8 +301,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 38.1,
     mapY: 26.2,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-tawaramoto-cho-gn7bgxdxdh2xgy/M5zmY0-3JACRBuzJB-xVGQFMTlTJ_4_L6Qf4IniKduY",
+    href: "https://mirai-gikai-tawaramoto.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-tawaramoto-cho-gn7bgxdxdh2xgy/M5zmY0-3JACRBuzJB-xVGQFMTlTJ_4_L6Qf4IniKduY",
+      },
+    ],
   },
   {
     id: "takatori",
@@ -281,8 +317,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 38.2,
     mapY: 37.9,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-takatori-cho-gj7bmzxqzbxpw/n46XT8SNgTFXXgP8-m9CGODDw78BBSAkEt9d3uyGiek",
+    href: "https://mirai-gikai-takatori.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-takatori-cho-gj7bmzxqzbxpw/n46XT8SNgTFXXgP8-m9CGODDw78BBSAkEt9d3uyGiek",
+      },
+    ],
   },
   {
     id: "kammaki",
@@ -291,8 +333,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 27.8,
     mapY: 25,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-kanmaki-cho-xwr7bmrdxvxb9q/L4YaO4uXk1RXrqBMzTI-byp02VcLyRv0HOjIVkMK3Cg",
+    href: "https://mirai-gikai-kanmaki.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-kanmaki-cho-xwr7bmrdxvxb9q/L4YaO4uXk1RXrqBMzTI-byp02VcLyRv0HOjIVkMK3Cg",
+      },
+    ],
   },
   {
     id: "oji",
@@ -311,8 +359,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 31.9,
     mapY: 26.5,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-koryo-cho-ih7bgpxmxh5t6/U1nb8LeRC_5ECtfZK6TgH5lU8MGvsw6z_Z_PFv5MQUQ",
+    href: "https://mirai-gikai-koryo.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-koryo-cho-ih7bgpxmxh5t6/U1nb8LeRC_5ECtfZK6TgH5lU8MGvsw6z_Z_PFv5MQUQ",
+      },
+    ],
   },
   {
     id: "kawai",
@@ -321,8 +375,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 30,
     mapY: 23.5,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-kawai-cho-ar7bmrbdxlkc/DJ-ALpojgcSUm3aZR3vRC7ESF6MvTfrd7R9cbtMHF0g",
+    href: "https://mirai-gikai-kawai.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-kawai-cho-ar7bmrbdxlkc/DJ-ALpojgcSUm3aZR3vRC7ESF6MvTfrd7R9cbtMHF0g",
+      },
+    ],
   },
   {
     id: "yoshino",
@@ -331,8 +391,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 51.2,
     mapY: 42,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-yoshino-cho-zxp7bmxr6wkxe1/o3rgXKTFyKQ0VwKHgAcuJnL7aYazuvJ1AwWVYjCG928",
+    href: "https://mirai-gikai-yoshino.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-yoshino-cho-zxp7bmxr6wkxe1/o3rgXKTFyKQ0VwKHgAcuJnL7aYazuvJ1AwWVYjCG928",
+      },
+    ],
   },
   {
     id: "oyodo",
@@ -341,8 +407,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 38.7,
     mapY: 41.5,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-oyodo-cho-uxg7bmrajxoxis/wdvsS0P6bchEL3quhYx9wH3bnr8VJqkzUTCb3RTgipw",
+    href: "https://mirai-gikai-oyodo.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-oyodo-cho-uxg7bmrajxoxis/wdvsS0P6bchEL3quhYx9wH3bnr8VJqkzUTCb3RTgipw",
+      },
+    ],
   },
   {
     id: "shimoichi",
@@ -351,8 +423,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 39.8,
     mapY: 48.2,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-shimoichi-cho-xqo7bnxexlxzxgxoxw/kh314otAkWcCfhr_qjeecg2XasxlpKRER8PocQJw0xU",
+    href: "https://mirai-gikai-shimoichi.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-shimoichi-cho-xqo7bnxexlxzxgxoxw/kh314otAkWcCfhr_qjeecg2XasxlpKRER8PocQJw0xU",
+      },
+    ],
   },
   {
     id: "yamazoe",
@@ -361,8 +439,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 68.6,
     mapY: 15,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-yamazoe-mura-xgi7bqnxzzo5i/8pouaEmKuD81N3WTskGV3PonP2LBNW3wNphkrhDLkFo",
+    href: "https://mirai-gikai-yamazoe.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-yamazoe-mura-xgi7bqnxzzo5i/8pouaEmKuD81N3WTskGV3PonP2LBNW3wNphkrhDLkFo",
+      },
+    ],
   },
   {
     id: "soni",
@@ -371,8 +455,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 81.2,
     mapY: 29.8,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-soni-mura-xxi7bqnm45k5/jdgDu-2uof2yd7hapUGYnjNvEDRVxt61GuWk64g8YSg",
+    href: "https://mirai-gikai-soni.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-soni-mura-xxi7bqnm45k5/jdgDu-2uof2yd7hapUGYnjNvEDRVxt61GuWk64g8YSg",
+      },
+    ],
   },
   {
     id: "mitsue",
@@ -381,8 +471,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 86,
     mapY: 33.9,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-mitsue-mura-xri7bqnq7xq3xv/tDv5Yp6S0oqasWva67FxsmIpvG1JZMbSoSoi4WGSsM8",
+    href: "https://mirai-gikai-mitsue.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-mitsue-mura-xri7bqnq7xq3xv/tDv5Yp6S0oqasWva67FxsmIpvG1JZMbSoSoi4WGSsM8",
+      },
+    ],
   },
   {
     id: "asuka",
@@ -391,8 +487,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 42.6,
     mapY: 35.8,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-asuka-mura-xle7bnfxv14y1/Mb6qUbeXpDCo52jsaaMzfaG2otqDMlUes8kKznxEM4k",
+    href: "https://mirai-gikai-asuka.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-asuka-mura-xle7bnfxv14y1/Mb6qUbeXpDCo52jsaaMzfaG2otqDMlUes8kKznxEM4k",
+      },
+    ],
   },
   {
     id: "kurotaki",
@@ -401,8 +503,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 47.3,
     mapY: 51.2,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-kurotaki-mura-bxq7brxsiqxmxk5/HP7o1ICVLe5kvSQlciLUukG_2a5bSOZfYyNZZPClnNs",
+    href: "https://mirai-gikai-kurotaki.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-kurotaki-mura-bxq7brxsiqxmxk5/HP7o1ICVLe5kvSQlciLUukG_2a5bSOZfYyNZZPClnNs",
+      },
+    ],
   },
   {
     id: "tenkawa",
@@ -411,8 +519,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 47.9,
     mapY: 59.4,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-tenkawa-mura-xtxh7bqvxvxzxrxs5/YnSars2vpLPpmJSQwmGitho5AcyJNKALhIvb8k5nABs",
+    href: "https://mirai-gikai-tenkawa.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-tenkawa-mura-xtxh7bqvxvxzxrxs5/YnSars2vpLPpmJSQwmGitho5AcyJNKALhIvb8k5nABs",
+      },
+    ],
   },
   {
     id: "nosegawa",
@@ -421,8 +535,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 18.5,
     mapY: 68.7,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-nosegawa-mura-zxe7bskzxgvwxf/3l8TtsuChbClV2H4c1DXqVR18ZCQVdkRgTPkxI8Znnk",
+    href: "https://mirai-gikai-nosegawa.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-nosegawa-mura-zxe7bskzxgvwxf/3l8TtsuChbClV2H4c1DXqVR18ZCQVdkRgTPkxI8Znnk",
+      },
+    ],
   },
   {
     id: "totsukawa",
@@ -431,8 +551,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 34.2,
     mapY: 81.4,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-totsukawa-mura-xli7bqnubxaxnxl/OZiPUx9q66Q3oz_Ia4ItpmZzjZgAKwOsEzpApoYWsRI",
+    href: "https://mirai-gikai-totsukawa.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-totsukawa-mura-xli7bqnubxaxnxl/OZiPUx9q66Q3oz_Ia4ItpmZzjZgAKwOsEzpApoYWsRI",
+      },
+    ],
   },
   {
     id: "shimokitayama",
@@ -441,8 +567,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 58.9,
     mapY: 77.9,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-shimokitayama-mura-xnxd7brv7rxtk3/Rh_ynQpDJODTz7YT91gi7UbbIg0_lOixV4dzkM3wVYE",
+    href: "https://mirai-gikai-shimokitayama.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-shimokitayama-mura-xnxd7brv7rxtk3/Rh_ynQpDJODTz7YT91gi7UbbIg0_lOixV4dzkM3wVYE",
+      },
+    ],
   },
   {
     id: "kamikitayama",
@@ -451,8 +583,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 67.8,
     mapY: 68.5,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-kamikitayama-mura-gxn7bsaxxsxeixg/bxESx-D8vSBkz7krz2dGSa_xg9fMh-3yW9sBdrwNnkg",
+    href: "https://mirai-gikai-kamikitayama.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-kamikitayama-mura-gxn7bsaxxsxeixg/bxESx-D8vSBkz7krz2dGSa_xg9fMh-3yW9sBdrwNnkg",
+      },
+    ],
   },
   {
     id: "kawakami",
@@ -461,8 +599,14 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 67.8,
     mapY: 52.7,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-kawakami-mura-kxn7brkwjxj0u/RvEhLst819oBnHhPY4SLvJgAL5UC1lAkRWnrRa_xylc",
+    href: "https://mirai-gikai-kawakami.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-kawakami-mura-kxn7brkwjxj0u/RvEhLst819oBnHhPY4SLvJgAL5UC1lAkRWnrRa_xylc",
+      },
+    ],
   },
   {
     id: "higashiyoshino",
@@ -471,7 +615,13 @@ export const NARA_MUNICIPALITIES: readonly NaraMunicipality[] = [
     mapX: 68.8,
     mapY: 41.2,
     status: "live",
-    href: "https://muse.ai/s/mirai-gikai-higashiyoshino-mura-xqi7bqnqxnxnwe/MKPln-wPUcNKDO2OWp_IDWY9qhnZPKZYef0J0H7ChOw",
+    href: "https://mirai-gikai-higashiyoshino.vercel.app/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-higashiyoshino-mura-xqi7bqnqxnxnwe/MKPln-wPUcNKDO2OWp_IDWY9qhnZPKZYef0J0H7ChOw",
+      },
+    ],
   },
 ];
