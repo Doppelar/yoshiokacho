@@ -14,6 +14,12 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-25",
+    title:
+      "静岡県の三島市・御殿場市・袋井市・下田市・裾野市・湖西市・伊豆市・御前崎市・菊川市・伊豆の国市・牧之原市・東伊豆町・河津町・南伊豆町・松崎町・西伊豆町・函南町・清水町・長泉町・小山町・吉田町・川根本町・森町を追加し、静岡県の全35市町がそろいました（沼津市は新しいサイトに切り替え、これまでのサイトも別サイトとして掲載）",
+    href: routes.shizuokaMap(),
+  },
+  {
+    date: "2026-12-25",
     title: "山形県中山町を追加しました",
     href: routes.yamagataMap(),
   },
