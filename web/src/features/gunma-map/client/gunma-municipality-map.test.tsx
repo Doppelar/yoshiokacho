@@ -23,7 +23,7 @@ describe("GunmaMunicipalityMap", () => {
     expect(museLink.getAttribute("rel")).toBe("noopener noreferrer");
   });
 
-  it("一覧は地方版と MUSE 版を分け、MUSE 版の一覧には MUSE 版がある市町村だけを並べる", () => {
+  it("地方版がある市町村は上の一覧で地方版を開き、MUSE 版の一覧には MUSE 版がある市町村だけを並べる", () => {
     render(<GunmaMunicipalityMap />);
     const local = screen
       .getByRole("heading", { name: "みらい議会地方版" })
@@ -32,9 +32,11 @@ describe("GunmaMunicipalityMap", () => {
       .getByRole("heading", { name: "MUSE版" })
       .closest("section");
     if (!local || !muse) throw new Error("一覧がありません");
-    for (const link of within(local).queryAllByRole("link")) {
-      expect(link.getAttribute("href")).not.toMatch(/^https:\/\/muse\.ai\//);
-    }
+    expect(
+      within(local)
+        .getByRole("link", { name: /^吉岡町/ })
+        .getAttribute("href")
+    ).not.toBe(YOSHIOKA_MUSE_HREF);
     const yoshioka = within(muse).getByRole("link", { name: /^吉岡町/ });
     expect(yoshioka.getAttribute("href")).toBe(YOSHIOKA_MUSE_HREF);
     expect(yoshioka.getAttribute("target")).toBe("_blank");

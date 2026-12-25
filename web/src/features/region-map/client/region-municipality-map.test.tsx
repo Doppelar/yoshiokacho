@@ -128,7 +128,7 @@ describe("RegionMunicipalityMap", () => {
     expect(screen.queryByText(/今は表示できない/)).toBeNull();
   });
 
-  it("一覧は上に地方版、下に MUSE 版がある市町村だけを分けて並べる", () => {
+  it("一覧は上に地方版（無ければ MUSE 版）、下に地方版と重複する MUSE 版を並べる", () => {
     const MUSE = "https://muse.ai/s/mirai-gikai-x/abc";
     render(
       <RegionMunicipalityMap
@@ -178,15 +178,15 @@ describe("RegionMunicipalityMap", () => {
       within(local)
         .getAllByRole("link")
         .map((link) => link.getAttribute("href"))
-    ).toEqual(["https://example.com/both"]);
+    ).toEqual([
+      "https://example.com/both",
+      "https://muse.ai/s/mirai-gikai-x/abc",
+    ]);
     expect(
       within(muse)
         .getAllByRole("link")
         .map((link) => link.textContent)
-    ).toEqual([
-      expect.stringMatching(/^両方市/),
-      expect.stringMatching(/^MUSE町/),
-    ]);
+    ).toEqual([expect.stringMatching(/^両方市/)]);
     expect(within(muse).queryByText(/準備村/)).toBeNull();
   });
 });

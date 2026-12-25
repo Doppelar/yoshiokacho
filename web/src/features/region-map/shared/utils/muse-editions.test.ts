@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { listMuseEditions, toLocalEditionItem } from "./muse-editions";
+import {
+  type EditionLinkFields,
+  listDuplicateMuseEditions,
+  listMuseEditions,
+  toLocalEditionItem,
+} from "./muse-editions";
 
 const MUSE = "https://muse.ai/s/mirai-gikai-a/abc";
 const MUSE2 = "https://muse.ai/s/mirai-gikai-a2/def";
@@ -25,13 +30,20 @@ describe("toLocalEditionItem", () => {
     });
   });
 
-  it("MUSE 版しか無ければリンクの無い項目にする", () => {
+  it("地方版が無く MUSE 版だけなら MUSE 版へ案内する", () => {
     const item = toLocalEditionItem({
       id: "a",
       name: "A市",
       href: MUSE,
       external: true,
     });
+    expect(item.href).toBe(MUSE);
+    expect(item.external).toBe(true);
+  });
+
+  it("地方版も MUSE 版も無ければリンクの無い項目にする", () => {
+    const bare: EditionLinkFields = { id: "a", name: "A市" };
+    const item = toLocalEditionItem(bare);
     expect(item.href).toBeUndefined();
     expect(item.external).toBeUndefined();
   });
@@ -99,6 +111,32 @@ describe("listMuseEditions", () => {
     ).toEqual([
       { id: "a", name: "A市", href: MUSE },
       { id: "a-2", name: "A市（2）", href: MUSE2 },
+    ]);
+  });
+});
+
+describe("listDuplicateMuseEditions", () => {
+  it("上の一覧で案内する MUSE 版は除き、地方版と重複する MUSE 版だけを返す", () => {
+    expect(
+      listDuplicateMuseEditions([
+        { id: "a", name: "A市", href: MUSE },
+        {
+          id: "b",
+          name: "B市",
+          href: LOCAL,
+          additionalSites: [{ label: "別サイト", href: MUSE }],
+        },
+        {
+          id: "c",
+          name: "C町",
+          href: MUSE,
+          additionalSites: [{ label: "別サイト", href: MUSE2 }],
+        },
+        { id: "d", name: "D町" },
+      ])
+    ).toEqual([
+      { id: "b", name: "B市", href: MUSE },
+      { id: "c-2", name: "C町（2）", href: MUSE2 },
     ]);
   });
 });
