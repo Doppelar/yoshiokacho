@@ -24,139 +24,180 @@ const LIVE_SITES = [
   ["葛城市", "katsuragi", "https://mirai-gikai-katsuragi.vercel.app/"],
   ["宇陀市", "uda", "https://mirai-gikai-uda.vercel.app/"],
   ["平群町", "heguri", "https://mirai-gikai-heguri.vercel.app/"],
-  [
-    "三郷町",
-    "sango",
-    "https://muse.ai/s/mirai-gikai-sango-cho-xmy7bj2xpckxt8/t6IKsBBKAxGmZeCncBPGf5vLbdNd72YHF_cktKBzXnk",
-  ],
-  [
-    "斑鳩町",
-    "ikaruga",
-    "https://muse.ai/s/mirai-gikai-ikaruga-cho-zj7bgxymxt6x0n/ahSYi7K20tqRSqzamGVAGJ4JglVLhFGx2J9Q2mgnC1I",
-  ],
-  [
-    "安堵町",
-    "ando",
-    "https://muse.ai/s/mirai-gikai-ando-cho-mr7bmr36fxqw/a7fR_RvW4CS_8a0_N_Y76sXNCu5txgoYJ-6m1g-cHE8",
-  ],
-  [
-    "川西町",
-    "kawanishi",
-    "https://muse.ai/s/mirai-gikai-kawanishi-cho-xnxy7bmr7nx0xjxn/vTdbtSsnuWVhN_-Mxf6ZUeztS-eotdMUCVTKvzxWT4o",
-  ],
-  [
-    "三宅町",
-    "miyake",
-    "https://muse.ai/s/mirai-gikai-miyake-cho-yr7bmqxuxyxkmxq/KJaReiSQ8m4ZWnsCUh_j33am7PhjJRNlz4NA_l8CpmA",
-  ],
-  [
-    "田原本町",
-    "tawaramoto",
-    "https://muse.ai/s/mirai-gikai-tawaramoto-cho-gn7bgxdxdh2xgy/M5zmY0-3JACRBuzJB-xVGQFMTlTJ_4_L6Qf4IniKduY",
-  ],
-  [
-    "高取町",
-    "takatori",
-    "https://muse.ai/s/mirai-gikai-takatori-cho-gj7bmzxqzbxpw/n46XT8SNgTFXXgP8-m9CGODDw78BBSAkEt9d3uyGiek",
-  ],
-  [
-    "上牧町",
-    "kammaki",
-    "https://muse.ai/s/mirai-gikai-kanmaki-cho-xwr7bmrdxvxb9q/L4YaO4uXk1RXrqBMzTI-byp02VcLyRv0HOjIVkMK3Cg",
-  ],
+  ["三郷町", "sango", "https://mirai-gikai-sango.vercel.app/"],
+  ["斑鳩町", "ikaruga", "https://mirai-gikai-ikaruga.vercel.app/"],
+  ["安堵町", "ando", "https://mirai-gikai-ando.vercel.app/"],
+  ["川西町", "kawanishi", "https://mirai-gikai-kawanishi.vercel.app/"],
+  ["三宅町", "miyake", "https://mirai-gikai-miyake.vercel.app/"],
+  ["田原本町", "tawaramoto", "https://mirai-gikai-tawaramoto.vercel.app/"],
+  ["高取町", "takatori", "https://mirai-gikai-takatori.vercel.app/"],
+  ["上牧町", "kammaki", "https://mirai-gikai-kanmaki.vercel.app/"],
   [
     "王寺町",
     "oji",
     "https://muse.ai/s/mirai-gikai-oji-cho-xjd7bifzxtq3xr/te0FU0E_5nEBmhZwW8b1ll8qj9afXKM7EzLh-kduqHY",
   ],
-  [
-    "広陵町",
-    "koryo",
-    "https://muse.ai/s/mirai-gikai-koryo-cho-ih7bgpxmxh5t6/U1nb8LeRC_5ECtfZK6TgH5lU8MGvsw6z_Z_PFv5MQUQ",
-  ],
-  [
-    "河合町",
-    "kawai",
-    "https://muse.ai/s/mirai-gikai-kawai-cho-ar7bmrbdxlkc/DJ-ALpojgcSUm3aZR3vRC7ESF6MvTfrd7R9cbtMHF0g",
-  ],
-  [
-    "吉野町",
-    "yoshino",
-    "https://muse.ai/s/mirai-gikai-yoshino-cho-zxp7bmxr6wkxe1/o3rgXKTFyKQ0VwKHgAcuJnL7aYazuvJ1AwWVYjCG928",
-  ],
-  [
-    "大淀町",
-    "oyodo",
-    "https://muse.ai/s/mirai-gikai-oyodo-cho-uxg7bmrajxoxis/wdvsS0P6bchEL3quhYx9wH3bnr8VJqkzUTCb3RTgipw",
-  ],
-  [
-    "下市町",
-    "shimoichi",
-    "https://muse.ai/s/mirai-gikai-shimoichi-cho-xqo7bnxexlxzxgxoxw/kh314otAkWcCfhr_qjeecg2XasxlpKRER8PocQJw0xU",
-  ],
-  [
-    "山添村",
-    "yamazoe",
-    "https://muse.ai/s/mirai-gikai-yamazoe-mura-xgi7bqnxzzo5i/8pouaEmKuD81N3WTskGV3PonP2LBNW3wNphkrhDLkFo",
-  ],
-  [
-    "曽爾村",
-    "soni",
-    "https://muse.ai/s/mirai-gikai-soni-mura-xxi7bqnm45k5/jdgDu-2uof2yd7hapUGYnjNvEDRVxt61GuWk64g8YSg",
-  ],
-  [
-    "御杖村",
-    "mitsue",
-    "https://muse.ai/s/mirai-gikai-mitsue-mura-xri7bqnq7xq3xv/tDv5Yp6S0oqasWva67FxsmIpvG1JZMbSoSoi4WGSsM8",
-  ],
-  [
-    "明日香村",
-    "asuka",
-    "https://muse.ai/s/mirai-gikai-asuka-mura-xle7bnfxv14y1/Mb6qUbeXpDCo52jsaaMzfaG2otqDMlUes8kKznxEM4k",
-  ],
-  [
-    "黒滝村",
-    "kurotaki",
-    "https://muse.ai/s/mirai-gikai-kurotaki-mura-bxq7brxsiqxmxk5/HP7o1ICVLe5kvSQlciLUukG_2a5bSOZfYyNZZPClnNs",
-  ],
-  [
-    "天川村",
-    "tenkawa",
-    "https://muse.ai/s/mirai-gikai-tenkawa-mura-xtxh7bqvxvxzxrxs5/YnSars2vpLPpmJSQwmGitho5AcyJNKALhIvb8k5nABs",
-  ],
-  [
-    "野迫川村",
-    "nosegawa",
-    "https://muse.ai/s/mirai-gikai-nosegawa-mura-zxe7bskzxgvwxf/3l8TtsuChbClV2H4c1DXqVR18ZCQVdkRgTPkxI8Znnk",
-  ],
-  [
-    "十津川村",
-    "totsukawa",
-    "https://muse.ai/s/mirai-gikai-totsukawa-mura-xli7bqnubxaxnxl/OZiPUx9q66Q3oz_Ia4ItpmZzjZgAKwOsEzpApoYWsRI",
-  ],
+  ["広陵町", "koryo", "https://mirai-gikai-koryo.vercel.app/"],
+  ["河合町", "kawai", "https://mirai-gikai-kawai.vercel.app/"],
+  ["吉野町", "yoshino", "https://mirai-gikai-yoshino.vercel.app/"],
+  ["大淀町", "oyodo", "https://mirai-gikai-oyodo.vercel.app/"],
+  ["下市町", "shimoichi", "https://mirai-gikai-shimoichi.vercel.app/"],
+  ["山添村", "yamazoe", "https://mirai-gikai-yamazoe.vercel.app/"],
+  ["曽爾村", "soni", "https://mirai-gikai-soni.vercel.app/"],
+  ["御杖村", "mitsue", "https://mirai-gikai-mitsue.vercel.app/"],
+  ["明日香村", "asuka", "https://mirai-gikai-asuka.vercel.app/"],
+  ["黒滝村", "kurotaki", "https://mirai-gikai-kurotaki.vercel.app/"],
+  ["天川村", "tenkawa", "https://mirai-gikai-tenkawa.vercel.app/"],
+  ["野迫川村", "nosegawa", "https://mirai-gikai-nosegawa.vercel.app/"],
+  ["十津川村", "totsukawa", "https://mirai-gikai-totsukawa.vercel.app/"],
   [
     "下北山村",
     "shimokitayama",
-    "https://muse.ai/s/mirai-gikai-shimokitayama-mura-xnxd7brv7rxtk3/Rh_ynQpDJODTz7YT91gi7UbbIg0_lOixV4dzkM3wVYE",
+    "https://mirai-gikai-shimokitayama.vercel.app/",
   ],
-  [
-    "上北山村",
-    "kamikitayama",
-    "https://muse.ai/s/mirai-gikai-kamikitayama-mura-gxn7bsaxxsxeixg/bxESx-D8vSBkz7krz2dGSa_xg9fMh-3yW9sBdrwNnkg",
-  ],
-  [
-    "川上村",
-    "kawakami",
-    "https://muse.ai/s/mirai-gikai-kawakami-mura-kxn7brkwjxj0u/RvEhLst819oBnHhPY4SLvJgAL5UC1lAkRWnrRa_xylc",
-  ],
+  ["上北山村", "kamikitayama", "https://mirai-gikai-kamikitayama.vercel.app/"],
+  ["川上村", "kawakami", "https://mirai-gikai-kawakami.vercel.app/"],
   [
     "東吉野村",
     "higashiyoshino",
-    "https://muse.ai/s/mirai-gikai-higashiyoshino-mura-xqi7bqnqxnxnwe/MKPln-wPUcNKDO2OWp_IDWY9qhnZPKZYef0J0H7ChOw",
+    "https://mirai-gikai-higashiyoshino.vercel.app/",
   ],
 ] as const;
 
 describe("奈良県の市町村への公開リンク", () => {
+  it.each([
+    [
+      "sango",
+      "https://mirai-gikai-sango.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-sango-cho-xmy7bj2xpckxt8/t6IKsBBKAxGmZeCncBPGf5vLbdNd72YHF_cktKBzXnk",
+    ],
+    [
+      "ikaruga",
+      "https://mirai-gikai-ikaruga.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-ikaruga-cho-zj7bgxymxt6x0n/ahSYi7K20tqRSqzamGVAGJ4JglVLhFGx2J9Q2mgnC1I",
+    ],
+    [
+      "ando",
+      "https://mirai-gikai-ando.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-ando-cho-mr7bmr36fxqw/a7fR_RvW4CS_8a0_N_Y76sXNCu5txgoYJ-6m1g-cHE8",
+    ],
+    [
+      "kawanishi",
+      "https://mirai-gikai-kawanishi.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-kawanishi-cho-xnxy7bmr7nx0xjxn/vTdbtSsnuWVhN_-Mxf6ZUeztS-eotdMUCVTKvzxWT4o",
+    ],
+    [
+      "miyake",
+      "https://mirai-gikai-miyake.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-miyake-cho-yr7bmqxuxyxkmxq/KJaReiSQ8m4ZWnsCUh_j33am7PhjJRNlz4NA_l8CpmA",
+    ],
+    [
+      "tawaramoto",
+      "https://mirai-gikai-tawaramoto.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-tawaramoto-cho-gn7bgxdxdh2xgy/M5zmY0-3JACRBuzJB-xVGQFMTlTJ_4_L6Qf4IniKduY",
+    ],
+    [
+      "takatori",
+      "https://mirai-gikai-takatori.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-takatori-cho-gj7bmzxqzbxpw/n46XT8SNgTFXXgP8-m9CGODDw78BBSAkEt9d3uyGiek",
+    ],
+    [
+      "kammaki",
+      "https://mirai-gikai-kanmaki.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-kanmaki-cho-xwr7bmrdxvxb9q/L4YaO4uXk1RXrqBMzTI-byp02VcLyRv0HOjIVkMK3Cg",
+    ],
+    [
+      "koryo",
+      "https://mirai-gikai-koryo.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-koryo-cho-ih7bgpxmxh5t6/U1nb8LeRC_5ECtfZK6TgH5lU8MGvsw6z_Z_PFv5MQUQ",
+    ],
+    [
+      "kawai",
+      "https://mirai-gikai-kawai.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-kawai-cho-ar7bmrbdxlkc/DJ-ALpojgcSUm3aZR3vRC7ESF6MvTfrd7R9cbtMHF0g",
+    ],
+    [
+      "yoshino",
+      "https://mirai-gikai-yoshino.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-yoshino-cho-zxp7bmxr6wkxe1/o3rgXKTFyKQ0VwKHgAcuJnL7aYazuvJ1AwWVYjCG928",
+    ],
+    [
+      "oyodo",
+      "https://mirai-gikai-oyodo.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-oyodo-cho-uxg7bmrajxoxis/wdvsS0P6bchEL3quhYx9wH3bnr8VJqkzUTCb3RTgipw",
+    ],
+    [
+      "shimoichi",
+      "https://mirai-gikai-shimoichi.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-shimoichi-cho-xqo7bnxexlxzxgxoxw/kh314otAkWcCfhr_qjeecg2XasxlpKRER8PocQJw0xU",
+    ],
+    [
+      "yamazoe",
+      "https://mirai-gikai-yamazoe.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-yamazoe-mura-xgi7bqnxzzo5i/8pouaEmKuD81N3WTskGV3PonP2LBNW3wNphkrhDLkFo",
+    ],
+    [
+      "soni",
+      "https://mirai-gikai-soni.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-soni-mura-xxi7bqnm45k5/jdgDu-2uof2yd7hapUGYnjNvEDRVxt61GuWk64g8YSg",
+    ],
+    [
+      "mitsue",
+      "https://mirai-gikai-mitsue.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-mitsue-mura-xri7bqnq7xq3xv/tDv5Yp6S0oqasWva67FxsmIpvG1JZMbSoSoi4WGSsM8",
+    ],
+    [
+      "asuka",
+      "https://mirai-gikai-asuka.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-asuka-mura-xle7bnfxv14y1/Mb6qUbeXpDCo52jsaaMzfaG2otqDMlUes8kKznxEM4k",
+    ],
+    [
+      "kurotaki",
+      "https://mirai-gikai-kurotaki.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-kurotaki-mura-bxq7brxsiqxmxk5/HP7o1ICVLe5kvSQlciLUukG_2a5bSOZfYyNZZPClnNs",
+    ],
+    [
+      "tenkawa",
+      "https://mirai-gikai-tenkawa.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-tenkawa-mura-xtxh7bqvxvxzxrxs5/YnSars2vpLPpmJSQwmGitho5AcyJNKALhIvb8k5nABs",
+    ],
+    [
+      "nosegawa",
+      "https://mirai-gikai-nosegawa.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-nosegawa-mura-zxe7bskzxgvwxf/3l8TtsuChbClV2H4c1DXqVR18ZCQVdkRgTPkxI8Znnk",
+    ],
+    [
+      "totsukawa",
+      "https://mirai-gikai-totsukawa.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-totsukawa-mura-xli7bqnubxaxnxl/OZiPUx9q66Q3oz_Ia4ItpmZzjZgAKwOsEzpApoYWsRI",
+    ],
+    [
+      "shimokitayama",
+      "https://mirai-gikai-shimokitayama.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-shimokitayama-mura-xnxd7brv7rxtk3/Rh_ynQpDJODTz7YT91gi7UbbIg0_lOixV4dzkM3wVYE",
+    ],
+    [
+      "kamikitayama",
+      "https://mirai-gikai-kamikitayama.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-kamikitayama-mura-gxn7bsaxxsxeixg/bxESx-D8vSBkz7krz2dGSa_xg9fMh-3yW9sBdrwNnkg",
+    ],
+    [
+      "kawakami",
+      "https://mirai-gikai-kawakami.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-kawakami-mura-kxn7brkwjxj0u/RvEhLst819oBnHhPY4SLvJgAL5UC1lAkRWnrRa_xylc",
+    ],
+    [
+      "higashiyoshino",
+      "https://mirai-gikai-higashiyoshino.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-higashiyoshino-mura-xqi7bqnqxnxnwe/MKPln-wPUcNKDO2OWp_IDWY9qhnZPKZYef0J0H7ChOw",
+    ],
+  ])("%sは新しいサイトを開き、MUSE版を別サイトとして併記する（町村）", (id, href, museHref) => {
+    expect(NARA_MUNICIPALITIES.find((item) => item.id === id)).toMatchObject({
+      href,
+      additionalSites: [{ label: "別サイト", href: museHref }],
+    });
+  });
+
   it.each([
     [
       "yamatotakada",
