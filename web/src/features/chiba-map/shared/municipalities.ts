@@ -63,7 +63,9 @@ export const CHIBA_MUNICIPALITIES: readonly ChibaMunicipality[] = [
     type: "市",
     mapX: 19.2,
     mapY: 27.1,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-matsudo.iine-matsudo.workers.dev/",
+    external: true,
   },
   {
     id: "noda",
