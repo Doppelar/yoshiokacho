@@ -3,12 +3,12 @@
 import { MUSE_LABEL } from "../shared/components/muse-mark";
 import {
   type EditionLinkFields,
-  listMuseEditions,
+  listDuplicateMuseEditions,
 } from "../shared/utils/muse-editions";
 import { isProvisionalEdition } from "../shared/utils/provisional-edition";
 import { MapChoiceChip } from "./map-hotspot";
 
-/** 「みらい議会地方版」の一覧の下に出す、MUSE 版がある市町村だけの一覧 */
+/** 「みらい議会地方版」の一覧の下に出す、地方版と重複する MUSE 版の一覧 */
 export function MuseEditionList({
   prefectureCode,
   municipalities,
@@ -16,7 +16,7 @@ export function MuseEditionList({
   prefectureCode: string;
   municipalities: readonly EditionLinkFields[];
 }) {
-  const links = listMuseEditions(municipalities);
+  const links = listDuplicateMuseEditions(municipalities);
   if (links.length === 0) return null;
   const headingId = `muse-edition-list-${prefectureCode}`;
   return (
@@ -26,7 +26,7 @@ export function MuseEditionList({
       </h2>
       <p className="mb-3 text-sm text-mirai-text-secondary">
         {MUSE_LABEL}
-        されたページです。MUSE版がある市町村だけを載せています。
+        されたページです。上の一覧で地方版を案内している市町村のMUSE版を載せています。
       </p>
       <div className="flex flex-wrap gap-2">
         {links.map((link) => (
