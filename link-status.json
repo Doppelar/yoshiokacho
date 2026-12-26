@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "latest": {
+    "checkedAt": "2026-12-26T01:00:00.758Z",
+    "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/51874118744",
+    "checked": 777,
+    "broken": [
+      {
+        "name": "大分市",
+        "reason": "HTTP 403",
+        "url": "https://mirai-gikai-oitacity-web.vercel.app/",
+        "prefectureId": "oita"
+      }
+    ],
+    "skipped": [
+      {
+        "name": "石垣市",
+        "reason": "Vercel のログインが必要（非公開になっている）",
+        "url": "https://ishigaki-gikai-app-web-coral.vercel.app/",
+        "prefectureId": "okinawa"
+      }
+    ]
+  },
+  "history": [
+    {
+      "checkedAt": "2026-12-26T01:00:00.758Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/51874118744",
+      "checked": 777,
+      "broken": 1,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-25T01:09:39.930Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/51699072902",
+      "checked": 741,
+      "broken": 1,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-24T01:14:50.957Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/51480231885",
+      "checked": 703,
+      "broken": 1,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-23T01:07:43.500Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/51214930935",
+      "checked": 660,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-22T02:36:17.796Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/50955224442",
+      "checked": 630,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-21T00:16:26.473Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/50699546222",
+      "checked": 617,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-19T23:46:27.681Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/50555388518",
+      "checked": 575,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-19T00:09:49.284Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/50415736563",
+      "checked": 567,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-18T00:17:01.099Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/50190673769",
+      "checked": 559,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-17T01:44:40.350Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/49953037598",
+      "checked": 559,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-16T09:28:43.153Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/49763979346",
+      "checked": 558,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-15T15:21:14.552Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/49574228105",
+      "checked": 557,
+      "broken": 0,
+      "skipped": 1
+    },
+    {
+      "checkedAt": "2026-12-14T09:45:50.102Z",
+      "runUrl": "https://github.com/Doppelar/yoshiokacho/actions/runs/49257452338",
+      "checked": 546,
+      "broken": 0,
+      "skipped": 1
+    }
+  ]
+}
