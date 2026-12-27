@@ -45,3 +45,29 @@ export function rankBudgetCategories(
     colorClassName: CHART_COLOR_CLASSES[index % CHART_COLOR_CLASSES.length],
   }));
 }
+
+/**
+ * 主な内訳だけを並べ、合計との差額を「その他」として末尾に加える。
+ * 差額が0以下ならその他は加えない。
+ */
+export function withOtherCategory(
+  totalYen: number,
+  categories: BudgetCategory[],
+  otherLabel = "その他"
+): BudgetBreakdown {
+  const listed = categories.reduce((sum, c) => sum + c.amountYen, 0);
+  const rest = totalYen - listed;
+  return {
+    totalYen,
+    categories:
+      rest > 0
+        ? [...categories, { label: otherLabel, amountYen: rest }]
+        : [...categories],
+  };
+}
+
+/** 1人あたりの金額(円)。人口が0以下なら0 */
+export function yenPerCapita(amountYen: number, population: number): number {
+  if (population <= 0) return 0;
+  return Math.round(amountYen / population);
+}

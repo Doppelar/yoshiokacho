@@ -21,7 +21,10 @@ import {
 } from "../../shared/data/fiscal-2026-h1-execution";
 import { AssetsAndBondsSection } from "./assets-and-bonds-section";
 import { BudgetBarList } from "./budget-bar-list";
+import { BudgetTrendSection } from "./budget-trend-section";
 import { EnterpriseAccountSection } from "./enterprise-account-section";
+import { FiscalHealthSection } from "./fiscal-health-section";
+import { InitialBudgetSection } from "./initial-budget-section";
 import { PopulationSection } from "./population-section";
 import { SpecialAccountTable } from "./special-account-table";
 import { TakasakiBudgetDisclaimer } from "./takasaki-budget-disclaimer";
@@ -41,12 +44,16 @@ export function TakasakiBudgetPage() {
           高崎市の人口・予算まるわかり
         </h1>
         <p className="text-[15px] leading-7 text-black">
-          高崎市議会だよりに掲載された決算・予算のデータをもとに、人口の推移と
-          お金の流れを図で見えるようにしたページです。
+          高崎市の当初予算の資料・決算カードと、高崎市議会だよりに掲載された決算・予算のデータをもとに、
+          人口の推移とお金の流れを図で見えるようにしたページです。
         </p>
       </div>
 
       <PopulationSection />
+
+      <InitialBudgetSection />
+
+      <BudgetTrendSection />
 
       <section className="space-y-6 rounded-2xl border bg-white p-6">
         <div>
@@ -74,6 +81,8 @@ export function TakasakiBudgetPage() {
           rows={FISCAL_2025_ENTERPRISE_ACCOUNTS}
         />
       </section>
+
+      <FiscalHealthSection />
 
       <section className="space-y-6 rounded-2xl border bg-white p-6">
         <div>

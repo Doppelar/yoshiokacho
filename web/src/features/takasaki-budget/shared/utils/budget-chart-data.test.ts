@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { BudgetBreakdown } from "../types";
-import { rankBudgetCategories } from "./budget-chart-data";
+import {
+  rankBudgetCategories,
+  withOtherCategory,
+  yenPerCapita,
+} from "./budget-chart-data";
 
 const breakdown: BudgetBreakdown = {
   totalYen: 1000,
@@ -43,5 +47,43 @@ describe("rankBudgetCategories", () => {
   it("カテゴリが空でもエラーにならない", () => {
     const ranked = rankBudgetCategories({ totalYen: 0, categories: [] });
     expect(ranked).toEqual([]);
+  });
+});
+
+describe("withOtherCategory", () => {
+  it("合計との差額をその他として末尾に加える", () => {
+    const result = withOtherCategory(1000, [
+      { label: "A", amountYen: 600 },
+      { label: "B", amountYen: 300 },
+    ]);
+    expect(result.totalYen).toBe(1000);
+    expect(result.categories.at(-1)).toEqual({
+      label: "その他",
+      amountYen: 100,
+    });
+  });
+
+  it("その他の名前を指定できる", () => {
+    const result = withOtherCategory(
+      500,
+      [{ label: "A", amountYen: 400 }],
+      "ほか"
+    );
+    expect(result.categories.at(-1)?.label).toBe("ほか");
+  });
+
+  it("差額が0ならその他を加えない", () => {
+    const result = withOtherCategory(500, [{ label: "A", amountYen: 500 }]);
+    expect(result.categories).toHaveLength(1);
+  });
+});
+
+describe("yenPerCapita", () => {
+  it("金額を人口で割って円単位に丸める", () => {
+    expect(yenPerCapita(175_220_000_000, 363_150)).toBe(482_500);
+  });
+
+  it("人口が0ならエラーにせず0を返す", () => {
+    expect(yenPerCapita(1000, 0)).toBe(0);
   });
 });

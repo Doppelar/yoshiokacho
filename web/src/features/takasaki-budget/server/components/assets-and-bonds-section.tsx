@@ -3,15 +3,7 @@ import {
   FISCAL_2025_MUNICIPAL_BONDS,
 } from "../../shared/data/fiscal-2025-settlement";
 import { formatYenInOku } from "../../shared/utils/format-yen";
-
-function StatTile({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-xl border p-4">
-      <p className="text-xs font-bold text-mirai-text-note">{label}</p>
-      <p className="mt-1 text-lg font-bold text-black">{value}</p>
-    </div>
-  );
-}
+import { StatTile } from "./stat-tile";
 
 /** 市の保有財産・市債残高(長期借入金) */
 export function AssetsAndBondsSection() {
