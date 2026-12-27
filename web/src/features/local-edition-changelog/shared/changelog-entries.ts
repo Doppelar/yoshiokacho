@@ -13,6 +13,11 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-28",
+    title: "北海道札幌市に別サイトを追加しました",
+    href: routes.hokkaidoMap(),
+  },
+  {
     date: "2026-12-25",
     title:
       "奈良県の三郷町・斑鳩町・安堵町・川西町・三宅町・田原本町・高取町・上牧町・広陵町・河合町・吉野町・大淀町・下市町・山添村・曽爾村・御杖村・明日香村・黒滝村・天川村・野迫川村・十津川村・下北山村・上北山村・川上村・東吉野村を新しいサイトに切り替えました（これまでのMUSE版も別サイトとして掲載）",
