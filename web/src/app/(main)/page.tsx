@@ -17,6 +17,7 @@ import { CurrentDietSession } from "@/features/diet-sessions/client/components/c
 import { getCurrentDietSession } from "@/features/diet-sessions/server/loaders/get-current-diet-session";
 import { getLatestClosedDietSession } from "@/features/diet-sessions/server/loaders/get-latest-closed-diet-session";
 import { CouncilSwitchBanner } from "@/features/gunma-map/client/council-switch-banner";
+import { BudgetPageLink } from "@/features/municipal-budget/server/components/budget-page-link";
 import { routes } from "@/lib/routes";
 import { getJapanTime } from "@/lib/utils/date";
 
@@ -79,6 +80,9 @@ export default async function Home() {
         {/* 全国の都道府県・群馬県の市町村のみらい議会への入口 */}
         <div className="pt-6">
           <CouncilSwitchBanner currentLabel="みらい議会＠吉岡町" />
+        </div>
+        <div className="pt-3">
+          <BudgetPageLink href={routes.yoshiokaBudget()} />
         </div>
       </Container>
 

@@ -20,6 +20,7 @@ import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/type
 import { getCouncilVoiceTallies } from "@/features/council-voice-tally/server/loaders/get-council-voice-tallies";
 import type { VoiceTally } from "@/features/council-voice-tally/shared/utils/voice-tally";
 import { CouncilSwitchBanner } from "@/features/gunma-map/client/council-switch-banner";
+import { BudgetPageLink } from "@/features/municipal-budget/server/components/budget-page-link";
 import {
   getOtaBillsForSession,
   getOtaSession,
@@ -72,6 +73,8 @@ export async function OtaHome({ sessionId }: { sessionId?: string }) {
         </span>
         <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
       </Link>
+
+      <BudgetPageLink href={routes.otaBudget()} className="mt-3" />
 
       <SessionPicker
         heading="会期を選ぶ"

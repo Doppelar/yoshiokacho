@@ -33,7 +33,7 @@ const GROUP_STYLES: Record<
 };
 
 const HEIGHT = 460;
-const OPTIONS = { height: HEIGHT, gap: 6, minSlot: 34 };
+const OPTIONS = { height: HEIGHT, gap: 6, minSlot: 38 };
 
 interface BudgetFlowChartProps {
   /** 入るお金(歳入)。group で色分けする */

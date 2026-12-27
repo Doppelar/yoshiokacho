@@ -1,6 +1,6 @@
 import "server-only";
 
-import { ArrowUpRight, Banknote, MessagesSquare } from "lucide-react";
+import { ArrowUpRight, MessagesSquare } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import {
@@ -21,6 +21,7 @@ import type {
   VoiceTally,
 } from "@/features/council-voice-tally/shared/utils/voice-tally";
 import { CouncilSwitchBanner } from "@/features/gunma-map/client/council-switch-banner";
+import { BudgetPageLink } from "@/features/municipal-budget/server/components/budget-page-link";
 import { routes } from "@/lib/routes";
 import { TAKASAKI_SESSIONS } from "../../shared/sessions";
 import type { TakasakiItem, TakasakiSession } from "../../shared/types";
@@ -98,16 +99,7 @@ export async function TakasakiHome({
         <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
       </Link>
 
-      <Link
-        href={routes.takasakiBudget()}
-        className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-primary-accent bg-mirai-brand-mint px-4 py-3 text-mirai-brand-teal-deep transition-colors hover:bg-mirai-gradient-end"
-      >
-        <span className="inline-flex items-center gap-2 text-sm font-bold">
-          <Banknote className="size-4 shrink-0" aria-hidden="true" />
-          人口・予算まるわかりページを見る
-        </span>
-        <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-      </Link>
+      <BudgetPageLink href={routes.takasakiBudget()} className="mt-3" />
 
       <SessionPicker
         heading="会期を選ぶ"
