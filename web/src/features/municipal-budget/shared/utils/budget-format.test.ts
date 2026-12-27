@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  changeRatePercent,
   formatChangeRate,
   formatOkuParts,
   formatOkuShort,
+  perCapitaManParts,
 } from "./budget-format";
 
 describe("formatOkuParts", () => {
@@ -43,5 +45,34 @@ describe("formatChangeRate", () => {
 describe("formatOkuShort", () => {
   it("数値と単位をつなげる", () => {
     expect(formatOkuShort(67_425_160_000)).toBe("674.3億円");
+  });
+});
+
+describe("changeRatePercent", () => {
+  it("前年度からの増減率を小数第1位で", () => {
+    expect(changeRatePercent(98_000_000, 99_800_000)).toBe(-1.8);
+    expect(changeRatePercent(9_453_000, 9_049_000)).toBe(4.5);
+    expect(changeRatePercent(87_832, 91_863)).toBe(-4.4);
+  });
+
+  it("前年度が0なら0", () => {
+    expect(changeRatePercent(10, 0)).toBe(0);
+  });
+});
+
+describe("perCapitaManParts", () => {
+  it("1人あたりを万円単位(小数第1位)で", () => {
+    expect(perCapitaManParts(98_000_000_000, 222_049)).toEqual({
+      value: "44.1",
+      unit: "万円",
+    });
+    expect(perCapitaManParts(9_453_000_000, 22_798)).toEqual({
+      value: "41.5",
+      unit: "万円",
+    });
+  });
+
+  it("人口が0なら0", () => {
+    expect(perCapitaManParts(100, 0)).toEqual({ value: "0", unit: "万円" });
   });
 });

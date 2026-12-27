@@ -9,6 +9,7 @@
 export const routes = {
   // ── 静的ルート ──────────────────────────────────────
   home: () => "/" as const,
+  yoshiokaBudget: () => "/budget" as const,
   japanMap: () => "/japan" as const,
   localEditionFeedback: (page = 1) =>
     page > 1
@@ -66,6 +67,7 @@ export const routes = {
       : ("/ota" as const),
   otaBillDetail: (billId: string) => `/ota/bills/${billId}` as const,
   otaQuestionCounts: () => "/ota/questions" as const,
+  otaBudget: () => "/ota/budget" as const,
   takasakiHome: (sessionId?: string) =>
     sessionId
       ? (`/takasaki?session=${encodeURIComponent(sessionId)}` as const)

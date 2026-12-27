@@ -38,3 +38,21 @@ export function formatOkuShort(amountYen: number): string {
   const { value, unit } = formatOkuParts(amountYen);
   return `${value}${unit}`;
 }
+
+/** 前年度からの増減率(%)。小数第1位まで。前年度が0以下なら0 */
+export function changeRatePercent(current: number, previous: number): number {
+  if (previous <= 0) return 0;
+  return Math.round(((current - previous) / previous) * 1000) / 10;
+}
+
+/** 1人あたりの金額を「44.1」「万円」に分ける。人口が0以下なら0 */
+export function perCapitaManParts(
+  amountYen: number,
+  population: number
+): { value: string; unit: string } {
+  const yen = population > 0 ? amountYen / population : 0;
+  return {
+    value: (Math.round(yen / 1_000) / 10).toLocaleString("ja-JP"),
+    unit: "万円",
+  };
+}
