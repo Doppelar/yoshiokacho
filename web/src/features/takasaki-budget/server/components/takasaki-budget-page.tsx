@@ -22,6 +22,7 @@ import {
 import { AssetsAndBondsSection } from "./assets-and-bonds-section";
 import { BudgetBarList } from "./budget-bar-list";
 import { EnterpriseAccountSection } from "./enterprise-account-section";
+import { GeneralAccountTrendChart } from "./general-account-trend-chart";
 import { PopulationSection } from "./population-section";
 import { SpecialAccountTable } from "./special-account-table";
 import { TakasakiBudgetDisclaimer } from "./takasaki-budget-disclaimer";
@@ -47,6 +48,8 @@ export function TakasakiBudgetPage() {
       </div>
 
       <PopulationSection />
+
+      <GeneralAccountTrendChart />
 
       <section className="space-y-6 rounded-2xl border bg-white p-6">
         <div>
