@@ -15,9 +15,12 @@ export function FiscalHealthSection() {
   ];
 
   return (
-    <section className="space-y-5 rounded-2xl border bg-white p-6">
+    <section
+      id="health"
+      className="space-y-5 scroll-mt-24 rounded-3xl bg-white p-5 md:p-8"
+    >
       <div>
-        <h2 className="text-xl font-bold text-black">
+        <h2 className="text-xl font-bold text-budget-ink">
           財政の健全性（令和7年度決算）
         </h2>
         <p className="mt-1 text-xs text-mirai-text-note">
@@ -27,11 +30,14 @@ export function FiscalHealthSection() {
 
       <dl className="grid gap-3 sm:grid-cols-2">
         {FISCAL_2025_INDICATORS.map((indicator) => (
-          <div key={indicator.label} className="rounded-xl border p-4">
+          <div
+            key={indicator.label}
+            className="rounded-2xl bg-budget-surface p-4"
+          >
             <dt className="text-xs font-bold text-mirai-text-note">
               {indicator.label}
             </dt>
-            <dd className="mt-1 text-lg font-bold text-black">
+            <dd className="mt-1 text-xl font-bold text-budget-ink tabular-nums">
               {indicator.value}
             </dd>
             <dd className="mt-1 text-xs leading-relaxed text-mirai-text-note">

@@ -48,7 +48,7 @@ export function BudgetBarList({
               aria-label={`${category.label} ${formatYenInOku(category.amountYen)}、構成比${category.percentage}%`}
             >
               <div
-                className={`h-3 rounded-full ${category.colorClassName}`}
+                className="h-3 rounded-full bg-budget-general"
                 style={{ width: `${category.barWidthPercentage}%` }}
               />
             </div>
