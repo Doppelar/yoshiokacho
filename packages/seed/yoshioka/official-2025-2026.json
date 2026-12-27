@@ -1,6 +1,128 @@
 {
     "sessions":  [
                      {
+                         "id":  "r8-4",
+                         "name":  "令和8年第4回吉岡町議会定例会",
+                         "startDate":  "2026-12-01",
+                         "endDate":  "2026-12-11",
+                         "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf",
+                         "year":  2026,
+                         "items":  [
+                             {
+                                 "kind":  "議案",
+                                 "number":  69,
+                                 "title":  "吉岡町職員の給与に関する条例等の一部を改正する条例",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  70,
+                                 "title":  "吉岡町議会議員の議員報酬及び費用弁償等に関する条例の一部を改正する条例",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  57,
+                                 "title":  "吉岡町課設置条例等の一部を改正する条例",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  58,
+                                 "title":  "吉岡町福祉医療費支給に関する条例の一部を改正する条例",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  59,
+                                 "title":  "吉岡町廃棄物の処理及び清掃に関する条例の一部を改正する条例",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  60,
+                                 "title":  "吉岡町家庭的保育事業等の設備及び運営に関する基準を定める条例及び吉岡町乳児等通園支援事業の設備及び運営に関する基準を定める条例の一部を改正する条例",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  61,
+                                 "title":  "前橋市道路線の認定の承諾について",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  62,
+                                 "title":  "群馬県市町村公平委員会共同設置規約の変更に関する協議について",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  63,
+                                 "title":  "令和８年度吉岡町一般会計補正予算（第５号）",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  64,
+                                 "title":  "令和８年度吉岡町国民健康保険事業特別会計補正予算（第２号）",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  65,
+                                 "title":  "令和８年度吉岡町介護保険事業特別会計補正予算（第２号）",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  66,
+                                 "title":  "令和８年度吉岡町後期高齢者医療事業特別会計補正予算（第２号）",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  67,
+                                 "title":  "令和８年度吉岡町水道事業会計補正予算（第２号）",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             },
+                             {
+                                 "kind":  "議案",
+                                 "number":  68,
+                                 "title":  "令和８年度吉岡町下水道事業会計補正予算（第２号）",
+                                 "result":  "原案可決",
+                                 "decisionDate":  "2026-12-11",
+                                 "sourceUrl":  "https://www.town.yoshioka.lg.jp/gikai/kaigi/pdf/6_giketsukekka_r8_2.pdf"
+                             }
+                         ]
+                     },
+                     {
                          "id":  "r8-3",
                          "name":  "令和8年第3回吉岡町議会定例会",
                          "startDate":  "2026-09-01",
@@ -1454,7 +1576,7 @@
                           "https://www.town.yoshioka.lg.jp/gikai/kekka/bn_2025.html"
                       ],
     "notes":  [
-                  "2025年7会期・2026年5会期の公式議案審査結果表を収録。賛否一覧の重複行は追加していない。",
+                  "2025年7会期・2026年6会期の公式議案審査結果表を収録。賛否一覧の重複行は追加していない。",
                   "件名のPDF折り返しを連結し、レイアウト用空白を除去した。番号と種別は議件欄、結果は本会議表決欄を採用し、委員会審査結果と混同していない。",
                   "2026年第1回定例会の陳情第1号・第3号は継続審査で本会議議決日が未記載のためdecisionDateをnullとした。",
                   "2026年発委第1号は第1回臨時会と第3回定例会で異なる件名に再使用されている。別案件として会期ごとに保持する。",
