@@ -8,8 +8,13 @@ import { StatTile } from "./stat-tile";
 /** 市の保有財産・市債残高(長期借入金) */
 export function AssetsAndBondsSection() {
   return (
-    <section className="space-y-4 rounded-2xl border bg-white p-6">
-      <h2 className="text-xl font-bold text-black">市の保有財産・市債残高</h2>
+    <section
+      id="assets"
+      className="space-y-4 scroll-mt-24 rounded-3xl bg-white p-5 md:p-8"
+    >
+      <h2 className="text-xl font-bold text-budget-ink">
+        市の保有財産・市債残高
+      </h2>
       <div className="grid grid-cols-2 gap-3">
         <StatTile
           label="土地"

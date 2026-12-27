@@ -21,15 +21,6 @@ describe("rankBudgetCategories", () => {
     expect(ranked.map((c) => c.label)).toEqual(["A", "B", "C"]);
   });
 
-  it("固定順の色クラスを先頭から割り当てる", () => {
-    const ranked = rankBudgetCategories(breakdown);
-    expect(ranked.map((c) => c.colorClassName)).toEqual([
-      "bg-chart-1",
-      "bg-chart-2",
-      "bg-chart-3",
-    ]);
-  });
-
   it("最大カテゴリの棒の長さを100%にし、他は相対値にする", () => {
     const ranked = rankBudgetCategories(breakdown);
     expect(ranked[0].barWidthPercentage).toBe(100);

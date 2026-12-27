@@ -34,6 +34,15 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  /* 予算ページ(お金の流れ・推移)用。財源の種類ごとの色と、落ち着いた背景・見出し色 */
+  --color-budget-general: #1f4e8c;
+  --color-budget-grant: #2a9d8f;
+  --color-budget-bond: #b8571a;
+  --color-budget-other: #9aa3b2;
+  --color-budget-node: #475569;
+  --color-budget-flow: #b4c4da;
+  --color-budget-ink: #1e3a5f;
+  --color-budget-surface: #eef4f6;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
