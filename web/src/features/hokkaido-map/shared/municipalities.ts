@@ -12,6 +12,12 @@ export const HOKKAIDO_MUNICIPALITIES: readonly RegionMunicipality[] = [
     status: "live",
     href: "https://gikai.ezocivic.tech/",
     external: true,
+    additionalSites: [
+      {
+        label: "別サイト",
+        href: "https://waqwaq-lab.github.io/mirai-gikai-sapporo/",
+      },
+    ],
   },
   {
     id: "01202",
