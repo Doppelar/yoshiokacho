@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { useAnonymousSupabaseUser } from "@/features/chat/client/hooks/use-anonymous-supabase-user";
+import type { ReactNode } from "react";
 
 interface AnonymousAuthProviderProps {
   children: ReactNode;

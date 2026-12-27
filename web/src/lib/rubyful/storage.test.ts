@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 import { getRubyEnabledFromStorage, setRubyEnabledToStorage } from "./storage";
 
 describe("storage", () => {

@@ -3,8 +3,8 @@ import "server-only";
 import type { InterviewMessage } from "../../shared/types";
 import { findInterviewMessagesBySessionId } from "../repositories/interview-session-repository";
 import {
-  type LoaderDeps,
   verifySessionOwnership,
+  type LoaderDeps,
 } from "../utils/verify-session-ownership";
 
 export async function getInterviewMessages(

@@ -1,12 +1,12 @@
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import type { LanguageModelUsage } from "ai";
 import {
   adminClient,
-  cleanupTestUser,
   createTestUser,
+  cleanupTestUser,
   type TestUser,
 } from "@test-utils/utils";
-import type { LanguageModelUsage } from "ai";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { getUsageCostUsd, recordChatUsage } from "./cost-tracker";
+import { recordChatUsage, getUsageCostUsd } from "./cost-tracker";
 
 function mockUsage(
   input: number,

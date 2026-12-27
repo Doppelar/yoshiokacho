@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  computeOptimisticState,
   type OptimisticState,
+  computeOptimisticState,
 } from "./compute-optimistic-state";
 
 describe("computeOptimisticState", () => {
