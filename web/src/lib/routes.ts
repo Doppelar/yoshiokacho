@@ -72,6 +72,7 @@ export const routes = {
       : ("/takasaki" as const),
   takasakiBillDetail: (itemId: string) => `/takasaki/bills/${itemId}` as const,
   takasakiQuestionCounts: () => "/takasaki/questions" as const,
+  takasakiBudget: () => "/takasaki/budget" as const,
   terms: () => "/terms" as const,
   privacy: () => "/privacy" as const,
   developers: () => "/developers" as const,
