@@ -8,8 +8,8 @@ import {
 } from "./bills";
 
 describe("太田市の令和3年12月からの会期別アーカイブ", () => {
-  it("公式25会期を重複しない詳細URLで掲載する", () => {
-    expect(OTA_SESSIONS).toHaveLength(25);
+  it("公式26会期を重複しない詳細URLで掲載する", () => {
+    expect(OTA_SESSIONS).toHaveLength(26);
     expect(new Set(OTA_BILLS.map((bill) => bill.id)).size).toBe(
       OTA_BILLS.length
     );
@@ -39,7 +39,7 @@ describe("太田市の令和3年12月からの会期別アーカイブ", () => {
   });
 
   it("不明な会期は最新会期へ戻り、別年の同じ議案番号を区別する", () => {
-    expect(getOtaSession("unknown").id).toBe("2026-09");
+    expect(getOtaSession("unknown").id).toBe("2026-12");
     expect(getOtaBillById("2025-09-bill-92")?.sessionId).toBe("2025-09");
     expect(
       getOtaBillsForSession("2025-09").every(
@@ -87,7 +87,7 @@ describe("太田市議会の議員別の賛否", () => {
 
   it("賛否の公表がある会期の、賛否が分かれた議案すべてに議員別の賛否がある", () => {
     const split = OTA_BILLS.filter(hasRollCall);
-    expect(split).toHaveLength(144);
+    expect(split).toHaveLength(147);
     for (const bill of split) {
       expect(bill.memberVotes, bill.id).not.toBeNull();
     }
@@ -123,6 +123,17 @@ describe("太田市議会の議員別の賛否", () => {
     ]);
     expect(votes?.sourceUrl).toBe(
       "https://www.city.ota.gunma.jp/uploaded/attachment/43608.pdf"
+    );
+  });
+
+  it("令和8年12月の市長等の給与改正は共産党の1人だけが反対した", () => {
+    const votes = findBill("2026-12", "議案", 112)?.memberVotes;
+    expect(votes?.tally.forCount).toBe(28);
+    expect(votes?.tally.byFaction.flatMap((f) => f.againstMembers)).toEqual([
+      "水野正己",
+    ]);
+    expect(votes?.sourceUrl).toBe(
+      "https://www.city.ota.gunma.jp/uploaded/attachment/44981.pdf"
     );
   });
 

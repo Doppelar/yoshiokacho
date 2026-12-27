@@ -339,6 +339,15 @@ const ROSTER_10: readonly OtaCouncilMember[] = [
 ];
 
 export const OTA_MEMBER_VOTES: OtaMemberVotesBySession = {
+  "2026-12": {
+    members: ROSTER_1,
+    sourceUrl: "https://www.city.ota.gunma.jp/uploaded/attachment/44981.pdf",
+    votes: {
+      議案112: "〇〇〇〇〇〇〇〇〇〇〇/〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇×〇〇",
+      議案113: "〇〇〇〇〇〇〇〇〇〇〇/〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇×〇〇",
+      議案122: "〇〇〇〇〇〇〇〇〇〇〇/〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇×〇〇",
+    },
+  },
   "2026-09": {
     members: ROSTER_1,
     sourceUrl: "https://www.city.ota.gunma.jp/uploaded/attachment/43608.pdf",

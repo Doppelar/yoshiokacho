@@ -2,6 +2,416 @@ import type { OtaOfficialSession } from "./types/ota-bill";
 
 export const OTA_OFFICIAL_SESSIONS = [
   {
+    id: "2026-12",
+    name: "令和8年12月太田市議会定例会",
+    sourceUrl: "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+    items: [
+      {
+        kind: "議案",
+        number: 107,
+        title: "令和８年度太田市一般会計補正予算（第４号）について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 108,
+        title: "令和８年度太田市介護保険特別会計補正予算（第２号）について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 109,
+        title: "令和８年度太田市下水道事業等会計補正予算（第２号）について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 110,
+        title: "群馬東部水道企業団の規約変更に関する協議について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 111,
+        title:
+          "太田市一般職の職員の給与に関する条例及び太田市一般職の任期付職員の採用及び給与の特例に関する条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 112,
+        title: "市長等の給与に関する条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成多数",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 113,
+        title:
+          "太田市議会の議員の議員報酬、費用弁償及び期末手当に関する条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成多数",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 114,
+        title:
+          "太田市会計年度任用職員の給与及び費用弁償に関する条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 115,
+        title: "太田市職員の特殊勤務手当に関する条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 116,
+        title: "太田市職員定数条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 117,
+        title: "太田市火災予防条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 118,
+        title: "太田市自転車等駐輪場条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 119,
+        title: "太田市社会教育委員条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 120,
+        title:
+          "太田市家庭的保育事業等の設備及び運営に関する基準を定める条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 121,
+        title:
+          "太田市乳児等通園支援事業の設備及び運営に関する基準を定める条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 122,
+        title: "太田市福祉医療費支給に関する条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成多数",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 123,
+        title: "太田市道路占用料徴収条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 124,
+        title: "太田市営住宅条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 125,
+        title: "太田市八王子山公園墓地条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 126,
+        title: "太田市八王子山公園墓地納骨堂条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 127,
+        title: "太田市公園条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 128,
+        title: "太田市緑化条例の一部改正について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 129,
+        title: "指定管理者の指定について（太田市高度救急医療支援センター）",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 130,
+        title: "指定管理者の指定について（太田市沢野小放課後児童クラブ）",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 131,
+        title: "指定管理者の指定について（太田市宝泉小第２放課後児童クラブ）",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 132,
+        title: "指定管理者の指定について（太田市藪塚本町放課後児童クラブ）",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 133,
+        title: "指定管理者の指定について（道の駅おおた交流センター）",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 134,
+        title: "財産の取得について（高規格救急自動車）",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-07",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 135,
+        title:
+          "財産の取得について（沢野地区放課後児童クラブ整備事業用地・建物）",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 136,
+        title: "財産の処分について（鶴生田町土地）",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 137,
+        title: "市道路線の廃止及び認定について",
+        submittedDate: "2026-11-30",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議案",
+        number: 138,
+        title: "太田市立東中学校体育館長寿命化改良建築工事請負契約締結について",
+        submittedDate: "2026-12-17",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議会議案",
+        number: 6,
+        title:
+          "ＤＶ・ストーカー被害の未然防止及び再発防止に向けた加害者対策の強化を求める意見書",
+        submittedDate: "2026-12-17",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議会議案",
+        number: 7,
+        title: "太田市議会基本条例の一部改正について",
+        submittedDate: "2026-12-17",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議会議案",
+        number: 8,
+        title: "太田市議会議員政治倫理条例の一部改正について",
+        submittedDate: "2026-12-17",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+      {
+        kind: "議会議案",
+        number: 9,
+        title: "太田市議会の個人情報の保護に関する条例の一部改正について",
+        submittedDate: "2026-12-17",
+        decisionDate: "2026-12-17",
+        result: "可決",
+        vote: "賛成全員",
+        sourceUrl:
+          "https://www.city.ota.gunma.jp/uploaded/attachment/44979.pdf",
+      },
+    ],
+  },
+  {
     id: "2026-09",
     name: "令和8年9月太田市議会定例会",
     sourceUrl: "https://www.city.ota.gunma.jp/uploaded/attachment/43607.pdf",
