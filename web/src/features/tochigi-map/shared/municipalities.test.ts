@@ -3,11 +3,7 @@ import { TOCHIGI_MUNICIPALITIES } from "./municipalities";
 
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
-  [
-    "宇都宮市",
-    "09201",
-    "https://muse.ai/s/mirai-gikai-utsunomiya-shi-zj6qaxfyexjxql/NWwRR-fcSOt8JIT6gL8JNg8V46GEAj1SCpGv6CxoVIY",
-  ],
+  ["宇都宮市", "09201", "https://mirai-gikai-utsunomiya.vercel.app/"],
   [
     "栃木市",
     "09203",
@@ -33,6 +29,7 @@ const LIVE_SITES = [
     "09216",
     "https://muse.ai/s/mirai-gikai-shimotsuke-shi-pi6xwmxzxfxxxi0xx/jG7t2xwKPfGC0ThdfKRViYsDZIog8F18WwSxaipoJCk",
   ],
+  ["上三川町", "09301", "https://mirai-gikai-kaminokawa.vercel.app/"],
   [
     "益子町",
     "09342",
@@ -43,6 +40,7 @@ const LIVE_SITES = [
     "09345",
     "https://muse.ai/s/mirai-gikai-haga-machi-vxv7af1rqovxp/L89p4Rl67jRm1ws89XfXTJDU37eBZ5ZMjciNE5y4rhU",
   ],
+  ["那須町", "09407", "https://mirai-gikai-nasu.vercel.app/"],
   [
     "那珂川町",
     "09411",
@@ -60,6 +58,18 @@ describe("栃木県の市町村への公開リンク", () => {
         external: true,
       }
     );
+  });
+
+  it("宇都宮市はMUSE版を別サイトとして残す", () => {
+    expect(
+      TOCHIGI_MUNICIPALITIES.find((item) => item.id === "09201")
+        ?.additionalSites
+    ).toEqual([
+      {
+        label: "別サイト",
+        href: "https://muse.ai/s/mirai-gikai-utsunomiya-shi-zj6qaxfyexjxql/NWwRR-fcSOt8JIT6gL8JNg8V46GEAj1SCpGv6CxoVIY",
+      },
+    ]);
   });
 
   it("公開済みはここに挙げた市町村だけにする", () => {
