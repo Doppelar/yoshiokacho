@@ -48,22 +48,39 @@ describe("岐阜県の市町村への公開リンク", () => {
 
   it.each([
     [
+      "21213",
+      "各務原市",
+      "https://mirai-gikai-kakamigahara.vercel.app/",
+      "https://muse.ai/s/mirai-gikai-kakamigahara-shi-hw6xvxv1jxaxixy7/8tlCsM-Dl3M9nF08HpCscSwioaPv81Ao5KvyHi5RFuw",
+    ],
+    [
       "21217",
       "飛騨市",
+      "https://mirai-gikai-hida.vercel.app/",
       "https://muse.ai/s/mirai-gikai-hida-shi-xzxs73hxcxfehxexd/o7CKvTdFDUbpfSbA42xJXSlTvCFIXCWaeYTJHvxWncE",
     ],
     [
       "21220",
       "下呂市",
+      "https://mirai-gikai-gero.vercel.app/",
       "https://muse.ai/s/mirai-gikai-gero-shi-ba73jkgbqnf/MiB4lJq-_DwGQBNIhw0ZgleYGXBW813W-X3v5M8kf6E",
     ],
-  ])("%s %sを MUSE のページへ案内する", (id, name, href) => {
+  ])("%s %sは新しいサイトへ案内し、MUSE版を別サイトとして残す", (id, name, href, museHref) => {
     expect(GIFU_MUNICIPALITIES.find((item) => item.id === id)).toMatchObject({
       name,
       status: "live",
       href,
       external: true,
+      additionalSites: [{ label: "別サイト", href: museHref }],
     });
+  });
+
+  it("岐阜市・大垣市・多治見市・関市・中津川市・美濃市以外の36市町村を公開する", () => {
+    expect(
+      GIFU_MUNICIPALITIES.filter((item) => item.status !== "live").map(
+        (item) => item.name
+      )
+    ).toEqual(["岐阜市", "大垣市", "多治見市", "関市", "中津川市", "美濃市"]);
   });
 
   it("地図SVGのラベルと市町村データの名前が一致する", () => {

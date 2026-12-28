@@ -14,6 +14,18 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-28",
+    title:
+      "岐阜県の本巣市・瑞穂市・山県市・可児市・土岐市・美濃加茂市・恵那市・羽島市・瑞浪市・郡上市・海津市・岐南町・笠松町・養老町・垂井町・関ケ原町・神戸町・輪之内町・安八町・揖斐川町・大野町・池田町・北方町・坂祝町・富加町・川辺町・七宗町・八百津町・白川町・御嵩町・東白川村・白川村を追加し、飛騨市・各務原市・下呂市を新しいサイトに切り替えました（これまでのMUSE版も別サイトとして掲載）",
+    href: routes.gifuMap(),
+  },
+  {
+    date: "2026-12-28",
+    title:
+      "栃木県の那須町・上三川町を追加し、宇都宮市を新しいサイトに切り替えました（これまでのMUSE版も別サイトとして掲載）",
+    href: routes.tochigiMap(),
+  },
+  {
+    date: "2026-12-28",
     title: "北海道札幌市に別サイトを追加しました",
     href: routes.hokkaidoMap(),
   },
