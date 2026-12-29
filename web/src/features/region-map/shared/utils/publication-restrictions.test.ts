@@ -3,18 +3,17 @@ import { MUNICIPALITY_COVERAGE_REGIONS } from "@/features/japan-map/shared/munic
 import {
   countQuotationProhibited,
   getPublicationRestriction,
-  listRestrictedMunicipalities,
   NEEDS_CONFIRMATION_MUNICIPALITIES,
   QUOTATION_PROHIBITED_MUNICIPALITIES,
 } from "./publication-restrictions";
 
 describe("getPublicationRestriction", () => {
-  it("無断引用禁止・事前相談型のどちらの市町村にも要確認のラベルを返す", () => {
+  it("無断引用禁止・事前相談型のどちらの市町村にも二次利用の確認中のラベルを返す", () => {
     expect(getPublicationRestriction("fukushima", "郡山市")?.label).toBe(
-      "要確認"
+      "二次利用の確認中"
     );
     expect(getPublicationRestriction("shizuoka", "長泉町")?.label).toBe(
-      "要確認"
+      "二次利用の確認中"
     );
     expect(getPublicationRestriction("gunma", "吉岡町")).toBeUndefined();
   });
@@ -61,27 +60,5 @@ describe("掲載を控えている市町村の地図データ", () => {
         }
       }
     }
-  });
-});
-
-describe("listRestrictedMunicipalities", () => {
-  it("全国の要確認25市町村を、渡した都道府県の順に並べる", () => {
-    const list = listRestrictedMunicipalities(["tochigi", "fukushima"]);
-    expect(list).toHaveLength(25);
-    expect(list.slice(0, 6)).toEqual([
-      { prefectureId: "tochigi", name: "宇都宮市", reason: "無断引用禁止" },
-      { prefectureId: "tochigi", name: "栃木市", reason: "無断引用禁止" },
-      { prefectureId: "tochigi", name: "益子町", reason: "無断引用禁止" },
-      {
-        prefectureId: "tochigi",
-        name: "佐野市",
-        reason: "事前相談・許可が必要",
-      },
-      { prefectureId: "fukushima", name: "郡山市", reason: "無断引用禁止" },
-      { prefectureId: "fukushima", name: "棚倉町", reason: "無断引用禁止" },
-    ]);
-    expect(list.filter((item) => item.reason === "無断引用禁止")).toHaveLength(
-      16
-    );
   });
 });

@@ -103,6 +103,11 @@
   --color-stance-neutral: #805f34;
   --color-stance-neutral-badge-bg: #f7e8db;
 
+  /* 地図：要確認の市町村（議会の資料の利用規約の確認待ち） */
+  --color-map-needs-confirmation: #f4b6c6;
+  --color-map-needs-confirmation-bg: #fdeef2;
+  --color-map-needs-confirmation-border: #f2bfcc;
+
   /* Reaction */
   --color-mirai-reaction-active: #dd425f;
   --color-mirai-reaction-inactive: var(--color-mirai-text-muted);

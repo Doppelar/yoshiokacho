@@ -12,6 +12,7 @@ import {
 } from "@/features/region-map/client/map-hotspot";
 import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
 import { ProvisionalLegend } from "@/features/region-map/client/provisional-mark";
+import { SecondaryUseLegend } from "@/features/region-map/shared/components/secondary-use-mark";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
 import {
@@ -89,6 +90,9 @@ export function NaganoMunicipalityMap() {
       {countProvisionalEditions("20", NAGANO_MUNICIPALITIES) > 0 && (
         <ProvisionalLegend />
       )}
+      {NAGANO_MUNICIPALITIES.some((item) =>
+        getPublicationRestriction("nagano", item.name)
+      ) && <SecondaryUseLegend />}
 
       <section aria-labelledby="nagano-municipality-list">
         <h2 id="nagano-municipality-list" className="mb-3 text-lg font-bold">

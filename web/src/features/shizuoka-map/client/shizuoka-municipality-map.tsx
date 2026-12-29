@@ -13,6 +13,7 @@ import {
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
 import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
+import { SecondaryUseLegend } from "@/features/region-map/shared/components/secondary-use-mark";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
 import { getPublicationRestriction } from "@/features/region-map/shared/utils/publication-restrictions";
@@ -77,6 +78,9 @@ export function ShizuokaMunicipalityMap() {
       </div>
 
       {selected && <SelectedMunicipalityCard municipality={selected} />}
+      {SHIZUOKA_MUNICIPALITIES.some((item) =>
+        getPublicationRestriction("shizuoka", item.name)
+      ) && <SecondaryUseLegend />}
 
       <section>
         <h2 className="mb-3 text-lg font-bold">みらい議会地方版</h2>

@@ -74,7 +74,7 @@ describe("全市町村掲載達成", () => {
     ).toEqual([]);
   });
 
-  it("実データでは青森・群馬・富山・奈良・愛媛・高知・宮城・愛知と中国地方の5県が達成している（長野・静岡は要確認の町があるため対象外）", () => {
+  it("実データでは青森・群馬・富山・奈良・愛媛・高知・宮城・愛知と中国地方の5県が達成している（長野・静岡は二次利用の確認中の町があるため対象外）", () => {
     expect(
       getCompletedPrefectures(MUNICIPALITY_COVERAGE_REGIONS)
         .map((item) => item.prefectureId)

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Fragment, useState } from "react";
 import { PREFECTURES } from "@/features/japan-map/shared/prefectures";
+import { SecondaryUseLegend } from "../shared/components/secondary-use-mark";
 import { UnderConstructionLegend } from "../shared/components/under-construction-mark";
 import type { RegionMapConfig } from "../shared/types";
 import { hasLocalEditionArea } from "../shared/utils/local-edition-areas";
@@ -91,6 +92,9 @@ export function RegionMunicipalityMap({
       </p>
       {hasProvisional && <ProvisionalLegend />}
       {hasUnderConstruction && <UnderConstructionLegend />}
+      {municipalities.some((item) =>
+        getPublicationRestriction(prefectureId, item.name)
+      ) && <SecondaryUseLegend />}
       <section aria-labelledby={listId}>
         <h2 id={listId} className="mb-3 text-lg font-bold">
           みらい議会地方版
