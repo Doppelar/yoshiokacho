@@ -3,6 +3,10 @@
 import Image from "next/image";
 import { Fragment, useState } from "react";
 import { PREFECTURES } from "@/features/japan-map/shared/prefectures";
+import {
+  ActiveReuseLegend,
+  hasUnpublishedActiveReuse,
+} from "../shared/components/active-reuse-legend";
 import { SecondaryUseLegend } from "../shared/components/secondary-use-mark";
 import { UnderConstructionLegend } from "../shared/components/under-construction-mark";
 import type { RegionMapConfig } from "../shared/types";
@@ -12,7 +16,10 @@ import {
   countProvisionalEditions,
   isProvisionalEdition,
 } from "../shared/utils/provisional-edition";
-import { getPublicationRestriction } from "../shared/utils/publication-restrictions";
+import {
+  getPublicationRestriction,
+  isActiveReuseAllowed,
+} from "../shared/utils/publication-restrictions";
 import {
   LocalEditionAreaLegend,
   LocalEditionAreas,
@@ -121,6 +128,10 @@ export function RegionMunicipalityMap({
                         prefectureCode,
                         item.href
                       )}
+                      activeReuse={isActiveReuseAllowed(
+                        prefectureId,
+                        item.name
+                      )}
                       underConstruction={item.underConstruction}
                       restriction={getPublicationRestriction(
                         prefectureId,
@@ -149,6 +160,9 @@ export function RegionMunicipalityMap({
           );
         })}
       </section>
+      {hasUnpublishedActiveReuse(prefectureId, municipalities) && (
+        <ActiveReuseLegend />
+      )}
       <MuseEditionList
         prefectureCode={prefectureCode}
         municipalities={municipalities}
