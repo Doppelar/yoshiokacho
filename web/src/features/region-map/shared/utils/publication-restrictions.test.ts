@@ -3,6 +3,7 @@ import { MUNICIPALITY_COVERAGE_REGIONS } from "@/features/japan-map/shared/munic
 import {
   ACTIVE_REUSE_MUNICIPALITIES,
   countQuotationProhibited,
+  getOfficialSiteSuspension,
   getPublicationRestriction,
   isActiveReuseAllowed,
   NEEDS_CONFIRMATION_MUNICIPALITIES,
@@ -88,5 +89,18 @@ describe("isActiveReuseAllowed", () => {
         ).toBe(true);
       }
     }
+  });
+});
+
+describe("getOfficialSiteSuspension", () => {
+  it("公式サイトが停止中の自治体の理由を、公開済みかどうかにかかわらず返す", () => {
+    expect(getOfficialSiteSuspension("saga", "みやき町")).toBe(
+      "不正アクセスによる改ざんの疑いで公開停止中（再開は未定）"
+    );
+    expect(getOfficialSiteSuspension("gifu", "東白川村")).toBe(
+      "セキュリティ調査のため一時停止中"
+    );
+    expect(getOfficialSiteSuspension("saga", "唐津市")).toBeUndefined();
+    expect(getOfficialSiteSuspension(undefined, "みやき町")).toBeUndefined();
   });
 });

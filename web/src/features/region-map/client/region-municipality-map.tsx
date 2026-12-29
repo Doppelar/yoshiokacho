@@ -17,6 +17,7 @@ import {
   isProvisionalEdition,
 } from "../shared/utils/provisional-edition";
 import {
+  getOfficialSiteSuspension,
   getPublicationRestriction,
   isActiveReuseAllowed,
 } from "../shared/utils/publication-restrictions";
@@ -42,6 +43,8 @@ export function RegionMunicipalityMap({
   const selected = municipalities.find((item) => item.id === selectedId);
   const selectedRestriction =
     selected && getPublicationRestriction(prefectureId, selected.name);
+  const selectedSuspension =
+    selected && getOfficialSiteSuspension(prefectureId, selected.name);
   const listId = "municipality-list-" + prefectureCode;
   const hasProvisional =
     countProvisionalEditions(prefectureCode, municipalities) > 0;
@@ -93,8 +96,10 @@ export function RegionMunicipalityMap({
         {selected && !selected.href
           ? selectedRestriction
             ? selected.name + selectedRestriction.description
-            : selected.name +
-              "のみらい議会は準備中です。公開済みの市町村は、地図または一覧から開けます。"
+            : selectedSuspension
+              ? `${selected.name}の公式サイトが${selectedSuspension}のため、議会の資料を確かめられず、みらい議会の作成・更新が難しい状態です。`
+              : selected.name +
+                "のみらい議会は準備中です。公開済みの市町村は、地図または一覧から開けます。"
           : "地図または一覧から市町村を選んでください。公開済みの市町村は、各リンクから開けます。"}
       </p>
       {hasProvisional && <ProvisionalLegend />}
@@ -132,6 +137,9 @@ export function RegionMunicipalityMap({
                         prefectureId,
                         item.name
                       )}
+                      officialSiteSuspended={Boolean(
+                        getOfficialSiteSuspension(prefectureId, item.name)
+                      )}
                       underConstruction={item.underConstruction}
                       restriction={getPublicationRestriction(
                         prefectureId,
@@ -160,6 +168,16 @@ export function RegionMunicipalityMap({
           );
         })}
       </section>
+      {municipalities.map((item) => {
+        const suspension = getOfficialSiteSuspension(prefectureId, item.name);
+        return (
+          suspension && (
+            <p key={item.id} className="text-sm text-mirai-text-secondary">
+              {`${item.name}は、公式サイトが${suspension}のため、議会の資料を確かめられず、みらい議会の${item.href ? "更新" : "作成・更新"}が難しい状態です。`}
+            </p>
+          )
+        );
+      })}
       {hasUnpublishedActiveReuse(prefectureId, municipalities) && (
         <ActiveReuseLegend />
       )}

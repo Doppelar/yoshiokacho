@@ -409,9 +409,7 @@ export const GIFU_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "村",
     mapX: 75.2,
     mapY: 61,
-    status: "live",
-    href: "https://mirai-gikai-higashishirakawa.vercel.app/",
-    external: true,
+    status: "upcoming",
   },
   {
     id: "21521",
