@@ -163,6 +163,8 @@ type MapChoiceChipProps = {
   underConstruction?: boolean;
   /** 議会の資料の二次利用を確認中で、みらい議会の掲載を控えている理由 */
   restriction?: PublicationRestriction;
+  /** 二次利用を積極的に認めている自治体（まだ公開していなければ青く示す） */
+  activeReuse?: boolean;
   onSelect: () => void;
 };
 
@@ -174,6 +176,7 @@ export function MapChoiceChip({
   provisional = false,
   underConstruction = false,
   restriction,
+  activeReuse = false,
   onSelect,
 }: MapChoiceChipProps) {
   const live = Boolean(href);
@@ -193,7 +196,9 @@ export function MapChoiceChip({
         ? "border-black bg-white underline decoration-transparent hover:decoration-current"
         : restriction
           ? "border-map-needs-confirmation-border bg-map-needs-confirmation-bg text-muted-foreground"
-          : "border-input bg-white text-muted-foreground"
+          : activeReuse
+            ? "border-map-active-reuse-border bg-map-active-reuse-bg text-mirai-text"
+            : "border-input bg-white text-muted-foreground"
   );
 
   if (live && href) {

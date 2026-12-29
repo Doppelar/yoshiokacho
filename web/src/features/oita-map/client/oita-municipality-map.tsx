@@ -13,9 +13,14 @@ import {
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
 import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
+import {
+  ActiveReuseLegend,
+  hasUnpublishedActiveReuse,
+} from "@/features/region-map/shared/components/active-reuse-legend";
 import { formatLiveMunicipalityNames } from "@/features/region-map/shared/utils/live-municipality-names";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
+import { isActiveReuseAllowed } from "@/features/region-map/shared/utils/publication-restrictions";
 import {
   OITA_MUNICIPALITIES,
   type OitaMunicipality,
@@ -101,6 +106,9 @@ export function OitaMunicipalityMap() {
           onSelect={setSelectedId}
         />
       </section>
+      {hasUnpublishedActiveReuse("oita", OITA_MUNICIPALITIES) && (
+        <ActiveReuseLegend />
+      )}
       <MuseEditionList
         prefectureCode="44"
         municipalities={OITA_MUNICIPALITIES}
@@ -133,6 +141,7 @@ function MunicipalityGroup({
               selected={selectedId === item.id}
               href={item.href}
               external={item.external}
+              activeReuse={isActiveReuseAllowed("oita", item.name)}
               onSelect={() => onSelect(item.id)}
             />
             {item.additionalSites?.map((site) => (

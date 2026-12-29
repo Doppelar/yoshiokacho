@@ -12,8 +12,13 @@ import {
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
 import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
+import {
+  ActiveReuseLegend,
+  hasUnpublishedActiveReuse,
+} from "@/features/region-map/shared/components/active-reuse-legend";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
+import { isActiveReuseAllowed } from "@/features/region-map/shared/utils/publication-restrictions";
 import {
   TOKYO_GROUPS,
   TOKYO_MUNICIPALITIES,
@@ -118,6 +123,9 @@ export function TokyoMunicipalityMap() {
           />
         ))}
       </section>
+      {hasUnpublishedActiveReuse("tokyo", TOKYO_MUNICIPALITIES) && (
+        <ActiveReuseLegend />
+      )}
       <MuseEditionList
         prefectureCode="13"
         municipalities={TOKYO_MUNICIPALITIES}
@@ -150,6 +158,7 @@ function MunicipalityGroup({
             selected={selectedId === item.id}
             href={item.href}
             external={item.external}
+            activeReuse={isActiveReuseAllowed("tokyo", item.name)}
             onSelect={() => onSelect(item.id)}
           />
         ))}

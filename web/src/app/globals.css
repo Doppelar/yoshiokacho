@@ -107,6 +107,9 @@
   --color-map-needs-confirmation: #f4b6c6;
   --color-map-needs-confirmation-bg: #fdeef2;
   --color-map-needs-confirmation-border: #f2bfcc;
+  /* 地図：二次利用を積極的に認めている、まだ公開していない市町村 */
+  --color-map-active-reuse-bg: #e7f1fb;
+  --color-map-active-reuse-border: #8dbbe3;
 
   /* Reaction */
   --color-mirai-reaction-active: #dd425f;

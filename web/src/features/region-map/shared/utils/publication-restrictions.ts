@@ -87,3 +87,53 @@ export function countQuotationProhibited(prefectureId?: string): number {
     0
   );
 }
+
+/**
+ * 利用規約で、議会の資料などの二次利用を積極的に認めている自治体（都道府県 id ごと）。
+ * 都道府県名は県（道）そのもの。まだ公開していない市町村は一覧のボタンを青くして示す。
+ */
+export const ACTIVE_REUSE_MUNICIPALITIES: Readonly<
+  Record<string, readonly string[]>
+> = {
+  hokkaido: [
+    "北海道",
+    "上砂川町",
+    "函館市",
+    "士別市",
+    "室蘭市",
+    "当麻町",
+    "森町",
+  ],
+  aomori: ["平川市"],
+  iwate: ["二戸市"],
+  miyagi: ["大衡村"],
+  fukushima: ["三春町", "平田村"],
+  ibaraki: ["八千代町", "古河市", "牛久市"],
+  saitama: ["嵐山町", "志木市"],
+  tokyo: ["千代田区", "昭島市", "武蔵野市"],
+  fukui: ["福井市"],
+  nagano: ["東御市"],
+  aichi: ["名古屋市", "武豊町"],
+  shiga: ["多賀町", "豊郷町"],
+  osaka: ["大阪市"],
+  hyogo: ["神戸市"],
+  wakayama: ["和歌山県", "紀美野町"],
+  tottori: ["鳥取市"],
+  shimane: ["隠岐の島町"],
+  yamaguchi: ["上関町"],
+  kagawa: ["丸亀市"],
+  ehime: ["久万高原町"],
+  kochi: ["いの町", "田野町", "馬路村"],
+  kumamoto: ["菊池市"],
+  oita: ["日出町"],
+  kagoshima: ["南九州市"],
+};
+
+/** 二次利用を積極的に認めている自治体かどうか。 */
+export function isActiveReuseAllowed(
+  prefectureId: string | undefined,
+  name: string
+): boolean {
+  if (!prefectureId) return false;
+  return isListed(ACTIVE_REUSE_MUNICIPALITIES, prefectureId, name);
+}

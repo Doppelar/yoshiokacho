@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { MUNICIPALITY_COVERAGE_REGIONS } from "@/features/japan-map/shared/municipality-coverage-regions";
 import {
+  ACTIVE_REUSE_MUNICIPALITIES,
   countQuotationProhibited,
   getPublicationRestriction,
+  isActiveReuseAllowed,
   NEEDS_CONFIRMATION_MUNICIPALITIES,
   QUOTATION_PROHIBITED_MUNICIPALITIES,
 } from "./publication-restrictions";
@@ -58,6 +60,32 @@ describe("掲載を控えている市町村の地図データ", () => {
           expect(municipality?.status).toBe("upcoming");
           expect(municipality?.additionalSites).toBeUndefined();
         }
+      }
+    }
+  });
+});
+
+describe("isActiveReuseAllowed", () => {
+  it("一覧の自治体だけを積極利用可能とし、県が違う同名の町は含めない", () => {
+    expect(isActiveReuseAllowed("hokkaido", "森町")).toBe(true);
+    expect(isActiveReuseAllowed("shizuoka", "森町")).toBe(false);
+    expect(isActiveReuseAllowed("tokyo", "千代田区")).toBe(true);
+    expect(isActiveReuseAllowed(undefined, "神戸市")).toBe(false);
+  });
+
+  it("地図データのある県では、一覧の市町村が実在する", () => {
+    for (const [prefectureId, names] of Object.entries(
+      ACTIVE_REUSE_MUNICIPALITIES
+    )) {
+      const region = MUNICIPALITY_COVERAGE_REGIONS.find(
+        (item) => item.prefectureId === prefectureId
+      );
+      if (!region) continue;
+      for (const name of names.filter((item) => !/[都道府県]$/.test(item))) {
+        expect(
+          region.municipalities.some((item) => item.name === name),
+          `${prefectureId}:${name}`
+        ).toBe(true);
       }
     }
   });

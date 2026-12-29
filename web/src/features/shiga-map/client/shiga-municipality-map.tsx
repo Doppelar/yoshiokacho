@@ -13,9 +13,14 @@ import {
   MapHotspot,
 } from "@/features/region-map/client/map-hotspot";
 import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
+import {
+  ActiveReuseLegend,
+  hasUnpublishedActiveReuse,
+} from "@/features/region-map/shared/components/active-reuse-legend";
 import { formatLiveMunicipalityNames } from "@/features/region-map/shared/utils/live-municipality-names";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
+import { isActiveReuseAllowed } from "@/features/region-map/shared/utils/publication-restrictions";
 import {
   SHIGA_MUNICIPALITIES,
   type ShigaMunicipality,
@@ -92,6 +97,9 @@ export function ShigaMunicipalityMap() {
           onSelect={setSelectedId}
         />
       </section>
+      {hasUnpublishedActiveReuse("shiga", SHIGA_MUNICIPALITIES) && (
+        <ActiveReuseLegend />
+      )}
       <MuseEditionList
         prefectureCode="25"
         municipalities={SHIGA_MUNICIPALITIES}
@@ -124,6 +132,7 @@ function MunicipalityGroup({
               selected={selectedId === item.id}
               href={item.href}
               external={item.external}
+              activeReuse={isActiveReuseAllowed("shiga", item.name)}
               onSelect={() => onSelect(item.id)}
             />
             {item.additionalSites?.map((site) => (
