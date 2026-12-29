@@ -137,3 +137,28 @@ export function isActiveReuseAllowed(
   if (!prefectureId) return false;
   return isListed(ACTIVE_REUSE_MUNICIPALITIES, prefectureId, name);
 }
+
+/**
+ * 自治体の公式サイトが停止・メンテナンス中で、資料を確かめられない自治体（都道府県 id ごと）。
+ * まだ公開していない市町村だけ、準備中の代わりにこの旨を案内する。
+ */
+export const OFFICIAL_SITE_SUSPENDED: Readonly<
+  Record<string, Readonly<Record<string, string>>>
+> = {
+  gifu: { 東白川村: "セキュリティ調査のため一時停止中" },
+  hiroshima: { 江田島市: "緊急メンテナンス中（新しいサイトは2月末の予定）" },
+  saga: {
+    みやき町: "不正アクセスによる改ざんの疑いで公開停止中（再開は未定）",
+  },
+};
+
+export const OFFICIAL_SITE_SUSPENDED_LABEL = "公式サイト停止中";
+
+/** まだ公開していない市町村で、公式サイトが停止中ならその理由を返す。 */
+export function getOfficialSiteSuspension(
+  prefectureId: string | undefined,
+  municipality: { name: string; href?: string }
+): string | undefined {
+  if (!prefectureId || municipality.href) return undefined;
+  return OFFICIAL_SITE_SUSPENDED[prefectureId]?.[municipality.name.trim()];
+}

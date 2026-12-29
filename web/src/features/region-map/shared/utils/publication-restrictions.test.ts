@@ -3,6 +3,7 @@ import { MUNICIPALITY_COVERAGE_REGIONS } from "@/features/japan-map/shared/munic
 import {
   ACTIVE_REUSE_MUNICIPALITIES,
   countQuotationProhibited,
+  getOfficialSiteSuspension,
   getPublicationRestriction,
   isActiveReuseAllowed,
   NEEDS_CONFIRMATION_MUNICIPALITIES,
@@ -88,5 +89,22 @@ describe("isActiveReuseAllowed", () => {
         ).toBe(true);
       }
     }
+  });
+});
+
+describe("getOfficialSiteSuspension", () => {
+  it("未公開の市町村だけ、公式サイトが停止中の理由を返す", () => {
+    expect(getOfficialSiteSuspension("saga", { name: "みやき町" })).toBe(
+      "不正アクセスによる改ざんの疑いで公開停止中（再開は未定）"
+    );
+    expect(
+      getOfficialSiteSuspension("gifu", {
+        name: "東白川村",
+        href: "https://mirai-gikai-higashishirakawa.vercel.app/",
+      })
+    ).toBeUndefined();
+    expect(
+      getOfficialSiteSuspension("saga", { name: "唐津市" })
+    ).toBeUndefined();
   });
 });

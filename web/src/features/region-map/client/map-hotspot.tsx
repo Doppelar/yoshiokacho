@@ -10,7 +10,10 @@ import {
   UnderConstructionMark,
 } from "../shared/components/under-construction-mark";
 import { isMuseUrl } from "../shared/utils/is-muse-url";
-import type { PublicationRestriction } from "../shared/utils/publication-restrictions";
+import {
+  OFFICIAL_SITE_SUSPENDED_LABEL,
+  type PublicationRestriction,
+} from "../shared/utils/publication-restrictions";
 import { PROVISIONAL_LABEL, ProvisionalStatus } from "./provisional-mark";
 
 type MapHotspotProps = {
@@ -165,6 +168,8 @@ type MapChoiceChipProps = {
   restriction?: PublicationRestriction;
   /** 二次利用を積極的に認めている自治体（まだ公開していなければ青く示す） */
   activeReuse?: boolean;
+  /** 未公開で、自治体の公式サイトが停止中 */
+  officialSiteSuspended?: boolean;
   onSelect: () => void;
 };
 
@@ -177,6 +182,7 @@ export function MapChoiceChip({
   underConstruction = false,
   restriction,
   activeReuse = false,
+  officialSiteSuspended = false,
   onSelect,
 }: MapChoiceChipProps) {
   const live = Boolean(href);
@@ -225,7 +231,13 @@ export function MapChoiceChip({
   return (
     <button type="button" onClick={onSelect} className={className}>
       {name}
-      {restriction ? <SecondaryUseMark /> : "（準備中）"}
+      {restriction ? (
+        <SecondaryUseMark />
+      ) : officialSiteSuspended ? (
+        `（${OFFICIAL_SITE_SUSPENDED_LABEL}）`
+      ) : (
+        "（準備中）"
+      )}
     </button>
   );
 }
