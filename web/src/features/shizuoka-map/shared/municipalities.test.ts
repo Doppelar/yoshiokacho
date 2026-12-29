@@ -32,7 +32,6 @@ describe("静岡県の市町への公開リンク", () => {
     ["西伊豆町", "https://mirai-gikai-nishiizu.vercel.app/"],
     ["函南町", "https://mirai-gikai-kannami.vercel.app/"],
     ["清水町", "https://mirai-gikai-shimizu.vercel.app/"],
-    ["長泉町", "https://mirai-gikai-nagaizumi.vercel.app/"],
     ["小山町", "https://mirai-gikai-oyama.vercel.app/"],
     ["吉田町", "https://mirai-gikai-yoshida.vercel.app/"],
     ["川根本町", "https://mirai-gikai-kawanehon.vercel.app/"],
@@ -63,10 +62,12 @@ describe("静岡県の市町への公開リンク", () => {
     ).toEqual([{ label: "別サイト", href: "https://mirai-numazu.com" }]);
   });
 
-  it("全35市町を公開済みにする", () => {
+  it("要確認の長泉町を除く34市町を公開済みにする", () => {
     expect(SHIZUOKA_MUNICIPALITIES).toHaveLength(35);
     expect(
-      SHIZUOKA_MUNICIPALITIES.filter((item) => item.status !== "live")
-    ).toEqual([]);
+      SHIZUOKA_MUNICIPALITIES.filter((item) => item.status !== "live").map(
+        (item) => item.name
+      )
+    ).toEqual(["長泉町"]);
   });
 });

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Fragment, useState } from "react";
+import { PREFECTURES } from "@/features/japan-map/shared/prefectures";
 import { UnderConstructionLegend } from "../shared/components/under-construction-mark";
 import type { RegionMapConfig } from "../shared/types";
 import { hasLocalEditionArea } from "../shared/utils/local-edition-areas";
@@ -10,6 +11,7 @@ import {
   countProvisionalEditions,
   isProvisionalEdition,
 } from "../shared/utils/provisional-edition";
+import { getPublicationRestriction } from "../shared/utils/publication-restrictions";
 import {
   LocalEditionAreaLegend,
   LocalEditionAreas,
@@ -26,7 +28,12 @@ export function RegionMunicipalityMap({
   municipalities,
 }: RegionMapConfig) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const prefectureId = PREFECTURES.find(
+    (item) => item.name === prefectureName
+  )?.id;
   const selected = municipalities.find((item) => item.id === selectedId);
+  const selectedRestriction =
+    selected && getPublicationRestriction(prefectureId, selected.name);
   const listId = "municipality-list-" + prefectureCode;
   const hasProvisional =
     countProvisionalEditions(prefectureCode, municipalities) > 0;
@@ -62,6 +69,7 @@ export function RegionMunicipalityMap({
               external={item.external}
               provisional={isProvisionalEdition(prefectureCode, item.href)}
               underConstruction={item.underConstruction}
+              restriction={getPublicationRestriction(prefectureId, item.name)}
               onSelect={() => setSelectedId(item.id)}
               showLabel={false}
             />
@@ -75,8 +83,10 @@ export function RegionMunicipalityMap({
       </div>
       <p className="text-sm text-mirai-text-secondary" aria-live="polite">
         {selected && !selected.href
-          ? selected.name +
-            "のみらい議会は準備中です。公開済みの市町村は、地図または一覧から開けます。"
+          ? selectedRestriction
+            ? selected.name + selectedRestriction.description
+            : selected.name +
+              "のみらい議会は準備中です。公開済みの市町村は、地図または一覧から開けます。"
           : "地図または一覧から市町村を選んでください。公開済みの市町村は、各リンクから開けます。"}
       </p>
       {hasProvisional && <ProvisionalLegend />}
@@ -108,6 +118,10 @@ export function RegionMunicipalityMap({
                         item.href
                       )}
                       underConstruction={item.underConstruction}
+                      restriction={getPublicationRestriction(
+                        prefectureId,
+                        item.name
+                      )}
                       onSelect={() => setSelectedId(item.id)}
                     />
                     {item.additionalSites?.map((site) => (

@@ -9,6 +9,7 @@ import {
   UnderConstructionMark,
 } from "../shared/components/under-construction-mark";
 import { isMuseUrl } from "../shared/utils/is-muse-url";
+import type { PublicationRestriction } from "../shared/utils/publication-restrictions";
 import { PROVISIONAL_LABEL, ProvisionalStatus } from "./provisional-mark";
 
 type MapHotspotProps = {
@@ -23,6 +24,8 @@ type MapHotspotProps = {
   provisional?: boolean;
   /** 作成者の方のサイトが今は表示できない状態 */
   underConstruction?: boolean;
+  /** 無断引用禁止・事前相談型などで要確認とし、みらい議会の掲載を控えている理由 */
+  restriction?: PublicationRestriction;
   /** 市町村の形に色を付けているときは、黒い点を出さずに形で示す */
   areaFilled?: boolean;
   /** 地図に出す名前。省略時は name（全国地図では「群馬」のような短い表記を渡す） */
@@ -42,6 +45,7 @@ export function MapHotspot({
   external,
   provisional = false,
   underConstruction = false,
+  restriction,
   areaFilled = false,
   label: labelText = name,
   labelOnly = false,
@@ -136,7 +140,7 @@ export function MapHotspot({
   return (
     <button
       type="button"
-      aria-label={name}
+      aria-label={restriction ? `${name}（${restriction.label}）` : name}
       aria-pressed={selected}
       onClick={onSelect}
       className={cn(wrapperClass, dotClass)}
@@ -154,6 +158,8 @@ type MapChoiceChipProps = {
   provisional?: boolean;
   /** 作成者の方のサイトが今は表示できない状態 */
   underConstruction?: boolean;
+  /** 無断引用禁止・事前相談型などで要確認とし、みらい議会の掲載を控えている理由 */
+  restriction?: PublicationRestriction;
   onSelect: () => void;
 };
 
@@ -164,6 +170,7 @@ export function MapChoiceChip({
   external,
   provisional = false,
   underConstruction = false,
+  restriction,
   onSelect,
 }: MapChoiceChipProps) {
   const live = Boolean(href);
@@ -208,7 +215,7 @@ export function MapChoiceChip({
   return (
     <button type="button" onClick={onSelect} className={className}>
       {name}
-      （準備中）
+      {restriction ? `（${restriction.label}）` : "（準備中）"}
     </button>
   );
 }

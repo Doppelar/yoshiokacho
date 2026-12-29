@@ -331,9 +331,7 @@ export const GIFU_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 22.4,
     mapY: 75.3,
-    status: "live",
-    href: "https://mirai-gikai-ikeda.vercel.app/",
-    external: true,
+    status: "upcoming",
   },
   {
     id: "21421",

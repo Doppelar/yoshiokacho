@@ -18,6 +18,7 @@ import {
   countProvisionalEditions,
   isProvisionalEdition,
 } from "@/features/region-map/shared/utils/provisional-edition";
+import { getPublicationRestriction } from "@/features/region-map/shared/utils/publication-restrictions";
 import { NAGANO_MUNICIPALITIES } from "../shared/municipalities";
 
 export function NaganoMunicipalityMap() {
@@ -54,6 +55,7 @@ export function NaganoMunicipalityMap() {
               )}
               external={item.external}
               provisional={isProvisionalEdition("20", item.href)}
+              restriction={getPublicationRestriction("nagano", item.name)}
               onSelect={() => setSelectedId(item.id)}
             />
           ))}
@@ -78,7 +80,10 @@ export function NaganoMunicipalityMap() {
 
       <p className="text-sm text-mirai-text-secondary">
         {selected && !selected.href
-          ? `${selected.name}のみらい議会は準備中です。公開済みの市町村は、地図または一覧から開けます。`
+          ? getPublicationRestriction("nagano", selected.name)
+            ? selected.name +
+              getPublicationRestriction("nagano", selected.name)?.description
+            : `${selected.name}のみらい議会は準備中です。公開済みの市町村は、地図または一覧から開けます。`
           : "地図または一覧から市町村を選んでください。公開済みの市町村は公開ページを別タブで開きます。"}
       </p>
       {countProvisionalEditions("20", NAGANO_MUNICIPALITIES) > 0 && (
@@ -105,6 +110,7 @@ export function NaganoMunicipalityMap() {
                     href={item.href}
                     external={item.external}
                     provisional={isProvisionalEdition("20", item.href)}
+                    restriction={getPublicationRestriction("nagano", item.name)}
                     onSelect={() => setSelectedId(item.id)}
                   />
                 ))}

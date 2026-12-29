@@ -1,3 +1,5 @@
+import { countQuotationProhibited } from "@/features/region-map/shared/utils/publication-restrictions";
+
 export type CoverageRegion = {
   prefectureId: string;
   municipalities: readonly {
@@ -14,6 +16,9 @@ export type CoverageRegion = {
 // 2025年国勢調査・表III-2の1,719市町村は東京都特別区部を1市とする。
 // 特別区を23自治体に数え直す。政令指定都市の行政区は加算しない。
 export const NATIONAL_MUNICIPALITY_TOTAL = 1719 - 1 + 23;
+/** 掲載率の分母。無断引用禁止のため掲載を控えている市町村を全国の数から外す。 */
+export const COVERAGE_MUNICIPALITY_TOTAL =
+  NATIONAL_MUNICIPALITY_TOTAL - countQuotationProhibited();
 export const MUNICIPALITY_TOTAL_SOURCE =
   "https://www.stat.go.jp/data/kokusei/2025/kekka/pdf/outline.pdf#page=14";
 
@@ -33,9 +38,9 @@ export function calculateMunicipalityCoverage(
   const published = publishedMunicipalities.size;
   return {
     published,
-    total: NATIONAL_MUNICIPALITY_TOTAL,
+    total: COVERAGE_MUNICIPALITY_TOTAL,
     percentage: Number(
-      ((published / NATIONAL_MUNICIPALITY_TOTAL) * 100).toFixed(1)
+      ((published / COVERAGE_MUNICIPALITY_TOTAL) * 100).toFixed(1)
     ),
   };
 }

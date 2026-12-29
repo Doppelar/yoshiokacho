@@ -132,9 +132,7 @@ export const YAMAGATA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 64.1,
     mapY: 59.1,
-    status: "live",
-    href: "https://mirai-nakayama.vercel.app/",
-    external: true,
+    status: "upcoming",
   },
   {
     id: "06321",

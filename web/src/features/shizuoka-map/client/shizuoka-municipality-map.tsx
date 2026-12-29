@@ -15,6 +15,7 @@ import {
 import { MuseEditionList } from "@/features/region-map/client/muse-edition-list";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
+import { getPublicationRestriction } from "@/features/region-map/shared/utils/publication-restrictions";
 import {
   SHIZUOKA_MUNICIPALITIES,
   type ShizuokaMunicipality,
@@ -62,6 +63,7 @@ export function ShizuokaMunicipalityMap() {
                 item
               )}
               external={item.external}
+              restriction={getPublicationRestriction("shizuoka", item.name)}
               onSelect={() => setSelectedId(item.id)}
               showLabel={false}
             />
@@ -123,6 +125,7 @@ function MunicipalityGroup({
               selected={selectedId === item.id}
               href={item.href}
               external={item.external}
+              restriction={getPublicationRestriction("shizuoka", item.name)}
               onSelect={() => onSelect(item.id)}
             />
             {item.additionalSites?.map((site) => (
@@ -148,6 +151,7 @@ function SelectedMunicipalityCard({
   municipality: ShizuokaMunicipality;
 }) {
   const live = municipality.status === "live" && municipality.href;
+  const restriction = getPublicationRestriction("shizuoka", municipality.name);
   return (
     <section className="rounded-2xl border bg-white p-5">
       <p className="text-sm text-muted-foreground">選択中</p>
@@ -169,6 +173,11 @@ function SelectedMunicipalityCard({
             </a>
           </Button>
         </>
+      ) : restriction ? (
+        <p className="mt-2 text-sm text-muted-foreground">
+          {municipality.name}
+          {restriction.description}
+        </p>
       ) : (
         <p className="mt-2 text-sm text-muted-foreground">
           {municipality.name}
