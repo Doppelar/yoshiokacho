@@ -4,6 +4,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { MUSE_LABEL, MuseMark } from "../shared/components/muse-mark";
+import { SecondaryUseMark } from "../shared/components/secondary-use-mark";
 import {
   UNDER_CONSTRUCTION_LABEL,
   UnderConstructionMark,
@@ -24,7 +25,7 @@ type MapHotspotProps = {
   provisional?: boolean;
   /** 作成者の方のサイトが今は表示できない状態 */
   underConstruction?: boolean;
-  /** 無断引用禁止・事前相談型などで要確認とし、みらい議会の掲載を控えている理由 */
+  /** 議会の資料の二次利用を確認中で、みらい議会の掲載を控えている理由 */
   restriction?: PublicationRestriction;
   /** 市町村の形に色を付けているときは、黒い点を出さずに形で示す */
   areaFilled?: boolean;
@@ -84,7 +85,9 @@ export function MapHotspot({
         ? "border-[#f4c430] bg-black"
         : live
           ? "border-white bg-black"
-          : "border-white bg-[#8aa399]/80"
+          : restriction
+            ? "border-white bg-map-needs-confirmation"
+            : "border-white bg-[#8aa399]/80"
   );
 
   if (live && href) {
@@ -158,7 +161,7 @@ type MapChoiceChipProps = {
   provisional?: boolean;
   /** 作成者の方のサイトが今は表示できない状態 */
   underConstruction?: boolean;
-  /** 無断引用禁止・事前相談型などで要確認とし、みらい議会の掲載を控えている理由 */
+  /** 議会の資料の二次利用を確認中で、みらい議会の掲載を控えている理由 */
   restriction?: PublicationRestriction;
   onSelect: () => void;
 };
@@ -188,7 +191,9 @@ export function MapChoiceChip({
       ? "border-black bg-black text-white"
       : live
         ? "border-black bg-white underline decoration-transparent hover:decoration-current"
-        : "border-input bg-white text-muted-foreground"
+        : restriction
+          ? "border-map-needs-confirmation-border bg-map-needs-confirmation-bg text-muted-foreground"
+          : "border-input bg-white text-muted-foreground"
   );
 
   if (live && href) {
@@ -215,7 +220,7 @@ export function MapChoiceChip({
   return (
     <button type="button" onClick={onSelect} className={className}>
       {name}
-      {restriction ? `（${restriction.label}）` : "（準備中）"}
+      {restriction ? <SecondaryUseMark /> : "（準備中）"}
     </button>
   );
 }

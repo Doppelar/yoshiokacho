@@ -62,7 +62,7 @@ describe("静岡県の市町への公開リンク", () => {
     ).toEqual([{ label: "別サイト", href: "https://mirai-numazu.com" }]);
   });
 
-  it("要確認の長泉町を除く34市町を公開済みにする", () => {
+  it("二次利用の確認中の長泉町を除く34市町を公開済みにする", () => {
     expect(SHIZUOKA_MUNICIPALITIES).toHaveLength(35);
     expect(
       SHIZUOKA_MUNICIPALITIES.filter((item) => item.status !== "live").map(

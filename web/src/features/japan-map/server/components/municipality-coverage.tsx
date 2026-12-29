@@ -1,6 +1,5 @@
 import "server-only";
 import Link from "next/link";
-import { countQuotationProhibited } from "@/features/region-map/shared/utils/publication-restrictions";
 import { routes } from "@/lib/routes";
 import { MUNICIPALITY_COVERAGE_REGIONS } from "../../shared/municipality-coverage-regions";
 import {
@@ -8,7 +7,6 @@ import {
   MUNICIPALITY_TOTAL_SOURCE,
 } from "../../shared/utils/calculate-municipality-coverage";
 import { CompletedPrefectures } from "./completed-prefectures";
-import { RestrictedMunicipalities } from "./restricted-municipalities";
 
 export function MunicipalityCoverage() {
   const { published, total, percentage } = calculateMunicipalityCoverage(
@@ -59,8 +57,7 @@ export function MunicipalityCoverage() {
         </p>
       </Link>
       <p className="mt-3 text-xs leading-5 text-muted-foreground">
-        公開リンクのある市区町村を集計。東京23区を含みます。議会の資料の無断引用を禁止している
-        {countQuotationProhibited()}自治体は掲載せず、分母からも除いています。
+        公開リンクのある市区町村を集計。東京23区を含みます。
         <a
           href={MUNICIPALITY_TOTAL_SOURCE}
           className="ml-1 underline underline-offset-2"
@@ -71,7 +68,6 @@ export function MunicipalityCoverage() {
         </a>
       </p>
       <CompletedPrefectures />
-      <RestrictedMunicipalities />
     </section>
   );
 }

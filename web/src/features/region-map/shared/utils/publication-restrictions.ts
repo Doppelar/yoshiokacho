@@ -1,4 +1,4 @@
-export const NEEDS_CONFIRMATION_LABEL = "要確認";
+export const NEEDS_CONFIRMATION_LABEL = "二次利用の確認中";
 
 export type PublicationRestriction = {
   label: typeof NEEDS_CONFIRMATION_LABEL;
@@ -8,7 +8,7 @@ export type PublicationRestriction = {
 
 /**
  * 議会の会議録などの利用規約で無断引用を明示的に禁止している市町村（都道府県 id ごと）。
- * 確認が取れるまでみらい議会は掲載せず（要確認）、掲載率の分母（全国・都道府県の市町村数）からも外す。
+ * 確認が取れるまでみらい議会は掲載せず（二次利用の確認中）、掲載率の分母（全国・都道府県の市町村数）からも外す。
  */
 export const QUOTATION_PROHIBITED_MUNICIPALITIES: Readonly<
   Record<string, readonly string[]>
@@ -28,7 +28,7 @@ export const QUOTATION_PROHIBITED_MUNICIPALITIES: Readonly<
 
 /**
  * 利用規約で事前の相談・許可を求めている市町村（適法な引用を認める例外の記載がない）。
- * 確認が取れるまでみらい議会は掲載しない（要確認）が、掲載率の分母には残す。
+ * 確認が取れるまでみらい議会は掲載しない（二次利用の確認中）が、掲載率の分母には残す。
  */
 export const NEEDS_CONFIRMATION_MUNICIPALITIES: Readonly<
   Record<string, readonly string[]>
@@ -86,42 +86,4 @@ export function countQuotationProhibited(prefectureId?: string): number {
     (sum, names) => sum + names.length,
     0
   );
-}
-
-export type RestrictedMunicipality = {
-  prefectureId: string;
-  name: string;
-  /** 利用規約の書き方。無断引用禁止は分母から外し、事前相談型は分母に残す */
-  reason: "無断引用禁止" | "事前相談・許可が必要";
-};
-
-/**
- * 要確認の市町村を全国分まとめて返す。都道府県は prefectureOrder の順に並べ、
- * 同じ県の中では無断引用禁止、事前相談型の順にする。
- */
-export function listRestrictedMunicipalities(
-  prefectureOrder: readonly string[]
-): RestrictedMunicipality[] {
-  const entries = (
-    [
-      [QUOTATION_PROHIBITED_MUNICIPALITIES, "無断引用禁止"],
-      [NEEDS_CONFIRMATION_MUNICIPALITIES, "事前相談・許可が必要"],
-    ] as const
-  ).flatMap(([list, reason]) =>
-    Object.entries(list).flatMap(([prefectureId, names]) =>
-      names.map((name) => ({ prefectureId, name, reason }))
-    )
-  );
-  const rank = (prefectureId: string) => {
-    const index = prefectureOrder.indexOf(prefectureId);
-    return index === -1 ? prefectureOrder.length : index;
-  };
-  return entries
-    .map((entry, index) => ({ entry, index }))
-    .sort(
-      (a, b) =>
-        rank(a.entry.prefectureId) - rank(b.entry.prefectureId) ||
-        a.index - b.index
-    )
-    .map(({ entry }) => entry);
 }
