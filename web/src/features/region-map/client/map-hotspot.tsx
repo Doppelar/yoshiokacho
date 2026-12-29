@@ -168,7 +168,7 @@ type MapChoiceChipProps = {
   restriction?: PublicationRestriction;
   /** 二次利用を積極的に認めている自治体（まだ公開していなければ青く示す） */
   activeReuse?: boolean;
-  /** 未公開で、自治体の公式サイトが停止中 */
+  /** 自治体の公式サイトが停止中（ボタンを赤くする） */
   officialSiteSuspended?: boolean;
   onSelect: () => void;
 };
@@ -192,19 +192,22 @@ export function MapChoiceChip({
       {provisional && <ProvisionalStatus />}
       {isMuseUrl(href) && <MuseMark />}
       {underConstruction && <UnderConstructionMark />}
+      {officialSiteSuspended && `（${OFFICIAL_SITE_SUSPENDED_LABEL}）`}
     </>
   );
   const className = cn(
     "rounded-full border px-3 py-1.5 text-sm font-medium",
     selected
       ? "border-black bg-black text-white"
-      : live
-        ? "border-black bg-white underline decoration-transparent hover:decoration-current"
-        : restriction
-          ? "border-map-needs-confirmation-border bg-map-needs-confirmation-bg text-muted-foreground"
-          : activeReuse
-            ? "border-map-active-reuse-border bg-map-active-reuse-bg text-mirai-text"
-            : "border-input bg-white text-muted-foreground"
+      : officialSiteSuspended
+        ? "border-stance-against bg-stance-against-bg text-stance-against"
+        : live
+          ? "border-black bg-white underline decoration-transparent hover:decoration-current"
+          : restriction
+            ? "border-map-needs-confirmation-border bg-map-needs-confirmation-bg text-muted-foreground"
+            : activeReuse
+              ? "border-map-active-reuse-border bg-map-active-reuse-bg text-mirai-text"
+              : "border-input bg-white text-muted-foreground"
   );
 
   if (live && href) {

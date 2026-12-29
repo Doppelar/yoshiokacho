@@ -44,7 +44,7 @@ export function RegionMunicipalityMap({
   const selectedRestriction =
     selected && getPublicationRestriction(prefectureId, selected.name);
   const selectedSuspension =
-    selected && getOfficialSiteSuspension(prefectureId, selected);
+    selected && getOfficialSiteSuspension(prefectureId, selected.name);
   const listId = "municipality-list-" + prefectureCode;
   const hasProvisional =
     countProvisionalEditions(prefectureCode, municipalities) > 0;
@@ -138,7 +138,7 @@ export function RegionMunicipalityMap({
                         item.name
                       )}
                       officialSiteSuspended={Boolean(
-                        getOfficialSiteSuspension(prefectureId, item)
+                        getOfficialSiteSuspension(prefectureId, item.name)
                       )}
                       underConstruction={item.underConstruction}
                       restriction={getPublicationRestriction(
@@ -169,11 +169,11 @@ export function RegionMunicipalityMap({
         })}
       </section>
       {municipalities.map((item) => {
-        const suspension = getOfficialSiteSuspension(prefectureId, item);
+        const suspension = getOfficialSiteSuspension(prefectureId, item.name);
         return (
           suspension && (
             <p key={item.id} className="text-sm text-mirai-text-secondary">
-              {`${item.name}は、公式サイトが${suspension}のため、議会の資料を確かめられず、みらい議会の作成・更新が難しい状態です。`}
+              {`${item.name}は、公式サイトが${suspension}のため、議会の資料を確かめられず、みらい議会の${item.href ? "更新" : "作成・更新"}が難しい状態です。`}
             </p>
           )
         );

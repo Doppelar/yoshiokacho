@@ -140,7 +140,7 @@ export function isActiveReuseAllowed(
 
 /**
  * 自治体の公式サイトが停止・メンテナンス中で、資料を確かめられない自治体（都道府県 id ごと）。
- * まだ公開していない市町村だけ、準備中の代わりにこの旨を案内する。
+ * 一覧のボタンを赤くし、みらい議会の作成・更新が難しいことを案内する。
  */
 export const OFFICIAL_SITE_SUSPENDED: Readonly<
   Record<string, Readonly<Record<string, string>>>
@@ -154,11 +154,11 @@ export const OFFICIAL_SITE_SUSPENDED: Readonly<
 
 export const OFFICIAL_SITE_SUSPENDED_LABEL = "公式サイト停止中";
 
-/** まだ公開していない市町村で、公式サイトが停止中ならその理由を返す。 */
+/** 自治体の公式サイトが停止中ならその理由を返す。 */
 export function getOfficialSiteSuspension(
   prefectureId: string | undefined,
-  municipality: { name: string; href?: string }
+  name: string
 ): string | undefined {
-  if (!prefectureId || municipality.href) return undefined;
-  return OFFICIAL_SITE_SUSPENDED[prefectureId]?.[municipality.name.trim()];
+  if (!prefectureId) return undefined;
+  return OFFICIAL_SITE_SUSPENDED[prefectureId]?.[name.trim()];
 }

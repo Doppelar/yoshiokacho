@@ -93,18 +93,14 @@ describe("isActiveReuseAllowed", () => {
 });
 
 describe("getOfficialSiteSuspension", () => {
-  it("未公開の市町村だけ、公式サイトが停止中の理由を返す", () => {
-    expect(getOfficialSiteSuspension("saga", { name: "みやき町" })).toBe(
+  it("公式サイトが停止中の自治体の理由を、公開済みかどうかにかかわらず返す", () => {
+    expect(getOfficialSiteSuspension("saga", "みやき町")).toBe(
       "不正アクセスによる改ざんの疑いで公開停止中（再開は未定）"
     );
-    expect(
-      getOfficialSiteSuspension("gifu", {
-        name: "東白川村",
-        href: "https://mirai-gikai-higashishirakawa.vercel.app/",
-      })
-    ).toBeUndefined();
-    expect(
-      getOfficialSiteSuspension("saga", { name: "唐津市" })
-    ).toBeUndefined();
+    expect(getOfficialSiteSuspension("gifu", "東白川村")).toBe(
+      "セキュリティ調査のため一時停止中"
+    );
+    expect(getOfficialSiteSuspension("saga", "唐津市")).toBeUndefined();
+    expect(getOfficialSiteSuspension(undefined, "みやき町")).toBeUndefined();
   });
 });
