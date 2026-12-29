@@ -3,12 +3,6 @@ import { TOCHIGI_MUNICIPALITIES } from "./municipalities";
 
 /** 公開済みの全市町村と、その案内先。データの並び順に合わせる。 */
 const LIVE_SITES = [
-  ["宇都宮市", "09201", "https://mirai-gikai-utsunomiya.vercel.app/"],
-  [
-    "栃木市",
-    "09203",
-    "https://muse.ai/s/mirai-gikai-tochigi-shi-xgs6xmxyxqmnc5xk/b4W5UfUPSgxohe17RdcUMRZHPNmqRl1-N86zpTvegJo",
-  ],
   [
     "鹿沼市",
     "09205",
@@ -30,11 +24,6 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-shimotsuke-shi-pi6xwmxzxfxxxi0xx/jG7t2xwKPfGC0ThdfKRViYsDZIog8F18WwSxaipoJCk",
   ],
   ["上三川町", "09301", "https://mirai-gikai-kaminokawa.vercel.app/"],
-  [
-    "益子町",
-    "09342",
-    "https://muse.ai/s/mirai-gikai-mashiko-machi-ext6qbxnxdxhko4/g-VODhZtj-aSZMmzPtkNjYGweOfj-SK_UmCCFkyaXEY",
-  ],
   [
     "芳賀町",
     "09345",
@@ -60,16 +49,12 @@ describe("栃木県の市町村への公開リンク", () => {
     );
   });
 
-  it("宇都宮市はMUSE版を別サイトとして残す", () => {
-    expect(
-      TOCHIGI_MUNICIPALITIES.find((item) => item.id === "09201")
-        ?.additionalSites
-    ).toEqual([
-      {
-        label: "別サイト",
-        href: "https://muse.ai/s/mirai-gikai-utsunomiya-shi-zj6qaxfyexjxql/NWwRR-fcSOt8JIT6gL8JNg8V46GEAj1SCpGv6CxoVIY",
-      },
-    ]);
+  it("無断引用禁止の宇都宮市・栃木市・益子町はリンクを外す", () => {
+    for (const id of ["09201", "09203", "09342"]) {
+      const item = TOCHIGI_MUNICIPALITIES.find((entry) => entry.id === id);
+      expect(item?.href).toBeUndefined();
+      expect(item?.additionalSites).toBeUndefined();
+    }
   });
 
   it("公開済みはここに挙げた市町村だけにする", () => {

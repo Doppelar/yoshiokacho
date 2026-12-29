@@ -9,7 +9,6 @@ const LIVE_SITES = [
     "07202",
     "https://muse.ai/s/mirai-gikai-aizuwakamatsu-shi-yxb6lxq8xelxygxm/WYg5gDVoP7Xxy08NL-Iz8qUIImSzP_uq3ppDnLmsW3o",
   ],
-  ["郡山市", "07203", "https://mirai-gikai-koriyama.vercel.app/"],
   ["いわき市", "07204", "https://mirai-gikai-iwaki.vercel.app/"],
   [
     "喜多方市",

@@ -1,3 +1,4 @@
+import { countQuotationProhibited } from "@/features/region-map/shared/utils/publication-restrictions";
 import { PREFECTURE_MUNICIPALITY_TOTALS } from "../prefecture-municipality-totals";
 import type { CoverageRegion } from "./calculate-municipality-coverage";
 
@@ -19,7 +20,11 @@ export function getCompletedPrefectures(regions: readonly CoverageRegion[]) {
   }
 
   return [...publishedByPrefecture].flatMap(([prefectureId, published]) => {
-    const total = PREFECTURE_MUNICIPALITY_TOTALS[prefectureId];
+    const prefectureTotal = PREFECTURE_MUNICIPALITY_TOTALS[prefectureId];
+    // 無断引用禁止のため掲載を控えている市町村は、県の市町村数から外して数える
+    const total =
+      prefectureTotal &&
+      prefectureTotal - countQuotationProhibited(prefectureId);
     return total && published.size === total ? [{ prefectureId, total }] : [];
   });
 }

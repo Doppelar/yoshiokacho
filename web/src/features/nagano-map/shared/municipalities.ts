@@ -327,9 +327,7 @@ export const NAGANO_MUNICIPALITIES: readonly NaganoMunicipality[] = [
     type: "町",
     mapX: 58.774,
     mapY: 60.501,
-    status: "live",
-    href: "https://muse.ai/s/mirai-gikai-fujimi-machi-xqxv6oxmkxfcnxwy/TauSKpIop7s9Uz3HwpkdPrTV1T86D_ZR7f_T9-aaCTA",
-    external: true,
+    status: "upcoming",
   },
   {
     id: "20363",
@@ -367,9 +365,7 @@ export const NAGANO_MUNICIPALITIES: readonly NaganoMunicipality[] = [
     type: "町",
     mapX: 43.828,
     mapY: 71.614,
-    status: "live",
-    href: "https://muse.ai/s/mirai-gikai-iijima-machi-lo6oxmkxdxctxsv/lLVE9OD-f-7OTLTTz7_lZE7zBaBwR9iE09OolmzauhU",
-    external: true,
+    status: "upcoming",
   },
   {
     id: "20385",

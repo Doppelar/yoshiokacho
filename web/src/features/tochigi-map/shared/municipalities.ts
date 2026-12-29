@@ -8,15 +8,7 @@ export const TOCHIGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 55.829,
     mapY: 57.579,
-    status: "live",
-    href: "https://mirai-gikai-utsunomiya.vercel.app/",
-    external: true,
-    additionalSites: [
-      {
-        label: "別サイト",
-        href: "https://muse.ai/s/mirai-gikai-utsunomiya-shi-zj6qaxfyexjxql/NWwRR-fcSOt8JIT6gL8JNg8V46GEAj1SCpGv6CxoVIY",
-      },
-    ],
+    status: "upcoming",
   },
   {
     id: "09202",
@@ -32,9 +24,7 @@ export const TOCHIGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 40.941,
     mapY: 78.672,
-    status: "live",
-    href: "https://muse.ai/s/mirai-gikai-tochigi-shi-xgs6xmxyxqmnc5xk/b4W5UfUPSgxohe17RdcUMRZHPNmqRl1-N86zpTvegJo",
-    external: true,
+    status: "upcoming",
   },
   {
     id: "09204",
@@ -148,9 +138,7 @@ export const TOCHIGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 72.706,
     mapY: 70.436,
-    status: "live",
-    href: "https://muse.ai/s/mirai-gikai-mashiko-machi-ext6qbxnxdxhko4/g-VODhZtj-aSZMmzPtkNjYGweOfj-SK_UmCCFkyaXEY",
-    external: true,
+    status: "upcoming",
   },
   {
     id: "09343",

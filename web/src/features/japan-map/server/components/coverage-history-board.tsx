@@ -1,6 +1,7 @@
 import "server-only";
 
 import Link from "next/link";
+import { countQuotationProhibited } from "@/features/region-map/shared/utils/publication-restrictions";
 import { routes } from "@/lib/routes";
 import { formatJapanIsoDate } from "@/lib/utils/date";
 import { MUNICIPALITY_COVERAGE_HISTORY } from "../../shared/municipality-coverage-history";
@@ -13,6 +14,7 @@ import {
   withCurrentPoint,
 } from "../../shared/utils/build-coverage-history";
 import {
+  COVERAGE_MUNICIPALITY_TOTAL,
   MUNICIPALITY_TOTAL_SOURCE,
   NATIONAL_MUNICIPALITY_TOTAL,
 } from "../../shared/utils/calculate-municipality-coverage";
@@ -35,7 +37,7 @@ export function CoverageHistoryBoard() {
   const first = chart.points[0];
   const last = chart.points[chart.points.length - 1];
   const days = coverageSpanInDays(history);
-  const percentage = (current.total / NATIONAL_MUNICIPALITY_TOTAL) * 100;
+  const percentage = (current.total / COVERAGE_MUNICIPALITY_TOTAL) * 100;
 
   const summary = [
     {
@@ -73,7 +75,7 @@ export function CoverageHistoryBoard() {
           {formatMonthDay(first.date)}の{first.total}自治体から、
           {formatMonthDay(last.date)}の{last.total}自治体まで
           {days > 0 && `（${days}日間）`}。
-          {`全国${NATIONAL_MUNICIPALITY_TOTAL.toLocaleString("ja-JP")}自治体のうち`}
+          {`全国${NATIONAL_MUNICIPALITY_TOTAL.toLocaleString("ja-JP")}自治体から無断引用禁止の${countQuotationProhibited()}自治体を除いた${COVERAGE_MUNICIPALITY_TOTAL.toLocaleString("ja-JP")}自治体のうち`}
           {percentage.toFixed(1)}％です。
         </p>
       </div>

@@ -17,9 +17,7 @@ export const SAGA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 34.699,
     mapY: 32.872,
-    status: "live",
-    href: "https://civictech-karatsu.org/mirai-gikai",
-    external: true,
+    status: "upcoming",
   },
   {
     id: "41203",

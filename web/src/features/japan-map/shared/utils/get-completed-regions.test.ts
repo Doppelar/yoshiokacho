@@ -67,7 +67,7 @@ describe("地方単位の全市町村掲載達成", () => {
     ).toEqual([]);
   });
 
-  it("実データでは中国地方だけが達成し、全5県107市町村になる", () => {
+  it("実データでは中国地方だけが達成し、全5県106市町村になる（鳥取県南部町は無断引用禁止のため除く）", () => {
     expect(
       getCompletedRegions(
         PREFECTURES,
@@ -78,7 +78,7 @@ describe("地方単位の全市町村掲載達成", () => {
         region: "中国",
         label: "中国地方",
         prefectureTotal: 5,
-        municipalityTotal: 107,
+        municipalityTotal: 106,
         shortNames: ["鳥取", "島根", "岡山", "広島", "山口"],
       },
     ]);

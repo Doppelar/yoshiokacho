@@ -148,9 +148,7 @@ export const TOTTORI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 18.978,
     mapY: 51.233,
-    status: "live",
-    href: "https://muse.ai/s/mirai-gikai-nanbu-rt6sxnxlj9xwxxxp/vXsamdLN4EReWp0LG5n1W4rYWAzDS7dAXRJw4GOJSnA",
-    external: true,
+    status: "upcoming",
   },
   {
     id: "31390",

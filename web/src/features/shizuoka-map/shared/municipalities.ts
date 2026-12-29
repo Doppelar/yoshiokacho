@@ -327,9 +327,7 @@ export const SHIZUOKA_MUNICIPALITIES: readonly ShizuokaMunicipality[] = [
     type: "町",
     mapX: 80.1,
     mapY: 45.1,
-    status: "live",
-    href: "https://mirai-gikai-nagaizumi.vercel.app/",
-    external: true,
+    status: "upcoming",
   },
   {
     id: "oyama",

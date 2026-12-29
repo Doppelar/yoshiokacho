@@ -28,9 +28,7 @@ export const FUKUSHIMA_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 58.114,
     mapY: 48.523,
-    status: "live",
-    href: "https://mirai-gikai-koriyama.vercel.app/",
-    external: true,
+    status: "upcoming",
   },
   {
     id: "07204",

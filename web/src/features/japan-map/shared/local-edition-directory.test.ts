@@ -133,10 +133,7 @@ const directoryLinks = [
     name: "福岡県　福津市",
     url: "https://mirai-gikai-fukutsu.jp/",
   },
-  {
-    name: "佐賀県　唐津市",
-    url: "https://civictech-karatsu.org/mirai-gikai",
-  },
+  // 佐賀県 唐津市は議会の資料の無断引用を禁止しているため、確認が取れるまで掲載しない
   {
     name: "大分県　大分市",
     url: "https://mirai-gikai-oitacity-web.vercel.app/",
