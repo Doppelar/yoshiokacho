@@ -18,6 +18,7 @@ import { getCurrentDietSession } from "@/features/diet-sessions/server/loaders/g
 import { getLatestClosedDietSession } from "@/features/diet-sessions/server/loaders/get-latest-closed-diet-session";
 import { CouncilSwitchBanner } from "@/features/gunma-map/client/council-switch-banner";
 import { BudgetPageLink } from "@/features/municipal-budget/server/components/budget-page-link";
+import { YoshiokaQuestionCountsLink } from "@/features/yoshioka-questions/server/components/yoshioka-question-counts-link";
 import { routes } from "@/lib/routes";
 import { getJapanTime } from "@/lib/utils/date";
 
@@ -82,7 +83,8 @@ export default async function Home() {
           <CouncilSwitchBanner currentLabel="みらい議会＠吉岡町" />
         </div>
         <div className="pt-3">
-          <BudgetPageLink href={routes.yoshiokaBudget()} />
+          <YoshiokaQuestionCountsLink />
+          <BudgetPageLink href={routes.yoshiokaBudget()} className="mt-3" />
         </div>
       </Container>
 

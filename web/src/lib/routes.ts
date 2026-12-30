@@ -10,6 +10,7 @@ export const routes = {
   // ── 静的ルート ──────────────────────────────────────
   home: () => "/" as const,
   yoshiokaBudget: () => "/budget" as const,
+  yoshiokaQuestionCounts: () => "/questions" as const,
   japanMap: () => "/japan" as const,
   localEditionFeedback: (page = 1) =>
     page > 1

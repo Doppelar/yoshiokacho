@@ -13,6 +13,12 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-30",
+    title:
+      "みらい議会＠吉岡町に、議員ごとの質問回数と質問内容のページを追加しました",
+    href: routes.yoshiokaQuestionCounts(),
+  },
+  {
     date: "2026-12-29",
     title:
       "岐阜県東白川村は、村の公式サイトがセキュリティ調査のため一時停止中のため、掲載を一時取りやめました",
