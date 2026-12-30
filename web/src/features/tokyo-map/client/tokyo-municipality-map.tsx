@@ -16,6 +16,7 @@ import {
   ActiveReuseLegend,
   hasUnpublishedActiveReuse,
 } from "@/features/region-map/shared/components/active-reuse-legend";
+import { UnderConstructionLegend } from "@/features/region-map/shared/components/under-construction-mark";
 import { hasLocalEditionArea } from "@/features/region-map/shared/utils/local-edition-areas";
 import { toLocalEditionItem } from "@/features/region-map/shared/utils/muse-editions";
 import { isActiveReuseAllowed } from "@/features/region-map/shared/utils/publication-restrictions";
@@ -81,6 +82,7 @@ export function TokyoMunicipalityMap() {
                     href={item.href}
                     areaFilled={hasLocalEditionArea(map.src, item)}
                     external={item.external}
+                    underConstruction={item.underConstruction}
                     onSelect={() => setSelectedId(item.id)}
                     showLabel={false}
                   />
@@ -108,6 +110,10 @@ export function TokyoMunicipalityMap() {
       </div>
 
       {selected && <SelectedMunicipalityCard municipality={selected} />}
+
+      {TOKYO_MUNICIPALITIES.some((item) => item.underConstruction) && (
+        <UnderConstructionLegend />
+      )}
 
       <section>
         <h2 className="mb-3 text-lg font-bold">みらい議会地方版</h2>
@@ -158,6 +164,7 @@ function MunicipalityGroup({
             selected={selectedId === item.id}
             href={item.href}
             external={item.external}
+            underConstruction={item.underConstruction}
             activeReuse={isActiveReuseAllowed("tokyo", item.name)}
             onSelect={() => onSelect(item.id)}
           />
@@ -182,7 +189,9 @@ function SelectedMunicipalityCard({
       {live ? (
         <>
           <p className="mt-2 text-sm">
-            {municipality.name}の議会ページを開きます。
+            {municipality.underConstruction
+              ? `${municipality.name}のページは工事中で、今は開けない場合があります。`
+              : `${municipality.name}の議会ページを開きます。`}
           </p>
           <Button asChild className="mt-4">
             <a

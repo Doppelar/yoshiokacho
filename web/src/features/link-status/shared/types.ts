@@ -31,6 +31,11 @@ export type LinkStatus = {
     broken: readonly LinkStatusItem[];
     /** 工事中として案内しているため、数に入れていないもの。 */
     skipped: readonly LinkStatusItem[];
+    /**
+     * 自動チェックからは断られて確かめられなかったもの（ボット対策・海外からの接続制限など）。
+     * 人がブラウザで開けば見られることが多いので、開けないリンクには数えない。
+     */
+    unverified: readonly LinkStatusItem[];
   };
   /** 新しい順。 */
   history: readonly LinkStatusHistoryEntry[];

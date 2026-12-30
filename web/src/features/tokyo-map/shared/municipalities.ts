@@ -12,6 +12,8 @@ export type TokyoMunicipality = {
   status: TokyoMunicipalityStatus;
   href?: string;
   external?: boolean;
+  /** リンク先のサイトが止まっていて、今は開けない場合があるもの（工事中として案内する） */
+  underConstruction?: boolean;
 };
 
 export const TOKYO_MUNICIPALITIES: readonly TokyoMunicipality[] = [
@@ -32,6 +34,8 @@ export const TOKYO_MUNICIPALITIES: readonly TokyoMunicipality[] = [
     status: "live",
     href: "https://mirai-gikai.yukihoz.tokyo/",
     external: true,
+    // 2026年12月28日から、リンク先のサイトが止められている（Vercel の DEPLOYMENT_DISABLED）
+    underConstruction: true,
   },
   {
     id: "minato",

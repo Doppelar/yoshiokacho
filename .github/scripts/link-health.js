@@ -38,9 +38,48 @@ function findLinks(source) {
   return links;
 }
 
-/** 1つのリンクを開いた結果から、切れているかを判断する。 */
-function classifyLinkResponse({ url, status, finalUrl, body }) {
-  if (status === 0) return { ok: false, reason: "つながらない" };
+/**
+ * 自動チェック（GitHub のサーバー＝海外のデータセンター）からは断られても、
+ * 人がブラウザで開けば見られることが多い応答。切れているとは数えず、
+ * 「確認できなかった」として分けて案内する。
+ */
+const UNVERIFIED_STATUSES = new Set([401, 403, 429]);
+
+/** 名前を引いてもサーバーが見つからない＝ドメインがなくなっている */
+const DNS_NOT_FOUND = new Set(["ENOTFOUND", "EAI_NONAME"]);
+
+/**
+ * 1つのリンクを開いた結果から、切れているかを判断する。
+ * ok: 開けた / unverified: 自動チェックでは確かめられなかった（切れているとは数えない）
+ */
+function classifyLinkResponse({
+  url,
+  status,
+  finalUrl,
+  body,
+  mitigated = "",
+  errorCode = "",
+}) {
+  // Vercel のボット対策の確認画面。ブラウザなら通れるので、サイトは生きている。
+  if (mitigated === "challenge") return { ok: true, reason: "" };
+  if (status === 0) {
+    if (DNS_NOT_FOUND.has(errorCode)) {
+      return { ok: false, reason: "ドメインが見つからない" };
+    }
+    return {
+      ok: false,
+      unverified: true,
+      reason:
+        "自動チェックからはつながらない（海外からの接続を断っている可能性）",
+    };
+  }
+  if (UNVERIFIED_STATUSES.has(status)) {
+    return {
+      ok: false,
+      unverified: true,
+      reason: `自動チェックからのアクセスを断られた（HTTP ${status}）`,
+    };
+  }
   if (status >= 400) return { ok: false, reason: `HTTP ${status}` };
   const final = new URL(finalUrl || url);
   if (final.hostname === "vercel.com" && final.pathname.startsWith("/login")) {
@@ -66,7 +105,7 @@ function classifyLinkResponse({ url, status, finalUrl, body }) {
 }
 
 /** 切れたリンクの一覧を Markdown にする。 */
-function formatReport({ broken, skipped, checked }) {
+function formatReport({ broken, skipped, unverified = [], checked }) {
   const lines = [
     `確認したリンク: ${checked} 件 ／ 切れているリンク: ${broken.length} 件`,
     "",
@@ -84,6 +123,16 @@ function formatReport({ broken, skipped, checked }) {
     lines.push(
       "工事中として案内しているため、数に入れていないもの:",
       ...skipped.map((item) => `- ${item.name}: ${item.reason}（${item.url}）`),
+      ""
+    );
+  }
+  if (unverified.length) {
+    lines.push(
+      "自動チェックでは確かめられなかったため、数に入れていないもの（ブラウザで開けるかを確かめてください）:",
+      ...unverified.map(
+        (item) =>
+          `- ${item.name || "（名前なし）"}: ${item.reason}（${item.url}）`
+      ),
       ""
     );
   }
@@ -132,6 +181,7 @@ function firstBrokenAtOf(previous, url, checkedAt) {
 function buildStatus({
   broken,
   skipped,
+  unverified = [],
   checked,
   checkedAt,
   runUrl,
@@ -146,6 +196,7 @@ function buildStatus({
       firstBrokenAt: firstBrokenAtOf(previous, item.url, checkedAt),
     })),
     skipped: skipped.map(statusItem),
+    unverified: unverified.map(statusItem),
   };
   const earlier = Array.isArray(previous?.history) ? previous.history : [];
   const history = [
@@ -170,9 +221,16 @@ async function fetchOnce(url) {
     });
     const type = response.headers.get("content-type") ?? "";
     const body = type.includes("text/html") ? await response.text() : "";
-    return { url, status: response.status, finalUrl: response.url, body };
-  } catch {
-    return { url, status: 0, finalUrl: url, body: "" };
+    return {
+      url,
+      status: response.status,
+      finalUrl: response.url,
+      body,
+      mitigated: response.headers.get("x-vercel-mitigated") ?? "",
+    };
+  } catch (error) {
+    const errorCode = error?.cause?.code ?? error?.code ?? "";
+    return { url, status: 0, finalUrl: url, body: "", errorCode };
   }
 }
 
@@ -215,9 +273,19 @@ async function main() {
   );
 
   const failed = results.filter((item) => !item.ok);
-  const broken = failed.filter((item) => !item.underConstruction);
+  const broken = failed.filter(
+    (item) => !item.underConstruction && !item.unverified
+  );
   const skipped = failed.filter((item) => item.underConstruction);
-  const report = formatReport({ broken, skipped, checked: links.length });
+  const unverified = failed.filter(
+    (item) => !item.underConstruction && item.unverified
+  );
+  const report = formatReport({
+    broken,
+    skipped,
+    unverified,
+    checked: links.length,
+  });
   console.log(report);
   const reportIndex = process.argv.indexOf("--report");
   if (reportIndex > 0) writeFileSync(process.argv[reportIndex + 1], report);
@@ -233,6 +301,7 @@ async function main() {
     const status = buildStatus({
       broken,
       skipped,
+      unverified,
       checked: links.length,
       checkedAt: new Date().toISOString(),
       runUrl: process.env.RUN_URL ?? "",

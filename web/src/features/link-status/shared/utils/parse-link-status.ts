@@ -59,6 +59,7 @@ export function parseLinkStatus(value: unknown): LinkStatus | null {
       checked: count(latest.checked),
       broken: parseItems(latest.broken),
       skipped: parseItems(latest.skipped),
+      unverified: parseItems(latest.unverified),
     },
     history: parseHistory(value.history),
   };

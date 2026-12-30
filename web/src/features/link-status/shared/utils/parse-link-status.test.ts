@@ -92,6 +92,39 @@ describe("formatCheckedAt", () => {
   });
 });
 
+describe("自動チェックでは確かめられなかったリンク", () => {
+  it("開けないリンクとは別に読み取り、古い結果ファイルでは空にする", () => {
+    const base = {
+      checkedAt: "2026-12-30T00:00:00.000Z",
+      runUrl: "",
+      checked: 3,
+      broken: [],
+      skipped: [],
+    };
+    const status = parseLinkStatus({
+      latest: {
+        ...base,
+        unverified: [
+          {
+            name: "大分市",
+            reason: "自動チェックからのアクセスを断られた（HTTP 403）",
+            url: "https://oita.example/",
+            prefectureId: "oita",
+          },
+        ],
+      },
+      history: [],
+    });
+    expect(status?.latest.unverified.map((item) => item.name)).toEqual([
+      "大分市",
+    ]);
+    expect(status?.latest.broken).toEqual([]);
+    expect(
+      parseLinkStatus({ latest: base, history: [] })?.latest.unverified
+    ).toEqual([]);
+  });
+});
+
 describe("開けないリンクを初めて確認した日時", () => {
   it("日本時間の日付で、何日前からかを数える", () => {
     // 12月24日 10:14（日本時間）から 12月29日 12:33（日本時間）まで
