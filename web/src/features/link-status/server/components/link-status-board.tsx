@@ -7,7 +7,10 @@ import { PREFECTURES } from "@/features/japan-map/shared/prefectures";
 import { routes } from "@/lib/routes";
 import { LINK_CHECK_WORKFLOW_URL } from "../../shared/link-status-source";
 import type { LinkStatus, LinkStatusItem } from "../../shared/types";
-import { formatCheckedAt } from "../../shared/utils/parse-link-status";
+import {
+  describeFirstBroken,
+  formatCheckedAt,
+} from "../../shared/utils/parse-link-status";
 
 const PREFECTURE_NAMES = new Map(
   PREFECTURES.map((prefecture) => [prefecture.id, prefecture.name])
@@ -39,9 +42,12 @@ function ExternalAnchor({
 function ItemTable({
   items,
   caption,
+  latestCheckedAt,
 }: {
   items: readonly LinkStatusItem[];
   caption: string;
+  /** 渡すと「初めて確認」の列を出す（開けないリンクの表だけ） */
+  latestCheckedAt?: string;
 }) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-mirai-border bg-white">
@@ -58,6 +64,11 @@ function ItemTable({
             <th scope="col" className="whitespace-nowrap px-4 py-2 font-bold">
               理由
             </th>
+            {latestCheckedAt && (
+              <th scope="col" className="whitespace-nowrap px-4 py-2 font-bold">
+                初めて確認
+              </th>
+            )}
             <th scope="col" className="whitespace-nowrap px-4 py-2 font-bold">
               リンク
             </th>
@@ -76,6 +87,12 @@ function ItemTable({
                 {item.name || "（名前なし）"}
               </th>
               <td className="px-4 py-2">{item.reason}</td>
+              {latestCheckedAt && (
+                <td className="whitespace-nowrap px-4 py-2">
+                  {describeFirstBroken(item.firstBrokenAt, latestCheckedAt) ||
+                    "記録なし"}
+                </td>
+              )}
               <td className="px-4 py-2">
                 <ExternalAnchor href={item.url}>{item.url}</ExternalAnchor>
               </td>
@@ -197,8 +214,13 @@ function StatusDetail({ status }: { status: LinkStatus }) {
           <h2 id="link-status-broken" className="mb-3 text-lg font-bold">
             開けないリンク
           </h2>
-          <ItemTable items={latest.broken} caption="開けないリンクの一覧" />
+          <ItemTable
+            items={latest.broken}
+            caption="開けないリンクの一覧"
+            latestCheckedAt={latest.checkedAt}
+          />
           <p className="mt-2 text-xs leading-5 text-mirai-text-muted">
+            「初めて確認」は、続けて開けなくなっているうちの最初の確認日時です。一度開けるようになると記録を消し、また開けなくなったらその日から数え直します。
             新しいリンクに差し替えるか、しばらく直らない場合は工事中として案内します。
           </p>
         </section>

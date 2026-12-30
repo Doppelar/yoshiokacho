@@ -25,6 +25,7 @@ function parseItems(value: unknown): LinkStatusItem[] {
     reason: text(item.reason),
     url: text(item.url),
     prefectureId: text(item.prefectureId),
+    firstBrokenAt: text(item.firstBrokenAt),
   }));
 }
 
@@ -76,4 +77,38 @@ export function formatCheckedAt(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
   return checkedAtFormat.format(date);
+}
+
+const dayFormat = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Tokyo",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+/** 日本時間の日付だけを比べて、first から latest まで何日たったか。読めなければ null。 */
+export function daysSince(firstIso: string, latestIso: string): number | null {
+  const first = new Date(firstIso);
+  const latest = new Date(latestIso);
+  if (Number.isNaN(first.getTime()) || Number.isNaN(latest.getTime())) {
+    return null;
+  }
+  const toDay = (date: Date) =>
+    Date.parse(`${dayFormat.format(date)}T00:00:00Z`);
+  return Math.max(0, Math.round((toDay(latest) - toDay(first)) / 86_400_000));
+}
+
+/**
+ * 開けないリンクを初めて確認した日時の説明。「12月24日 10:14（5日前から）」の形にする。
+ * 記録がないときは空文字。
+ */
+export function describeFirstBroken(
+  firstIso: string,
+  latestIso: string
+): string {
+  const when = formatCheckedAt(firstIso);
+  if (!when) return "";
+  const days = daysSince(firstIso, latestIso);
+  if (days === null) return when;
+  return days === 0 ? `${when}（今回が初めて）` : `${when}（${days}日前から）`;
 }

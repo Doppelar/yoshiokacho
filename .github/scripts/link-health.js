@@ -112,6 +112,20 @@ function statusItem(item) {
 }
 
 /**
+ * 前回の結果から、いまも開けないリンクを初めて確認した日時を引き継ぐ。
+ * 前回は開けていた（一覧になかった）リンクは今回が初めてになるので、
+ * いったん直ったリンクがまた切れたときは、その日から数え直す。
+ */
+function firstBrokenAtOf(previous, url, checkedAt) {
+  const earlier = Array.isArray(previous?.latest?.broken)
+    ? previous.latest.broken.find((item) => item?.url === url)
+    : undefined;
+  return typeof earlier?.firstBrokenAt === "string" && earlier.firstBrokenAt
+    ? earlier.firstBrokenAt
+    : checkedAt;
+}
+
+/**
  * 管理ページ用の JSON を組み立てる。
  * previous は前回までのファイルの中身（なければ null）。
  */
@@ -127,7 +141,10 @@ function buildStatus({
     checkedAt,
     runUrl,
     checked,
-    broken: broken.map(statusItem),
+    broken: broken.map((item) => ({
+      ...statusItem(item),
+      firstBrokenAt: firstBrokenAtOf(previous, item.url, checkedAt),
+    })),
     skipped: skipped.map(statusItem),
   };
   const earlier = Array.isArray(previous?.history) ? previous.history : [];
