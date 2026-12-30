@@ -168,12 +168,6 @@ export const MIYAGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     status: "live",
     href: "https://mirai-gikai-osaki.vercel.app/",
     external: true,
-    additionalSites: [
-      {
-        label: "別サイト",
-        href: "https://muse.ai/s/mirai-gikai-osaki-shi-xbu713mobhxtx0/NicOKgq9Cfc7zouHxhfyey28wFEHmkcB-DWeHa7DEoU",
-      },
-    ],
   },
   {
     id: "04216",

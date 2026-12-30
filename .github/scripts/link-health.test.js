@@ -82,15 +82,62 @@ test("開けるページは問題なし", () => {
   );
 });
 
-test("つながらない・エラーのページは切れている", () => {
-  assert.equal(
+test("自動チェックだけが断られる応答は、切れているとは数えない", () => {
+  const url = "https://a.example/";
+  for (const status of [401, 403, 429]) {
+    const result = classifyLinkResponse({
+      url,
+      status,
+      finalUrl: url,
+      body: "",
+    });
+    assert.equal(result.ok, false);
+    assert.equal(result.unverified, true);
+  }
+  // 時間切れ・接続を切られた（海外からの接続を断っているサイトでよく起きる）
+  const timeout = classifyLinkResponse({
+    url,
+    status: 0,
+    finalUrl: url,
+    body: "",
+    errorCode: "UND_ERR_CONNECT_TIMEOUT",
+  });
+  assert.equal(timeout.unverified, true);
+});
+
+test("Vercel のボット対策の確認画面は、開けたものとして扱う", () => {
+  const url = "https://a.example/";
+  assert.deepEqual(
+    classifyLinkResponse({
+      url,
+      status: 429,
+      finalUrl: url,
+      body: "",
+      mitigated: "challenge",
+    }),
+    { ok: true, reason: "" }
+  );
+});
+
+test("ドメインがない・ページがない・止められているサイトは切れている", () => {
+  assert.deepEqual(
     classifyLinkResponse({
       url: "https://a.example/",
       status: 0,
       finalUrl: "",
       body: "",
-    }).ok,
-    false
+      errorCode: "ENOTFOUND",
+    }),
+    { ok: false, reason: "ドメインが見つからない" }
+  );
+  assert.deepEqual(
+    classifyLinkResponse({
+      url: "https://a.example/",
+      status: 402,
+      finalUrl: "https://a.example/",
+      body: "",
+    }),
+    { ok: false, reason: "HTTP 402" }
   );
   assert.deepEqual(
     classifyLinkResponse({
@@ -230,6 +277,7 @@ test("管理ページ用の結果を組み立て、前回までの履歴を新�
       },
     ],
     skipped: [],
+    unverified: [],
   });
   assert.deepEqual(
     status.history.map((item) => [item.checkedAt, item.broken]),
@@ -295,6 +343,31 @@ test("開けないリンクを初めて確認した日時を引き継ぎ、直�
       ["https://b.example/", "2026-12-25T01:00:00.000Z"],
     ]
   );
+});
+
+test("確かめられなかったリンクは、開けないリンクとは別に書き出す", () => {
+  const status = buildStatus({
+    broken: [],
+    skipped: [],
+    unverified: [
+      {
+        name: "大分市",
+        reason: "自動チェックからのアクセスを断られた（HTTP 403）",
+        url: "https://oita.example/",
+        file: "web/src/features/oita-map/shared/municipalities.ts",
+      },
+    ],
+    checked: 3,
+    checkedAt: "2026-12-30T00:00:00.000Z",
+    runUrl: "",
+    previous: null,
+  });
+  assert.deepEqual(status.latest.broken, []);
+  assert.deepEqual(
+    status.latest.unverified.map((item) => [item.name, item.prefectureId]),
+    [["大分市", "oita"]]
+  );
+  assert.equal(status.history[0].broken, 0);
 });
 
 test("前回のファイルがなくても、履歴1件で組み立てる", () => {

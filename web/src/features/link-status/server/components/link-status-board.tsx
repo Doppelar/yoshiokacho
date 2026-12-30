@@ -226,6 +226,21 @@ function StatusDetail({ status }: { status: LinkStatus }) {
         </section>
       )}
 
+      {latest.unverified.length > 0 && (
+        <section aria-labelledby="link-status-unverified" className="mt-10">
+          <h2 id="link-status-unverified" className="mb-3 text-lg font-bold">
+            自動チェックでは確かめられなかったもの
+          </h2>
+          <ItemTable
+            items={latest.unverified}
+            caption="自動チェックでは確かめられなかったリンクの一覧"
+          />
+          <p className="mt-2 text-xs leading-5 text-mirai-text-muted">
+            自動チェック（海外のサーバーから動いています）からのアクセスを断られたものです。人がブラウザで開けば見られることが多いため、開けないリンクには数えていません。気になるときはブラウザで開いて確かめてください。
+          </p>
+        </section>
+      )}
+
       {latest.skipped.length > 0 && (
         <section aria-labelledby="link-status-skipped" className="mt-10">
           <h2 id="link-status-skipped" className="mb-3 text-lg font-bold">
