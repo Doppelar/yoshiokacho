@@ -14,6 +14,11 @@ export type LocalEditionChangelogEntry = {
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
     date: "2026-12-30",
+    title: "みらい議会＠城里町（茨城県）を追加しました",
+    href: routes.ibarakiMap(),
+  },
+  {
+    date: "2026-12-30",
     title:
       "みらい議会＠吉岡町に、議員ごとの質問回数と質問内容のページを追加しました",
     href: routes.yoshiokaQuestionCounts(),

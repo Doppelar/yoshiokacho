@@ -282,7 +282,9 @@ export const IBARAKI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "町",
     mapX: 53.1,
     mapY: 39.3,
-    status: "upcoming",
+    status: "live",
+    href: "https://mirai-gikai-shirosato.vercel.app/",
+    external: true,
   },
   {
     id: "08341",
