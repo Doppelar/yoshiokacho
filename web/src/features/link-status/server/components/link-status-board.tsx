@@ -46,8 +46,8 @@ function ItemTable({
 }: {
   items: readonly LinkStatusItem[];
   caption: string;
-  /** 渡すと「初めて確認」の列を出す（開けないリンクの表だけ） */
-  latestCheckedAt?: string;
+  /** 「初めて確認」の列で、何日前からかを数える基準（最後に確認した日時） */
+  latestCheckedAt: string;
 }) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-mirai-border bg-white">
@@ -64,11 +64,9 @@ function ItemTable({
             <th scope="col" className="whitespace-nowrap px-4 py-2 font-bold">
               理由
             </th>
-            {latestCheckedAt && (
-              <th scope="col" className="whitespace-nowrap px-4 py-2 font-bold">
-                初めて確認
-              </th>
-            )}
+            <th scope="col" className="whitespace-nowrap px-4 py-2 font-bold">
+              初めて確認
+            </th>
             <th scope="col" className="whitespace-nowrap px-4 py-2 font-bold">
               リンク
             </th>
@@ -87,12 +85,10 @@ function ItemTable({
                 {item.name || "（名前なし）"}
               </th>
               <td className="px-4 py-2">{item.reason}</td>
-              {latestCheckedAt && (
-                <td className="whitespace-nowrap px-4 py-2">
-                  {describeFirstBroken(item.firstBrokenAt, latestCheckedAt) ||
-                    "記録なし"}
-                </td>
-              )}
+              <td className="whitespace-nowrap px-4 py-2">
+                {describeFirstBroken(item.firstBrokenAt, latestCheckedAt) ||
+                  "記録なし"}
+              </td>
               <td className="px-4 py-2">
                 <ExternalAnchor href={item.url}>{item.url}</ExternalAnchor>
               </td>
@@ -234,6 +230,7 @@ function StatusDetail({ status }: { status: LinkStatus }) {
           <ItemTable
             items={latest.unverified}
             caption="自動チェックでは確かめられなかったリンクの一覧"
+            latestCheckedAt={latest.checkedAt}
           />
           <p className="mt-2 text-xs leading-5 text-mirai-text-muted">
             自動チェック（海外のサーバーから動いています）からのアクセスを断られたものです。人がブラウザで開けば見られることが多いため、開けないリンクには数えていません。気になるときはブラウザで開いて確かめてください。
@@ -249,7 +246,11 @@ function StatusDetail({ status }: { status: LinkStatus }) {
           <ItemTable
             items={latest.skipped}
             caption="工事中として案内しているリンクの一覧"
+            latestCheckedAt={latest.checkedAt}
           />
+          <p className="mt-2 text-xs leading-5 text-mirai-text-muted">
+            「初めて確認」は、開けないことを最初に確かめた日時です。工事中にしてからも引き継ぎ、開けるようになったら記録を消します。
+          </p>
         </section>
       )}
 
