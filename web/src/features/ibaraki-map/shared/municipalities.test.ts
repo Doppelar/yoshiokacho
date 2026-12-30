@@ -13,6 +13,7 @@ const LIVE_SITES = [
     "08201",
     "https://muse.ai/s/mirai-gikai-mito-shi-xci7qqgxw3xply/6qHDuQd2a2wglIU7qptocNcA3p2STleaUicQiEqgZEs",
   ],
+  ["城里町", "08310", "https://mirai-gikai-shirosato.vercel.app/"],
 ] as const;
 
 describe("茨城県の市町村への公開リンク", () => {
