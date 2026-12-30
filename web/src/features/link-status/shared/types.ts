@@ -5,6 +5,12 @@ export type LinkStatusItem = {
   url: string;
   /** 都道府県の ID（gunma など）。都道府県の地図以外のリンクは空文字。 */
   prefectureId: string;
+  /**
+   * 開けないリンクで、続けて切れているうちの最初に確認した日時（ISO）。
+   * 開けるようになると一覧から消えるので、次に切れたときはその日から数え直す。
+   * 工事中のものや、記録を始める前の結果ファイルでは空文字。
+   */
+  firstBrokenAt: string;
 };
 
 /** 1回分の確認結果の要約。 */

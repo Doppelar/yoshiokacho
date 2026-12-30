@@ -226,6 +226,7 @@ test("管理ページ用の結果を組み立て、前回までの履歴を新�
         reason: "HTTP 404",
         url: "https://a.example/",
         prefectureId: "gunma",
+        firstBrokenAt: "2026-12-14T09:00:00.000Z",
       },
     ],
     skipped: [],
@@ -235,6 +236,63 @@ test("管理ページ用の結果を組み立て、前回までの履歴を新�
     [
       ["2026-12-14T09:00:00.000Z", 1],
       ["2026-12-13T09:00:00.000Z", 0],
+    ]
+  );
+});
+
+test("開けないリンクを初めて確認した日時を引き継ぎ、直ったら数え直す", () => {
+  const item = (url) => ({
+    name: url,
+    reason: "HTTP 404",
+    url,
+    file: "web/src/features/gunma-map/shared/municipalities.ts",
+  });
+  const run = (broken, checkedAt, previous) =>
+    buildStatus({
+      broken,
+      skipped: [],
+      checked: 10,
+      checkedAt,
+      runUrl: "",
+      previous,
+    });
+
+  // 1日目: a が切れる
+  const day1 = run(
+    [item("https://a.example/")],
+    "2026-12-24T01:00:00.000Z",
+    null
+  );
+  // 2日目: a はまだ切れていて、b が新しく切れる
+  const day2 = run(
+    [item("https://a.example/"), item("https://b.example/")],
+    "2026-12-25T01:00:00.000Z",
+    day1
+  );
+  assert.deepEqual(
+    day2.latest.broken.map((b) => [b.url, b.firstBrokenAt]),
+    [
+      ["https://a.example/", "2026-12-24T01:00:00.000Z"],
+      ["https://b.example/", "2026-12-25T01:00:00.000Z"],
+    ]
+  );
+  // 3日目: a は直った
+  const day3 = run(
+    [item("https://b.example/")],
+    "2026-12-26T01:00:00.000Z",
+    day2
+  );
+  // 4日目: a がまた切れたら、その日から数え直す
+  const day4 = run(
+    [item("https://a.example/"), item("https://b.example/")],
+    "2026-12-27T01:00:00.000Z",
+    day3
+  );
+  assert.deepEqual(
+    day4.latest.broken.map((b) => [b.url, b.firstBrokenAt]),
+    [
+      ["https://a.example/", "2026-12-27T01:00:00.000Z"],
+      ["https://b.example/", "2026-12-25T01:00:00.000Z"],
     ]
   );
 });

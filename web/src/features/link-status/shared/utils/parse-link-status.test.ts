@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { formatCheckedAt, parseLinkStatus } from "./parse-link-status";
+import {
+  daysSince,
+  describeFirstBroken,
+  formatCheckedAt,
+  parseLinkStatus,
+} from "./parse-link-status";
 
 describe("parseLinkStatus", () => {
   it("自動チェックが書き出した結果を読み取る", () => {
@@ -15,6 +20,7 @@ describe("parseLinkStatus", () => {
             reason: "HTTP 404",
             url: "https://a.example/",
             prefectureId: "gunma",
+            firstBrokenAt: "2026-12-13T01:00:00.000Z",
           },
         ],
         skipped: [],
@@ -36,6 +42,7 @@ describe("parseLinkStatus", () => {
         reason: "HTTP 404",
         url: "https://a.example/",
         prefectureId: "gunma",
+        firstBrokenAt: "2026-12-13T01:00:00.000Z",
       },
     ]);
     expect(status?.history).toHaveLength(1);
@@ -60,7 +67,13 @@ describe("parseLinkStatus", () => {
     });
     expect(status?.latest.checked).toBe(0);
     expect(status?.latest.broken).toEqual([
-      { name: "", reason: "HTTP 500", url: "", prefectureId: "" },
+      {
+        name: "",
+        reason: "HTTP 500",
+        url: "",
+        prefectureId: "",
+        firstBrokenAt: "",
+      },
     ]);
     expect(status?.latest.skipped).toEqual([]);
     expect(status?.history.map((entry) => entry.checkedAt)).toEqual([
@@ -76,5 +89,38 @@ describe("formatCheckedAt", () => {
 
   it("読めない日時は空文字にする", () => {
     expect(formatCheckedAt("きのう")).toBe("");
+  });
+});
+
+describe("開けないリンクを初めて確認した日時", () => {
+  it("日本時間の日付で、何日前からかを数える", () => {
+    // 12月24日 10:14（日本時間）から 12月29日 12:33（日本時間）まで
+    expect(
+      daysSince("2026-12-24T01:14:00.000Z", "2026-12-29T03:33:00.000Z")
+    ).toBe(5);
+    // 日本時間で同じ日なら0日
+    expect(
+      daysSince("2026-12-28T15:30:00.000Z", "2026-12-29T03:33:00.000Z")
+    ).toBe(0);
+    expect(daysSince("", "2026-12-29T03:33:00.000Z")).toBeNull();
+  });
+
+  it("日時と、何日前からかを並べて書く", () => {
+    expect(
+      describeFirstBroken(
+        "2026-12-24T01:14:00.000Z",
+        "2026-12-29T03:33:00.000Z"
+      )
+    ).toBe("12月24日 10:14（5日前から）");
+    expect(
+      describeFirstBroken(
+        "2026-12-29T03:33:00.000Z",
+        "2026-12-29T03:33:00.000Z"
+      )
+    ).toBe("12月29日 12:33（今回が初めて）");
+  });
+
+  it("記録がないときは空文字にする", () => {
+    expect(describeFirstBroken("", "2026-12-29T03:33:00.000Z")).toBe("");
   });
 });
