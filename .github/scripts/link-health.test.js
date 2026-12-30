@@ -105,6 +105,20 @@ test("自動チェックだけが断られる応答は、切れているとは�
   assert.equal(timeout.unverified, true);
 });
 
+test("Vercel のファイアウォールが海外からの接続を断っているサイトは、開けたものとして扱う", () => {
+  const url = "https://a.example/";
+  assert.deepEqual(
+    classifyLinkResponse({
+      url,
+      status: 403,
+      finalUrl: url,
+      body: "Forbidden",
+      mitigated: "deny",
+    }),
+    { ok: true, reason: "" }
+  );
+});
+
 test("Vercel のボット対策の確認画面は、開けたものとして扱う", () => {
   const url = "https://a.example/";
   assert.deepEqual(
@@ -342,6 +356,46 @@ test("開けないリンクを初めて確認した日時を引き継ぎ、直�
       ["https://a.example/", "2026-12-27T01:00:00.000Z"],
       ["https://b.example/", "2026-12-25T01:00:00.000Z"],
     ]
+  );
+});
+
+test("切れていたリンクを工事中にしても、初めて確認した日時は引き継ぐ", () => {
+  const item = {
+    name: "中央区",
+    reason: "HTTP 402",
+    url: "https://chuo.example/",
+    file: "web/src/features/tokyo-map/shared/municipalities.ts",
+  };
+  const base = { checked: 3, runUrl: "" };
+  const day1 = buildStatus({
+    ...base,
+    broken: [item],
+    skipped: [],
+    checkedAt: "2026-12-28T00:00:00.000Z",
+    previous: null,
+  });
+  const day2 = buildStatus({
+    ...base,
+    broken: [],
+    skipped: [item],
+    checkedAt: "2026-12-30T00:00:00.000Z",
+    previous: day1,
+  });
+  assert.equal(
+    day2.latest.skipped[0].firstBrokenAt,
+    "2026-12-28T00:00:00.000Z"
+  );
+  const day3 = buildStatus({
+    ...base,
+    broken: [],
+    skipped: [],
+    unverified: [item],
+    checkedAt: "2026-12-31T00:00:00.000Z",
+    previous: day2,
+  });
+  assert.equal(
+    day3.latest.unverified[0].firstBrokenAt,
+    "2026-12-28T00:00:00.000Z"
   );
 });
 

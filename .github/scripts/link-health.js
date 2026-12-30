@@ -46,6 +46,7 @@ function findLinks(source) {
 const UNVERIFIED_STATUSES = new Set([401, 403, 429]);
 
 /** 名前を引いてもサーバーが見つからない＝ドメインがなくなっている */
+const VERCEL_FIREWALL_ACTIONS = new Set(["challenge", "deny"]);
 const DNS_NOT_FOUND = new Set(["ENOTFOUND", "EAI_NONAME"]);
 
 /**
@@ -60,8 +61,9 @@ function classifyLinkResponse({
   mitigated = "",
   errorCode = "",
 }) {
-  // Vercel のボット対策の確認画面。ブラウザなら通れるので、サイトは生きている。
-  if (mitigated === "challenge") return { ok: true, reason: "" };
+  // Vercel のファイアウォールが応答している（確認画面 challenge / 接続元での拒否 deny）。
+  // 止められたサイト（402 など）はこのヘッダーを付けないので、サイト自体は動いている。
+  if (VERCEL_FIREWALL_ACTIONS.has(mitigated)) return { ok: true, reason: "" };
   if (status === 0) {
     if (DNS_NOT_FOUND.has(errorCode)) {
       return { ok: false, reason: "ドメインが見つからない" };
@@ -166,9 +168,12 @@ function statusItem(item) {
  * いったん直ったリンクがまた切れたときは、その日から数え直す。
  */
 function firstBrokenAtOf(previous, url, checkedAt) {
-  const earlier = Array.isArray(previous?.latest?.broken)
-    ? previous.latest.broken.find((item) => item?.url === url)
-    : undefined;
+  // 切れている・工事中・確かめられなかった の間で移っても、開けない状態が続いていれば引き継ぐ。
+  const earlier = ["broken", "skipped", "unverified"]
+    .flatMap((key) =>
+      Array.isArray(previous?.latest?.[key]) ? previous.latest[key] : []
+    )
+    .find((item) => item?.url === url);
   return typeof earlier?.firstBrokenAt === "string" && earlier.firstBrokenAt
     ? earlier.firstBrokenAt
     : checkedAt;
@@ -187,16 +192,17 @@ function buildStatus({
   runUrl,
   previous,
 }) {
+  const withFirstBrokenAt = (item) => ({
+    ...statusItem(item),
+    firstBrokenAt: firstBrokenAtOf(previous, item.url, checkedAt),
+  });
   const latest = {
     checkedAt,
     runUrl,
     checked,
-    broken: broken.map((item) => ({
-      ...statusItem(item),
-      firstBrokenAt: firstBrokenAtOf(previous, item.url, checkedAt),
-    })),
-    skipped: skipped.map(statusItem),
-    unverified: unverified.map(statusItem),
+    broken: broken.map(withFirstBrokenAt),
+    skipped: skipped.map(withFirstBrokenAt),
+    unverified: unverified.map(withFirstBrokenAt),
   };
   const earlier = Array.isArray(previous?.history) ? previous.history : [];
   const history = [
