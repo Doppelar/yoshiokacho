@@ -84,7 +84,9 @@ export const TOCHIGI_MUNICIPALITIES: readonly RegionMunicipality[] = [
     type: "市",
     mapX: 56.706,
     mapY: 35.856,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-yaita-shi-gxp7nxlxp8xmsxzxy/vNhVCMrsSrXBEFG2y1XIFbFlhLWaWpIGkf3BbmyihzA",
+    external: true,
   },
   {
     id: "09213",

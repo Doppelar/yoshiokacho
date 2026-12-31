@@ -13,6 +13,11 @@ export type LocalEditionChangelogEntry = {
  */
 export const LOCAL_EDITION_CHANGELOG: readonly LocalEditionChangelogEntry[] = [
   {
+    date: "2026-12-31",
+    title: "みらい議会＠矢板市（栃木県）を追加しました",
+    href: routes.tochigiMap(),
+  },
+  {
     date: "2026-12-30",
     title: "みらい議会＠城里町（茨城県）を追加しました",
     href: routes.ibarakiMap(),
