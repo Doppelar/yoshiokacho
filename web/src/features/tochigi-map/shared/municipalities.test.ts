@@ -14,6 +14,11 @@ const LIVE_SITES = [
     "https://muse.ai/s/mirai-gikai-nikko-shi-xqxe6xxxwacsxdku/n5wIeiIcxk8ODv8nSZeMOoyFB90KKDrv1LsCddQuxME",
   ],
   [
+    "矢板市",
+    "09211",
+    "https://muse.ai/s/mirai-gikai-yaita-shi-gxp7nxlxp8xmsxzxy/vNhVCMrsSrXBEFG2y1XIFbFlhLWaWpIGkf3BbmyihzA",
+  ],
+  [
     "さくら市",
     "09214",
     "https://muse.ai/s/mirai-gikai-sakura-shi-ec7exixtssxhr6/voh3xUKKpGT5zzBf63s8GbKTr53SomD-5SbW10hKCjY",
