@@ -86,7 +86,9 @@ export const KANAGAWA_MUNICIPALITIES: readonly KanagawaMunicipality[] = [
     type: "市",
     mapX: 58.5,
     mapY: 55.4,
-    status: "upcoming",
+    status: "live",
+    href: "https://muse.ai/s/mirai-gikai-fujisawa-shi-gi79a7xcxt5zxq/vygiBF2KykjxdzqFR5dO57LheD0TS_VJToC_16RgbLM",
+    external: true,
   },
   {
     id: "odawara",
