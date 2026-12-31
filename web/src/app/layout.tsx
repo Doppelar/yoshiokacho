@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Lexend_Giga, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
+import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
 import type { ReactNode } from "react";
 import { SITE_URL } from "@/lib/site-url";
@@ -101,6 +102,8 @@ export default function RootLayout({
       >
         <NextTopLoader showSpinner={false} color="#50c878" />
         {children}
+        {/* アクセス数の記録（Vercel Web Analytics） */}
+        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
       </body>
     </html>
   );
