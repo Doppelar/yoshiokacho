@@ -13,6 +13,11 @@ const LIVE_SITES = [
   ["横須賀市", "yokosuka", "https://mirai-gikai-yokosuka.vercel.app/"],
   ["平塚市", "hiratsuka", "https://mirai-gikai-hiratsuka.vercel.app/"],
   ["鎌倉市", "kamakura", "https://mirai-gikai-kamakura.vercel.app/"],
+  [
+    "藤沢市",
+    "fujisawa",
+    "https://muse.ai/s/mirai-gikai-fujisawa-shi-gi79a7xcxt5zxq/vygiBF2KykjxdzqFR5dO57LheD0TS_VJToC_16RgbLM",
+  ],
   ["小田原市", "odawara", "https://mirai-gikai-odawara.vercel.app/"],
   ["茅ヶ崎市", "chigasaki", "https://mirai-gikai-chigasaki.vercel.app/"],
   ["逗子市", "zushi", "https://zushi-mirai-gikai.vercel.app/"],
